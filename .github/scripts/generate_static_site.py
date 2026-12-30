@@ -24,7 +24,7 @@ def shell(title, desc, canonical, body):
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}｜技术知识库</title><meta name="description" content="{e(desc[:155])}"><link rel="canonical" href="{canonical}"><meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="技术知识库｜一瓢一瓢的饮"><meta property="og:title" content="{e(title)}｜技术知识库"><meta property="og:description" content="{e(desc[:200])}"><meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="技术知识库 RSS" href="/articles/rss.xml">
-<style>body{{margin:0;background:#f5f7fb;color:#18263b;font:15px/1.7 system-ui,'Microsoft YaHei',sans-serif}}a{{color:#315b89;text-decoration:none}}a:hover{{text-decoration:underline}}.wrap{{width:min(1100px,calc(100% - 32px));margin:auto}}header{{background:#14243b;padding:15px 0}}header a{{color:#fff;margin-right:18px}}main{{padding:28px 0 55px}}h1{{font-size:clamp(27px,4vw,36px);line-height:1.3}}h2{{font-size:18px;margin:0 0 8px}}.intro,.meta,.note{{color:#718096}}.card,.section,.topic-card{{background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:16px;margin:12px 0}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}}.section ol{{padding-left:28px}}.article{{padding:7px 0;border-bottom:1px solid #edf1f6}}.article a{{color:#18263b;font-weight:600}}.meta{{font-size:12px}}footer{{padding:20px 0;color:#718096;font-size:12px}}</style></head><body><header><div class="wrap"><a href="/articles/">首页</a><a href="/articles/topics/">全部专题</a><a href="/articles/learning/">学习路线</a><a href="/articles/knowledge-map/">知识地图</a><a href="/articles/rss.xml">RSS</a></div></header><main class="wrap">{body}</main><footer class="wrap">技术文章与实践笔记导航 · 正文保留在原发布平台。</footer></body></html>"""
+<style>body{{margin:0;background:#f5f7fb;color:#18263b;font:15px/1.7 system-ui,'Microsoft YaHei',sans-serif}}a{{color:#315b89;text-decoration:none}}a:hover{{text-decoration:underline}}.wrap{{width:min(1100px,calc(100% - 32px));margin:auto}}header{{background:#14243b;padding:15px 0}}header a{{color:#fff;margin-right:18px}}main{{padding:28px 0 55px}}h1{{font-size:clamp(27px,4vw,36px);line-height:1.3}}h2{{font-size:18px;margin:0 0 8px}}.intro,.meta,.note{{color:#718096}}.card,.section,.topic-card{{background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:16px;margin:12px 0}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}}.section ol{{padding-left:28px}}.article{{padding:7px 0;border-bottom:1px solid #edf1f6}}.article a{{color:#18263b;font-weight:600}}.meta{{font-size:12px}}footer{{padding:20px 0;color:#718096;font-size:12px}}</style></head><body><header><div class="wrap"><a href="/articles/">首页</a><a href="/articles/topics/">全部专题</a><a href="/articles/learning/">系列阅读路线</a><a href="/articles/knowledge-map/">知识地图</a><a href="/articles/rss.xml">RSS</a></div></header><main class="wrap">{body}</main><footer class="wrap">技术文章与实践笔记导航 · 正文保留在原发布平台。</footer></body></html>"""
 def article_item(a):
     kind = {"download":"下载资源","external":"外部文章"}.get(a.get("type"), "文章")
     date = str(a.get("published_at") or "")[:10]
@@ -72,9 +72,9 @@ for category in categories:
 cards = '<div class="grid">' + ''.join(topic_cards) + '</div>'
 (ROOT/"topics").mkdir(exist_ok=True)
 (ROOT/"topics"/"index.html").write_text(shell("全部技术专题","按技术领域和作者系列索引浏览全部专题。",BASE+"topics/",'<h1>全部技术专题</h1><p class="intro">专题页由文章索引与专题结构配置生成。</p>'+cards),encoding="utf-8")
-learning_body = '<h1>专题学习路线</h1><p class="intro">只沿用作者已有系列目录、明确标题编号和专题原始顺序；不额外推断跨专题依赖。独立参考文章与下载资源作为查阅入口，不强行组成课程。</p>'+cards
+learning_body = '<h1>专题系列阅读路线</h1><p class="intro">只沿用作者已有系列目录、明确标题编号和专题原始顺序；不额外推断跨专题依赖。独立参考文章与下载资源作为查阅入口，不强行组成课程。</p>'+cards
 (ROOT/"learning").mkdir(exist_ok=True)
-(ROOT/"learning"/"index.html").write_text(shell("专题学习路线","按作者已有系列目录整理的技术阅读入口。",BASE+"learning/",learning_body),encoding="utf-8")
+(ROOT/"learning"/"index.html").write_text(shell("专题系列阅读路线","按作者已有系列目录整理的技术阅读入口。",BASE+"learning/",learning_body),encoding="utf-8")
 map_body = '<h1>技术知识地图</h1><p class="intro">以现有技术分类和专题为节点。现有资料能够确认专题内部的目录关系；不同专题之间没有经过核实的统一依赖模型，因此不绘制虚构的前置关系。</p>'+cards
 (ROOT/"knowledge-map").mkdir(exist_ok=True)
 (ROOT/"knowledge-map"/"index.html").write_text(shell("技术知识地图","以现有技术专题为基础的知识领域索引。",BASE+"knowledge-map/",map_body),encoding="utf-8")
@@ -108,8 +108,8 @@ for category in categories:
         learning_cards.append(
             '<section class="card"><h2><a href="/articles/topics/' + slug(category) +
             '/">' + e(category) + '</a> · ' + str(len(route_sections)) +
-            ' 个目录阶段</h2><p class="intro">' + e(conf.get("description")) +
-            '</p><p class="meta">阶段顺序严格沿用专题结构配置；配置中的顺序是作者目录顺序或已核实的专题编排，不额外推断技术前置关系。</p>' +
+            ' 个目录板块</h2><p class="intro">' + e(conf.get("description")) +
+            '</p><p class="meta">板块顺序严格沿用专题结构配置；配置中的顺序是作者目录顺序或已核实的专题编排，不额外推断技术前置关系。</p>' +
             ''.join(route_sections) + '</section>'
         )
     else:
@@ -130,7 +130,7 @@ for category in categories:
     )
 
 learning_body = (
-    '<h1>专题学习路线</h1><p class="intro">这里展示的是现有专题目录中已经明确的系列、阶段和文章顺序，不是根据技术名称自动拼出的课程。'
+    '<h1>专题系列阅读路线</h1><p class="intro">这里展示的是现有专题目录中已经明确的系列、阶段和文章顺序，不是根据技术名称自动拼出的课程。'
     '有作者索引或明确编号的专题按其顺序组织；没有确认阶段的分类只提供资料入口。</p>' +
     '<div class="card"><b>阅读方式</b><p>先看每个专题的简介，再按目录阶段从上到下阅读。分段文章按专题配置顺序排列；'
     '下载资源和未纳入主线的基础文章保留在各自专题页，不擅自插入主线。</p></div>' +
@@ -138,7 +138,7 @@ learning_body = (
 )
 (ROOT/"learning").mkdir(exist_ok=True)
 (ROOT/"learning"/"index.html").write_text(
-    shell("专题学习路线","依据作者索引和已确认专题目录组织的分阶段阅读路线。",BASE+"learning/",learning_body),
+    shell("专题系列阅读路线","依据作者索引和已确认专题目录组织的按专题板块组织的系列阅读入口。",BASE+"learning/",learning_body),
     encoding="utf-8"
 )
 
