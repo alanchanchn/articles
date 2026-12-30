@@ -40,7 +40,7 @@
         },
         {
           "id": "chapter-2",
-          "title": "第2篇：数据库元数据采集与结构化管理（一）",
+          "title": "第2篇：数据库元数据采集与结构化管理",
           "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/170696491",
@@ -50,7 +50,7 @@
         },
         {
           "id": "chapter-3",
-          "title": "第3篇：基于向量检索的数据库 Schema 检索服务构建（一）",
+          "title": "第3篇：基于向量检索的数据库 Schema 检索服务构建",
           "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/170897950",
@@ -81,7 +81,7 @@
         },
         {
           "id": "chapter-6",
-          "title": "第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（1-3节）",
+          "title": "第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证",
           "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/171108082",
