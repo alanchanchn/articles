@@ -8,6 +8,7 @@ import html
 import json
 import re
 import time
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import Counter
 from urllib.parse import urlencode, urlparse
@@ -120,6 +121,28 @@ def account_for(url):
     return parts[0] if parts else ""
 
 
+def normalize_post_time(value):
+    """Normalize CSDN's publication time without guessing missing dates."""
+    if isinstance(value, (int, float)):
+        try:
+            seconds = value / 1000 if value > 100000000000 else value
+            return datetime.fromtimestamp(seconds, timezone.utc).isoformat(timespec="seconds")
+        except (OverflowError, OSError, ValueError):
+            return ""
+    if not isinstance(value, str) or not value.strip():
+        return ""
+    raw = value.strip()
+    for pattern in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y.%m.%d"):
+        try:
+            return datetime.strptime(raw, pattern).isoformat(timespec="seconds")
+        except ValueError:
+            pass
+    try:
+        return datetime.fromisoformat(raw.replace("Z", "+00:00")).isoformat(timespec="seconds")
+    except ValueError:
+        return ""
+
+
 def fetch_account_titles(username):
     found = {}
     for page in range(1, 31):
@@ -137,8 +160,11 @@ def fetch_account_titles(username):
             for item in items:
                 article_id = str(item.get("articleId") or item.get("id") or "")
                 title = clean_title(item.get("title"))
-                if article_id and title:
-                    found[article_id] = title
+                if article_id:
+                    found[article_id] = {
+                        "title": title,
+                        "published_at": normalize_post_time(item.get("postTime")),
+                    }
             # CSDN may set noMore prematurely even when a full page is returned.
             if len(items) < 20 and data.get("noMore") is True:
                 break
@@ -201,6 +227,7 @@ def main():
     updated_manual = 0
     updated_api = 0
     updated_page = 0
+    updated_dates = 0
     unresolved = []
 
     # Only the three external links are fetched here. CSDN download pages
@@ -245,7 +272,13 @@ def main():
             match = re.search(r"/(?:article/details/|article/)(\d+)", url)
             article_id = match.group(1) if match else ""
             manual_title = MANUAL_TITLES.get(article_id)
-            title = manual_title or all_titles.get(article_id)
+            metadata = all_titles.get(article_id) or {}
+            title = manual_title or metadata.get("title", "")
+            api_date = metadata.get("published_at", "")
+            if api_date and not row[5]:
+                row[5] = api_date
+                row[6] = "from_csdn_api"
+                updated_dates += 1
             if manual_title and (placeholder or not current):
                 row[1] = manual_title
                 row[4] = "from_owner_confirmation"
@@ -301,6 +334,8 @@ def main():
         "updated_from_owner_confirmation": updated_manual,
         "updated_from_csdn_api": updated_api,
         "updated_from_page": updated_page,
+        "updated_publication_dates_from_csdn_api": updated_dates,
+        "publication_dates_still_unknown": sum(1 for row in rows if not row[5]),
         "unresolved_count": len(unresolved),
         "unresolved": unresolved,
     }
