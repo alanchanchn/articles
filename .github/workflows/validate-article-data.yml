@@ -3,12 +3,12 @@ on:
   push:
     branches: [main]
     paths:
-      - "data/articles.json"
+      - "data/catalog.json"
       - ".github/scripts/validate_articles.py"
       - ".github/workflows/validate-article-data.yml"
   pull_request:
     paths:
-      - "data/articles.json"
+      - "data/catalog.json"
       - ".github/scripts/validate_articles.py"
       - ".github/workflows/validate-article-data.yml"
   workflow_dispatch:
