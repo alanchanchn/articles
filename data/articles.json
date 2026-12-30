@@ -1,0 +1,3967 @@
+{
+  "schema_version": 1,
+  "description": "Human-maintained source of truth for the article navigation site.",
+  "counts": {
+    "total_unique_urls": 565,
+    "articles": 493,
+    "downloads": 69,
+    "external": 3
+  },
+  "articles": [
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130322812",
+      "title": "1、hadoop3.1.4简单介绍及部署、简单验证",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130325405",
+      "title": "2、HDFS操作 - shell客户端",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130326202",
+      "title": "3、HDFS的使用（读写、上传、下载、遍历、查找文件、整个目录拷贝、只拷贝文件、列出文件夹下文件、删除文件及目录、获取文件及文件夹属性等）-java",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130334620",
+      "title": "4、HDFS-java操作类HDFSUtil及junit测试（HDFS的常见操作以及HA环境的配置）",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130335776",
+      "title": "5、HDFS API的RESTful风格--WebHDFS",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130336221",
+      "title": "6、HDFS的HttpFS-代理服务",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130337213",
+      "title": "7、大数据中常见的文件存储格式以及hadoop中支持的压缩算法",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130338388",
+      "title": "8、HDFS内存存储策略支持和“冷热温”存储",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130344998",
+      "title": "9、hadoop高可用HA集群部署及三种方式验证",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130348069",
+      "title": "10、HDFS小文件解决方案--Archive",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130359237",
+      "title": "11、hadoop环境下的Sequence File的读写与合并",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130359929",
+      "title": "12、HDFS Trash垃圾桶回收介绍与示例",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130362505",
+      "title": "13、HDFS Snapshot快照",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130429278",
+      "title": "14、HDFS 透明加密KMS",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130431900",
+      "title": "15、MapReduce介绍及wordcount",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130454036",
+      "title": "16、MapReduce的基本用法示例-自定义序列化、排序、分区、分组和topN",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130454574",
+      "title": "17、MapReduce的分区Partition介绍",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130454774",
+      "title": "18、MapReduce的计数器与通过MapReduce读取/写入数据库示例",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130455477",
+      "title": "19、Join操作map side join 和 reduce side join",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130455696",
+      "title": "20、MapReduce 工作流介绍",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130455817",
+      "title": "21、MapReduce读写SequenceFile、MapFile、ORCFile和ParquetFile文件",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130456088",
+      "title": "22、MapReduce使用Gzip压缩、Snappy压缩和Lzo压缩算法写文件和读取相应的文件",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130457270",
+      "title": "23、hadoop集群中yarn运行mapreduce的内存、CPU分配调度计算与优化",
+      "category": "Hadoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839263",
+      "title": "23、hadoop集群中yarn运行mapreduce的内存、CPU分配调度计算与优化",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839260",
+      "title": "22、MapReduce使用Gzip压缩、Snappy压缩和Lzo压缩算法写文件和读取相应的文件",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839256",
+      "title": "21、MapReduce读写SequenceFile、MapFile、ORCFile和ParquetFile文件",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839249",
+      "title": "20、MapReduce 工作流介绍",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839246",
+      "title": "19、Join操作map side join 和 reduce side join",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839234",
+      "title": "18、MapReduce的计数器与通过MapReduce读取-写入数据库示例",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839227",
+      "title": "17、MapReduce的分区Partition介绍",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839218",
+      "title": "16、MapReduce的基本用法示例-自定义序列化、排序、分区、分组和topN",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839212",
+      "title": "15、MapReduce介绍及wordcount",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839204",
+      "title": "14、HDFS 透明加密KMS",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839200",
+      "title": "13、HDFS Snapshot快照",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839184",
+      "title": "12、HDFS Trash垃圾桶回收介绍与示例",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839181",
+      "title": "11、hadoop环境下的Sequence File的读写与合并",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839174",
+      "title": "10、HDFS小文件解决方案-Archive",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839168",
+      "title": "9、hadoop高可用HA集群部署及三种方式验证",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839110",
+      "title": "8、HDFS内存存储策略支持和“冷热温”存储",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839106",
+      "title": "7、大数据中常见的文件存储格式以及hadoop中支持的压缩算法",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839094",
+      "title": "6、HDFS的HttpFS-代理服务",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839089",
+      "title": "5、HDFS API的RESTful风格-WebHDFS",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839086",
+      "title": "4、HDFS-java操作类HDFSUtil及junit测试（HDFS的常见操作以及HA环境的配置）",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839084",
+      "title": "3、HDFS的使用（读写、上传、下载、遍历、查找文件、整个目录拷贝、只拷贝文件、列出文件夹下文件、删除文件及目录、获取文件及文件",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839082",
+      "title": "2、HDFS操作 - shell客户端",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839074",
+      "title": "1、hadoop3.1.4简单介绍及部署、简单验证",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130280946",
+      "title": "1、zookeeper3.7.1安装与验证",
+      "category": "Zookeeper",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130282964",
+      "title": "2、zookeeper基本操作及应用示例（shell、java api、应用场景示例）",
+      "category": "Zookeeper",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130287503",
+      "title": "3、zookeeper的选举----经验证符合事实，网上很多都是错误的",
+      "category": "Zookeeper",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130288718",
+      "title": "4、zookeeper的java三种客户端介绍-Curator（crud、事务操作、监听、分布式计数器、分布式锁）",
+      "category": "Zookeeper",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130320669",
+      "title": "5、zookeeper的java -Curator（服务注册与发现）",
+      "category": "Zookeeper",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838164",
+      "title": "5、zookeeper的java -Curator（服务注册与发现）",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838158",
+      "title": "4、zookeeper的java三种客户端介绍-Curator（crud、事务操作、监听、分布式计数器、分布式锁）",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838151",
+      "title": "3、zookeeper的选举",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838140",
+      "title": "2、zookeeper基本操作及应用示例（shell、java api、应用场景示例）",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838131",
+      "title": "1、zookeeper3.7.1安装与验证",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130271381",
+      "title": "0、hadoop3.1.4的centos7-snappy编译",
+      "category": "Zookeeper",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130271037",
+      "title": "2、设置非root用户的sudo权限",
+      "category": "Zookeeper",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130270354",
+      "title": "1、Linux免密登录设置",
+      "category": "Zookeeper",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130465139",
+      "title": "通过亿级数据量在hive和impala中查询比较text、orc和parquet性能表现",
+      "category": "Zookeeper",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130465463",
+      "title": "1、通过亿级数据量在hive和impala中查询比较text、orc和parquet性能表现（二）",
+      "category": "Zookeeper",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838175",
+      "title": "1、通过亿级数据量在hive和impala中查询比较text、orc和parquet性能表现（二）",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838169",
+      "title": "1、通过亿级数据量在hive和impala中查询比较text、orc和parquet性能表现（一）",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130499343",
+      "title": "1、ClickHouse介绍",
+      "category": "ClickHouse",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130501799",
+      "title": "2、clickhouse安装与简单验证（centos）",
+      "category": "ClickHouse",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130502351",
+      "title": "3、ClickHouse表引擎-MergeTree引擎",
+      "category": "ClickHouse",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130505297",
+      "title": "4、clickhouse的Log系列表引擎、外部集成表引擎和其他特殊的表引擎介绍及使用",
+      "category": "ClickHouse",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130506422",
+      "title": "5、ClickHouse查看数据库容量、表的指标、表分区、数据大小等",
+      "category": "ClickHouse",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837925",
+      "title": "5、ClickHouse查看数据库容量、表的指标、表分区、数据大小等",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837916",
+      "title": "4、clickhouse的Log系列表引擎、外部集成表引擎和其他特殊的表引擎介绍及使用",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837910",
+      "title": "3、ClickHouse表引擎-MergeTree引擎",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837897",
+      "title": "2、clickhouse安装与简单验证（centos）",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837877",
+      "title": "1、ClickHouse介绍",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130508837",
+      "title": "1、datax3.0部署与验证",
+      "category": "DataX",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130509875",
+      "title": "2、mysql相关同步-mysql通过datax同步到mysql、mysql和hdfs通过datax相互同步",
+      "category": "DataX",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130508968",
+      "title": "3、oracle相关同步-oracle通过datax同步到hdfs",
+      "category": "DataX",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130508988",
+      "title": "4、sybase相关同步-sybase通过datax同步到hdfs",
+      "category": "DataX",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130509009",
+      "title": "5、ETL工具的比较(DataPipeline，Kettle，Talend，Informatica，Datax ，Oracle Goldeng",
+      "category": "DataX",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838083",
+      "title": "5、ETL工具的比较(DataPipeline，Kettle，Talend，Informatica，Datax ，Oracle ",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838074",
+      "title": "4、datax同步sybase相关-sybase到hdfs",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837966",
+      "title": "3、通过datax同步oracle相关-oracle到hdfs",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837959",
+      "title": "2、通过datax同步mysql相关-mysql同步到mysql、mysql和hdfs相互同步",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837949",
+      "title": "1、datax3.0部署与验证",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130571742",
+      "title": "1、Apache Sqoop介绍及部署",
+      "category": "Sqoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130572275",
+      "title": "2、sqoop导入（RMDB-mysql、sybase到HDFS-hive）",
+      "category": "Sqoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130573318",
+      "title": "3、Sqoop导出(HDFS到RMDB-mysql)",
+      "category": "Sqoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130573712",
+      "title": "4、Sqoop job",
+      "category": "Sqoop",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837753",
+      "title": "4、Sqoop job任务",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837741",
+      "title": "3、Sqoop导出(HDFS到RMDB-mysql)",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837728",
+      "title": "2、sqoop导入（RMDB-mysql、sybase到HDFS-hive）",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837719",
+      "title": "1、Apache Sqoop介绍及部署",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130575377",
+      "title": "1、kafka（2.12-3.0.0）介绍、部署及验证、基准测试",
+      "category": "Kafka",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130577664",
+      "title": "2、java调用kafka api",
+      "category": "Kafka",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130577766",
+      "title": "3、kafka重要概念介紹及示例",
+      "category": "Kafka",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130580533",
+      "title": "4、kafka分区、副本介绍及示例、高级API与低级API",
+      "category": "Kafka",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130581571",
+      "title": "5、kafka监控工具Kafka-Eagle介绍及使用",
+      "category": "Kafka",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838908",
+      "title": "5、kafka监控工具Kafka-Eagle介绍及使用",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838806",
+      "title": "4、kafka分区、副本介绍及示例、高级API与低级API",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838800",
+      "title": "3、kafka重要概念介紹及示例",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838798",
+      "title": "2、java调用kafka api",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838796",
+      "title": "1、kafka（2.12-3.0.0）介绍、部署及验证、基准测试",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130595158",
+      "title": "1、nifi-1.9.2介绍、单机部署及简单验证",
+      "category": "Apache NiFi",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130596577",
+      "title": "2、NIFI应用示例-GetFile和PutFile应用",
+      "category": "Apache NiFi",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130605012",
+      "title": "3、NIFI处理器介绍、FlowFlie常见属性、模板介绍和运行情况信息查看",
+      "category": "Apache NiFi",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130613725",
+      "title": "4、NiFi集群部署及验证、监控及节点管理",
+      "category": "Apache NiFi",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130614514",
+      "title": "5、NiFi FileFlow示例和NIFI模板示例",
+      "category": "Apache NiFi",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130619480",
+      "title": "6、NIFI综合应用场景-离线同步Mysql数据到HDFS中",
+      "category": "Apache NiFi",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130620392",
+      "title": "7、NIFI综合应用场景-将mysql查询出的json数据转换成txt后存储至HDFS中",
+      "category": "Apache NiFi",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130620988",
+      "title": "8、NIFI综合应用场景-NiFi监控MySQL binlog进行实时同步到hive",
+      "category": "Apache NiFi",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130622776",
+      "title": "9、NIFI综合应用场景-通过NIFI配置kafka的数据同步",
+      "category": "Apache NiFi",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839046",
+      "title": "9、NIFI综合应用场景-通过NIFI配置kafka的数据同步",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87839041",
+      "title": "8、NIFI综合应用场景-NiFi监控MySQL binlog进行实时同步到hive",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838937",
+      "title": "7、NIFI综合应用场景-将mysql查询出的json数据转换成txt后存储至HDFS中",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838936",
+      "title": "6、NIFI应用场景-离线同步Mysql数据到HDFS中",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838935",
+      "title": "5、NiFi FileFlow示例和NIFI模板示例",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838930",
+      "title": "4、NIFI集群部署及验证",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838924",
+      "title": "3、NIFI处理器介绍、FlowFlie常见属性、模板介绍和运行情况信息查看",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838919",
+      "title": "2、NIFI应用示例-GetFile和PutFile应用",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838914",
+      "title": "1、nifi-1.9.2介绍、单机部署及简单验证",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130728956",
+      "title": "1、azkaban介绍、三种（solo-server、two-server和multiple-executor）部署方式及验证",
+      "category": "Azkaban",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130742118",
+      "title": "2、azkaban-3.51.0 任务类型（Jobtypes，详细介绍command、java2种类型及示例）",
+      "category": "Azkaban",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130747271",
+      "title": "3、azkaban-3.51.0 条件工作流flow和参数传递",
+      "category": "Azkaban",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130749415",
+      "title": "4、azkaban-3.51.0 通过api进行操作azkaban界面功能",
+      "category": "Azkaban",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837818",
+      "title": "4、azkaban-3.51.0 通过api进行操作azkaban界面功能",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837815",
+      "title": "3、azkaban-3.51.0 条件工作流flow和参数传递",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837799",
+      "title": "2、azkaban-3.51.0 任务类型（Jobtypes，详细介绍command、java2种类型及示例）",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87837785",
+      "title": "1、azkaban介绍、三种（solo-server、two-server和multiple-executor）部署方式及验证",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130769332",
+      "title": "1、Druid（Imply-3.0.4）介绍及部署（centos6.10）、验证",
+      "category": "Druid",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130800601",
+      "title": "2、Druid的入门示例（使用三种不同的方式摄入数据和提交任务）",
+      "category": "Druid",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130801752",
+      "title": "3、Druid的load data 示例（实时kafka数据和离线-本地或hdfs数据）",
+      "category": "Druid",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130801967",
+      "title": "4、java操作druid api",
+      "category": "Druid",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130802925",
+      "title": "5、Druid配置文件详细介绍以及示例",
+      "category": "Druid",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130767121",
+      "title": "6、Druid的Roll up详细介绍及示例",
+      "category": "Druid",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87813735",
+      "title": "4、java操作druid api",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87813732",
+      "title": "2、Druid的入门示例（使用三种不同的方式摄入数据和提交任务）",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87813747",
+      "title": "6、Druid的Roll up详细介绍及示例",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87813739",
+      "title": "5、Druid配置文件详细介绍以及示例",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87813733",
+      "title": "3、Druid的load data 示例（实时kafka数据和离线-本地或hdfs数据）",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87813728",
+      "title": "1、Druid（Imply-3.0.4）介绍及部署（centos6.10）、验证",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130940848",
+      "title": "1、hbase-2.1.0介绍及分布式集群部署、HA集群部署、验证、硬件配置推荐",
+      "category": "HBase",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130941987",
+      "title": "2、hbase-2.1.0 shell基本操作详解",
+      "category": "HBase",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130952250",
+      "title": "3、HBase的java API基本操作（创建、删除表以及对数据的添加、删除、查询以及多条件查询）",
+      "category": "HBase",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130961033",
+      "title": "4、HBase使用(namespace、数据分区、rowkey设计、原生api访问hbase)",
+      "category": "HBase",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130961774",
+      "title": "5、Apache Phoenix(5.0.0-5.1.2) 介绍及部署、使用（基本使用、综合使用、二级索引示例）、数据分区示例",
+      "category": "HBase",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130966888",
+      "title": "6、Base批量装载——Bulk load（示例一：基本使用示例）",
+      "category": "HBase",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130967164",
+      "title": "7、Base批量装载-Bulk load（示例二：写千万级数据-mysql数据以ORCFile写入hdfs，然后导入hbase）",
+      "category": "HBase",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130967546",
+      "title": "8、HBase批量装载-Bulk load（示例三：写千万级数据-mysql数据直接写成Hbase需要的数据，然后导入hbase）",
+      "category": "HBase",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131042478",
+      "title": "1、apache-hive-3.1.2简介及部署（三种部署方式-内嵌模式、本地模式和远程模式）及验证详解",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131044112",
+      "title": "2、hive相关概念详解--架构、读写文件机制、数据存储",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131047246",
+      "title": "3、hive的使用示例详解-建表、数据类型详解、内部外部表、分区表、分桶表",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131060490",
+      "title": "4、hive的使用示例详解-事务表、视图、物化视图、DDL(数据库、表以及分区)管理详细操作",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131062771",
+      "title": "5、hive的load、insert、事务表使用详解及示例",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131069617",
+      "title": "6、hive的select（GROUP BY、ORDER BY、CLUSTER BY、SORT BY、LIMIT、union、CTE）、join使用详解及示例",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131080242",
+      "title": "7、hive shell客户端与属性配置、内置运算符、函数（内置运算符与自定义UDF运算符）",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131081755",
+      "title": "8、hive的关系运算、逻辑预算、数学运算、数值运算、日期函数、条件函数和字符串函数的语法与使用示例详解",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131082958",
+      "title": "9、hive的explode、Lateral View侧视图、聚合函数、窗口函数、抽样函数使用详解",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131087017",
+      "title": "10、hive综合示例：数据多分隔符（正则RegexSerDe）、url解析、行列转换常用函数（case when、union、concat和explode）详细使用示例",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131102181",
+      "title": "11、hive综合应用示例：json解析、窗口函数应用（连续登录、级联累加、topN）、拉链表应用",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131107627",
+      "title": "12、Hive优化-文件存储格式和压缩格式优化与job执行优化（执行计划、MR属性、join、优化器、谓词下推和数据倾斜优化）详细介绍及示例",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131111073",
+      "title": "13、java api访问hive操作示例",
+      "category": "Hive",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131120111",
+      "title": "CDH(Cloudera DataHub 6.2.1)部署（centos6、7）、常用组件（zookeeper、hive、hdfs、yarn、oozie、hue、impala、hbase）安装及验证",
+      "category": "CDH",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131122074",
+      "title": "java注解详解及示例",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131168589",
+      "title": "1、【java线程及线程池系列】java线程及线程池概念详解",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131172896",
+      "title": "2、【java线程及线程池系列】synchronized、ReentrantLock和ReentrantReadWriteLock介绍及示例",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131180801",
+      "title": "3、【java线程及线程池系列】线程池ThreadPoolExecutor的类结构、使用方式示例、线程池数量配置原则和线程池使用注意事项",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131186262",
+      "title": "java 代理（静态代理、动态代理的不同实现）详解及示例",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131189939",
+      "title": "java常见的排序算法（冒泡排序、选择排序、插入排序、shell排序、归并排序、堆排序、快速排序）介绍",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131200511",
+      "title": "java的序列化和反序列化详解及示例",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131207162",
+      "title": "java反射机制、类的加载详解与示例演示",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131220370",
+      "title": "jvm性能监控工具（jps、jstat、jinfo、jmap、jhat、jstack、jvisualvm和jconsole）介绍及示例",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131228360",
+      "title": "java运行时间监控Stopwatch介绍及示例、源码",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131239314",
+      "title": "1、【java程序运行监控byteman】之安装部署和入门示例",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131246691",
+      "title": "2、【java程序运行监控byteman】使用示例（运行中方法耗时监控、javaagent监控、jvm监控、规则的检查、是否运行以及查看等）",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131269241",
+      "title": "3、【java程序运行监控byteman】Byteman脚本详解及javaagent和byteman结合使用详细示例",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131280324",
+      "title": "1、【java数据安全】数据安全之加密解密（base64、MD、SHA、DES、AES、IDEA、PBE、DH、RSA、EIGamal）、数字签名（DSA、ECDSA）和数字证书介绍、应用示例详细介绍",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131302314",
+      "title": "2、【java数据安全】base64与报文摘要MD（md5、sha、mac）简单介绍及应用场景、示例",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131306068",
+      "title": "3、【java数据安全】对称加密的5种（DES/3DES、AES、IDEA、PBE）常见算法的使用示例",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131321538",
+      "title": "4、【java数据安全】非对称加密算法（DH、RSA、EIGamal/DSA）的介绍、应用场景和示例",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131326286",
+      "title": "5、【java数据安全】数字签名的三种算法（RSA、DSA和ECDSA）使用示例",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131326753",
+      "title": "6、【java数据安全】数字信封介绍及实现流程",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131327030",
+      "title": "7、【java数据安全】国家商用密码介绍及对称加密、非对称加密使用示例（一）",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131330615",
+      "title": "8、【java数据安全】国家商用密码介绍及数字签名、密钥交换、密钥编码格式使用示例（二）",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131515357",
+      "title": "centos 关于日志文件切割logrotate的使用及示例",
+      "category": "Java",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/77897853",
+      "title": "spark的JdbcRDD的源码修改--创建JdbcRDD时可以不加条件进行查询",
+      "category": "Spark",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/77968372",
+      "title": "Kafka + spark stream +redis （createStream + createDirectStream）",
+      "category": "Spark",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130457625",
+      "title": "1、并发测试的几种简单方法",
+      "category": "Spark",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131343015",
+      "title": "1、apache-kylin-3.1.3-bin-hadoop3介绍及部署、验证详解",
+      "category": "Kylin",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131370319",
+      "title": "2、apache-kylin-3.1.3-bin-hadoop3集群部署",
+      "category": "Kylin",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131370573",
+      "title": "3、apache-kylin-3.1.3-bin-hadoop3基本操作(创建model和cube、数据查詢)",
+      "category": "Kylin",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131376738",
+      "title": "4、apache-kylin-3.1.3-bin-hadoop3增量构建、全量构建详细示例",
+      "category": "Kylin",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131389834",
+      "title": "5、apache-kylin-3.1.3-bin-hadoop3 segment管理及JDBC操作",
+      "category": "Kylin",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131391079",
+      "title": "6、apache-kylin-3.1.3-bin-hadoop3 cube优化方向及减少cuboids和降低膨胀率详细示例",
+      "category": "Kylin",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131429237",
+      "title": "1、Apache Kudu介绍及架构、工作原理、两种部署方式、使用限制详解",
+      "category": "Kudu",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131431905",
+      "title": "2、Apache Kudu-java api操作kudu详细示例以及kudu的三种实现示例",
+      "category": "Kudu",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131432226",
+      "title": "3、Apache Kudu集成impala(shell和java操作)的详细操作",
+      "category": "Kudu",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131454068",
+      "title": "1、cloudera impala的介绍、与hive的异同、两种部署方式以及内外部命令",
+      "category": "Impala",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131454952",
+      "title": "2、cloudera impala sql语法与示例、impala的数据导入的4种方式、java api操作impala和综合示例比较hive与impala的查询速度",
+      "category": "Impala",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131456252",
+      "title": "1、介绍lucene的功能以及建立索引、搜索单词、搜索词语和搜索句子四个示例实现",
+      "category": "Elasticsearch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131456165",
+      "title": "2、Elasticsearch7.6.1基本介绍、2种部署方式及验证、head插件安装、分词器安装及验证",
+      "category": "Elasticsearch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131468856",
+      "title": "3、Elasticsearch7.6.1信息搜索示例（索引操作、数据操作-添加、删除、导入等、数据搜索及分页）",
+      "category": "Elasticsearch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131470570",
+      "title": "4、Elasticsearch7.6.1 Java api操作ES（CRUD、两种分页方式、高亮显示）和Elasticsearch SQL详细示例",
+      "category": "Elasticsearch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131471585",
+      "title": "5、Elasticsearch7.6.1 filebeat介绍及收集kafka日志到es示例",
+      "category": "Elasticsearch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131474399",
+      "title": "6、Elasticsearch7.6.1、logstash、kibana介绍及综合示例（ELK、grok插件）",
+      "category": "Elasticsearch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131475578",
+      "title": "7、Elasticsearch7.6.1收集nginx日志及监测指标示例",
+      "category": "Elasticsearch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131476152",
+      "title": "8、Elasticsearch7.6.1收集mysql慢查询日志及监控",
+      "category": "Elasticsearch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131476635",
+      "title": "9、Elasticsearch7.6.1 ES与HDFS相互转存数据-ES-Hadoop",
+      "category": "Elasticsearch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131516262",
+      "title": "superset（一）详细部署步骤(python 3.7.15、windows11)及验证异常处理",
+      "category": "Superset",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131517077",
+      "title": "superset（二）基本使用详细示例以及superset权限控制介绍",
+      "category": "Superset",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131530503",
+      "title": "1、Flink1.12.7或1.13.5详细介绍及本地安装部署、验证",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131532713",
+      "title": "2、Flink1.13.5二种部署方式(Standalone、Standalone HA )、四种提交任务方式（前两种及session和per-job）验证详细步骤",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131578531",
+      "title": "3、flink重要概念（api分层、角色、执行流程、执行图和编程模型）及dataset、datastream详细示例入门和提交任务至on yarn运行",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131588875",
+      "title": "4、介绍Flink的流批一体、transformations的18种算子详细介绍、Flink与Kafka的source、sink介绍",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131592673",
+      "title": "5、Flink 的 source、transformations、sink的详细示例（一）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131602711",
+      "title": "5、Flink的source、transformations、sink的详细示例（二）-source和transformation示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131636471",
+      "title": "5、Flink的source、transformations、sink的详细示例（三）-sink示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131651941",
+      "title": "6、Flink四大基石之Window详解与详细示例（一）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131658457",
+      "title": "6、Flink四大基石之Window详解与详细示例（二）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131673646",
+      "title": "7、Flink四大基石之Time和WaterMark详解与详细示例（watermark基本使用、kafka作为数据源的watermark使用示例以及超出最大允许延迟数据的接收实现）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131694402",
+      "title": "8、Flink四大基石之State概念、使用场景、持久化、批处理的详解与keyed state和operator state、broadcast state使用和详细示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131716521",
+      "title": "9、Flink四大基石之Checkpoint容错机制详解及示例（checkpoint配置、重启策略、手动恢复checkpoint和savepoint）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131704524",
+      "title": "10、Flink的source、transformations、sink的详细示例（二）-source和transformation示例【补充示例】",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131785080",
+      "title": "11、Flink配置flink-conf.yaml详细说明（HA配置、checkpoint、web、安全、zookeeper、historyserver、workers、zoo.cfg）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131801858",
+      "title": "12、Flink source和sink 的 clickhouse 详细示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131941092",
+      "title": "13、Flink 的table api与sql的基本概念、通用api介绍及入门示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131953367",
+      "title": "15、Flink 的table api与sql之流式概念-详解的介绍了动态表、时间属性配置（如何处理更新结果）、时态表、流上的join、流上的确定性以及查询配置",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131964299",
+      "title": "22、Flink 的table api与sql之创建表的DDL",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131953310",
+      "title": "14、Flink 的table api与sql之数据类型: 内置数据类型以及它们的属性",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132039933",
+      "title": "30、Flink SQL之SQL 客户端（通过kafka和filesystem的例子介绍了配置文件使用-表、视图等）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131953609",
+      "title": "20、Flink SQL之SQL Client: 不用编写代码就可以尝试 Flink SQL，可以直接提交 SQL 任务到集群上",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131953429",
+      "title": "16、Flink 的table api与sql之连接外部系统: 读写外部系统的连接器和格式以及FileSystem示例（1）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132044461",
+      "title": "16、Flink 的table api与sql之连接外部系统: 读写外部系统的连接器和格式以及Apache Kafka示例（3）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132044496",
+      "title": "16、Flink 的table api与sql之连接外部系统: 读写外部系统的连接器和格式以及JDBC示例（4）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132044433",
+      "title": "16、Flink 的table api与sql之连接外部系统: 读写外部系统的连接器和格式以及Elasticsearch示例（2）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132024149",
+      "title": "24、Flink 的table api与sql之Catalogs（介绍、类型、java api和sql实现ddl、java api和sql操作catalog）-1",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132044551",
+      "title": "16、Flink 的table api与sql之连接外部系统: 读写外部系统的连接器和格式以及Apache Hive示例（6）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132046636",
+      "title": "42、Flink 的table api与sql之Hive Catalog",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132040008",
+      "title": "33、Flink之hive介绍与简单示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132046495",
+      "title": "41、Flink之Hive 方言介绍及详细示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132668626",
+      "title": "43、Flink之Hive 读写及详细验证示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132706580",
+      "title": "44、Flink之module模块介绍及使用示例和Flink SQL使用hive内置函数及自定义函数详细示例--网上有些说法好像是错误的",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132039813",
+      "title": "26、Flink 的SQL之概览与入门示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132039863",
+      "title": "27、Flink 的SQL之SELECT (select、where、distinct、order by、limit、集合操作和去重)介绍及详细示例（1）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132801650",
+      "title": "27、Flink 的SQL之SELECT (SQL Hints 和 Joins)介绍及详细示例（2-1）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132894619",
+      "title": "27、Flink 的SQL之SELECT (SQL Hints 和 Joins)介绍及详细示例（2-2）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132801818",
+      "title": "27、Flink 的SQL之SELECT (窗口函数)介绍及详细示例（3）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/133065490",
+      "title": "27、Flink 的SQL之SELECT (窗口聚合)介绍及详细示例（4）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132801891",
+      "title": "27、Flink 的SQL之SELECT (Group Aggregation分组聚合、Over Aggregation Over聚合 和 Window Join 窗口关联)介绍及详细示例（5）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132801937",
+      "title": "27、Flink 的SQL之SELECT (Top-N、Window Top-N 窗口 Top-N 和 Window Deduplication 窗口去重)介绍及详细示例（6）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132801962",
+      "title": "27、Flink 的SQL之SELECT (Pattern Recognition 模式检测)介绍及详细示例（7）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132039918",
+      "title": "29、Flink SQL之DESCRIBE、EXPLAIN、USE、SHOW、LOAD、UNLOAD、SET、RESET、JAR、JOB Statements、UPDATE、DELETE（1）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/133429351",
+      "title": "29、Flink SQL之DESCRIBE、EXPLAIN、USE、SHOW、LOAD、UNLOAD、SET、RESET、JAR、JOB Statements、UPDATE、DELETE（2）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/133433144",
+      "title": "29、Flink SQL之UPDATE、DELETE（3）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132039995",
+      "title": "32、Flink table api和SQL 之用户自定义 Sources & Sinks实现及详细示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/133862126",
+      "title": "24、Flink 的table api与sql之Catalogs（java api操作数据库、表）-2",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/133862678",
+      "title": "24、Flink 的table api与sql之Catalogs（java api操作视图）-3",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/133862804",
+      "title": "24、Flink 的table api与sql之Catalogs（java api操作分区与函数、表）-4",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132039871",
+      "title": "28、Flink 的SQL之DROP 、ALTER 、INSERT 、ANALYZE 语句",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131953473",
+      "title": "17、Flink 之Table API: Table API 支持的操作（1）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134176946",
+      "title": "17、Flink 之Table API: Table API 支持的操作（2）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131953531",
+      "title": "18、Flink的SQL 支持的操作和语法",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131953571",
+      "title": "19、Flink 的Table API 和 SQL 中的内置函数及示例（1）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132731154",
+      "title": "19、Flink 的Table API 和 SQL 中的自定义函数及示例（2）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134271784",
+      "title": "19、Flink 的Table API 和 SQL 中的自定义函数及示例（3）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134311287",
+      "title": "19、Flink 的Table API 和 SQL 中的自定义函数及示例（4）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132024209",
+      "title": "25、Flink 的table api与sql之函数(自定义函数示例)",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134331371",
+      "title": "33、Flink 的Table API 和 SQL 中的时区",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134402183",
+      "title": "21、Flink 的table API与DataStream API 集成（2）- 批处理模式和inser-only流处理",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134401940",
+      "title": "21、Flink 的table API与DataStream API 集成（1）- 介绍及入门示例、集成说明",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134402316",
+      "title": "21、Flink 的table API与DataStream API 集成（3）- changelog流处理、管道示例、类型转换和老版本转换示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132024050",
+      "title": "21、Flink 的table API与DataStream API 集成（完整版）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132041995",
+      "title": "35、Flink 的 Formats 之CSV 和 JSON Format",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132042063",
+      "title": "36、Flink 的 Formats 之Parquet 和 Orc Format",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132039965",
+      "title": "31、Flink的SQL Gateway介绍及示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134537400",
+      "title": "40、Flink 的Apache Kafka connector（kafka source的介绍及使用示例）-1",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134545330",
+      "title": "46、Flink 的table api与sql之配项列表及示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134331302",
+      "title": "23、Flink 的table api与sql之流式聚合（性能调优）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/132043437",
+      "title": "40、Flink 的Apache Kafka connector（kafka source 和sink 说明及使用示例） 完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134537334",
+      "title": "40、Flink 的Apache Kafka connector（kafka sink的介绍及使用示例）-2",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134537064",
+      "title": "45、Flink 的指标体系介绍及验证（1）-指标类型及指标实现示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134575260",
+      "title": "45、Flink 的指标体系介绍及验证（2）-指标的scope、报告、系统指标以及追踪、api集成示例和dashboard集成",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134575191",
+      "title": "45、Flink 的指标体系介绍及验证（3）- 完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134689587",
+      "title": "48、Flink DataStream API 编程指南（1）- DataStream 入门示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134689607",
+      "title": "48、Flink DataStream API 编程指南（2）- DataStream的source、transformation、sink、调试",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134685446",
+      "title": "48、Flink DataStream API 编程指南- 完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134559451",
+      "title": "47、Flink 的指标报告介绍（graphite、influxdb、prometheus、statsd和datalog）及示例（jmx和slf4j示例）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134685310",
+      "title": "49、Flink的Java Lambda 表达式写法示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134781158",
+      "title": "【flink番外篇】1、flink的23种常用算子介绍及详细示例（4）- union、window join、connect、outputtag、cache、iterator、project",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134781130",
+      "title": "【flink番外篇】1、flink的23种常用算子介绍及详细示例（2）- keyby、reduce和Aggregations",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134781144",
+      "title": "【flink番外篇】1、flink的23种常用算子介绍及详细示例（3）-window、distinct、join等",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134781106",
+      "title": "【flink番外篇】1、flink的23种常用算子介绍及详细示例（1）- map、flatmap和filter",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134774855",
+      "title": "【flink番外篇】1、flink的23种常用算子介绍及详细示例（完整版）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134789198",
+      "title": "【flink番外篇】2、flink的23种算子window join 和interval join 数据倾斜、分区介绍及详细示例（1）- window join",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134789224",
+      "title": "【flink番外篇】2、flink的23种算子window join 和interval join 数据倾斜、分区介绍及详细示例（3）- 数据倾斜处理、分区示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134789161",
+      "title": "【flink番外篇】2、flink的23种算子window join 和interval join 数据倾斜、分区介绍及详细示例（2）- interval join",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134778170",
+      "title": "【flink番外篇】2、flink的23种算子window join 和interval join 数据倾斜、分区介绍及详细示例-完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134797793",
+      "title": "【flink番外篇】3、fflink的source（内置、mysql、kafka、redis、clickhouse）介绍及示例（1） - File、Socket、Collection",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134821921",
+      "title": "【flink番外篇】3、fflink的source（内置、mysql、kafka、redis、clickhouse）介绍及示例（2）- 自定义、mysql",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134823813",
+      "title": "【flink番外篇】3、flink的source（内置、mysql、kafka、redis、clickhouse）介绍及示例（3）- kafka",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134825473",
+      "title": "【flink番外篇】3、flink的source（内置、mysql、kafka、redis、clickhouse）介绍及示例（4）- redis -异步读取",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134825942",
+      "title": "【flink番外篇】3、flink的source（内置、mysql、kafka、redis、clickhouse）介绍及示例（5）- clickhouse",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134826726",
+      "title": "【flink番外篇】3、flink的source（内置、mysql、kafka、redis、clickhouse）介绍及示例 - 完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134846003",
+      "title": "【flink番外篇】4、flink的sink（内置、mysql、kafka、redis、clickhouse、分布式缓存、广播变量）介绍及示例（1） - File、Socket、console",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134846009",
+      "title": "【flink番外篇】4、flink的sink（内置、mysql、kafka、redis、clickhouse、分布式缓存、广播变量）介绍及示例（2） - jdbc/mysql",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134846019",
+      "title": "【flink番外篇】4、flink的sink（内置、mysql、kafka、redis、clickhouse、分布式缓存、广播变量）介绍及示例（3） - redis",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134846028",
+      "title": "【flink番外篇】4、flink的sink（内置、mysql、kafka、redis、clickhouse、分布式缓存、广播变量）介绍及示例（4） - clickhouse",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134846043",
+      "title": "【flink番外篇】4、flink的sink（内置、mysql、kafka、redis、clickhouse、分布式缓存、广播变量）介绍及示例（5） - kafka",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134846053",
+      "title": "【flink番外篇】4、flink的sink（内置、mysql、kafka、redis、clickhouse、分布式缓存、广播变量）介绍及示例（6） - 分布式缓存-Distributed Cache",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134846066",
+      "title": "【flink番外篇】4、flink的sink（内置、mysql、kafka、redis、clickhouse、分布式缓存、广播变量）介绍及示例（7） - 广播变量-Broadcast Variable",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134846078",
+      "title": "【flink番外篇】4、flink的sink（内置、mysql、kafka、redis、clickhouse、分布式缓存、广播变量）介绍及示例（8） - 完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134918875",
+      "title": "【flink番外篇】5、flink的window(介绍、分类、函数及Tumbling、Sliding、session窗口应用)介绍及示例（1）- 窗口介绍、分类、函数",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134924347",
+      "title": "【flink番外篇】5、flink的window(介绍、分类、函数及Tumbling、Sliding、session窗口应用)介绍及示例（2） - 基于时间的滚动和滑动窗口",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134918893",
+      "title": "【flink番外篇】5、flink的window(介绍、分类、函数及Tumbling、Sliding、session窗口应用)介绍及示例（3）- 基于数量的滚动和滑动、会话窗口",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134918920",
+      "title": "【flink番外篇】5、flink的window(介绍、分类、函数及Tumbling、Sliding、session窗口应用)介绍及示例 - 完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134925252",
+      "title": "【flink番外篇】6、flink的WaterMark（介绍、基本使用、kafka的水印以及超出最大允许延迟数据的处理）介绍及示例（1） - 介绍",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134931266",
+      "title": "【flink番外篇】6、flink的WaterMark（介绍、基本使用、kafka的水印以及超出最大允许延迟数据的处理）介绍及示例（2） - 基本使用和超过最大延迟数据处理",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134930843",
+      "title": "【flink番外篇】6、flink的WaterMark（介绍、基本使用、kafka的水印以及超出最大允许延迟数据的处理）介绍及示例（3） - kafka的水印",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134930943",
+      "title": "【flink番外篇】6、flink的WaterMark（介绍、基本使用、kafka的水印以及超出最大允许延迟数据的处理）介绍及示例 - 完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134934374",
+      "title": "【flink番外篇】7、flink的State（Keyed State和operator state）介绍及示例（1） - Keyed State",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134934400",
+      "title": "【flink番外篇】7、flink的State（Keyed State和operator state）介绍及示例（2） - operator state",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134932196",
+      "title": "【flink番外篇】7、flink的State（Keyed State和operator state）介绍及示例 - 完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134936290",
+      "title": "【flink番外篇】8、flink的Checkpoint容错机制（配置、重启策略、手动恢复）介绍及示例（1） - checkpoint配置及实现",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134936327",
+      "title": "【flink番外篇】8、flink的Checkpoint容错机制（配置、重启策略、手动恢复）介绍及示例（2） -重启策略与手动恢复",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134935319",
+      "title": "【flink番外篇】8、flink的Checkpoint容错机制（配置、重启策略、手动恢复）介绍及示例 - 完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135059784",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（1）-通过Table API和SQL创建表",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135059792",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（2）- 通过Table API 和 SQL 创建视图",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135059821",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（3）- 通过API查询表和使用窗口函数的查询",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135059832",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（4）- Table API 对表的查询、过滤操作",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135059842",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（5）- 表的列操作",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135059849",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（6）- 表的聚合(group by、Distinct、GroupBy/Over Window Aggregation)操作",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135059804",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（7）- 表的join操作（内联接、外联接以及联接自定义函数等）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135060160",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（8）- 时态表的join（scala版本）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135060206",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（9）- 表的union、unionall、intersect、intersectall、minus、minusall和in的操作",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135060234",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（10）- 表的OrderBy、Offset 和 Fetch、insert操作",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135060268",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（11）- Group Windows（tumbling、sliding和session）操作",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135060387",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（12）- Over Windows（有界和无界的over window）操作",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135060506",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（13）- Row-based（map、flatmap、aggregate、group window aggregate等）操作",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135062291",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（2）-完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135054442",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（1）-完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/135062354",
+      "title": "【flink番外篇】9、Flink Table API 支持的操作示例（14）- 时态表的join（java版本）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/134685259",
+      "title": "50、Flink的单元测试介绍及示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/134728863",
+      "title": "53、Flink 的Broadcast State 模式介绍及示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/134797815",
+      "title": "55、Flink之用于外部数据访问的异步 I/O介绍及示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/134728744",
+      "title": "52、Flink的应用程序参数处理-ParameterTool介绍及使用示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/134685219",
+      "title": "51、Flink的管理执行（执行配置、程序打包和并行执行）的介绍及示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/134797829",
+      "title": "56、Flink 的Data Source 原理介绍",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135400349",
+      "title": "58、Flink维表的实战-6种实现方式维表的join",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135448505",
+      "title": "【flink番外篇】10、对有状态或及时 UDF 和自定义算子进行单元测试",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135448680",
+      "title": "【flink番外篇】11、Flink 并行度设置",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135448754",
+      "title": "【flink番外篇】12、ParameterTool使用示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135448841",
+      "title": "【flink番外篇】13、Broadcast State 模式示例-简单模式匹配（1）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135448907",
+      "title": "【flink番外篇】13、Broadcast State 模式示例-广播维表（2）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135448989",
+      "title": "【flink番外篇】13、Broadcast State 模式示例（完整版）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135449348",
+      "title": "【flink番外篇】14、Flink异步I/O访问外部数据示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135449490",
+      "title": "【flink番外篇】15、Flink维表实战之6种实现方式-初始化的静态数据",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135449701",
+      "title": "【flink番外篇】15、Flink维表实战之6种实现方式-维表来源于第三方数据源",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135449727",
+      "title": "【flink番外篇】15、Flink维表实战之6种实现方式-通过广播将维表数据传递到下游",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135449743",
+      "title": "【flink番外篇】15、Flink维表实战之6种实现方式-通过Temporal table实现维表数据join",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135449763",
+      "title": "【flink番外篇】15、Flink维表实战之6种实现方式-完整版（1）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135449802",
+      "title": "【flink番外篇】15、Flink维表实战之6种实现方式-完整版（2）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135451278",
+      "title": "【flink番外篇】16、DataStream 和 Table 相互转换示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135451957",
+      "title": "【flink番外篇】17、DataStream 和 Table集成-仅插入流Insert-Only示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135458404",
+      "title": "【flink番外篇】18、通过数据管道将table source加入datastream示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135452442",
+      "title": "【flink番外篇】19、Datastream数据类型到Table schema映射示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135452234",
+      "title": "【flink番外篇】20、DataStream 和 Table集成-Changelog Streams变化流示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135459360",
+      "title": "【flink番外篇】21、Flink 通过SQL client 和 table api注册catalog示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135459429",
+      "title": "【flink番外篇】22、通过 Table API 和 SQL Client 操作 Catalog 示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135615599",
+      "title": "59、Flink CEP - Flink的复杂事件处理介绍及示例（1）-入门",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135615636",
+      "title": "59、Flink CEP - Flink的复杂事件处理介绍及示例（2）- 模式API",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135615668",
+      "title": "59、Flink CEP - Flink的复杂事件处理介绍及示例（3）- 模式选取及超时处理",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135615696",
+      "title": "59、Flink CEP - Flink的复杂事件处理介绍及示例（4）- 延迟数据处理和三个实际应用示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/134685114",
+      "title": "59、Flink CEP - Flink的复杂事件处理介绍及示例（完整版）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/132043679",
+      "title": "38、Flink 的CDC 格式：canal部署以及示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/132043720",
+      "title": "39、Flink 的CDC 格式：maxwell部署以及示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/132043633",
+      "title": "37、Flink 的CDC 格式：debezium部署以及mysql示例（完整版）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135773037",
+      "title": "37、Flink 的CDC 格式：debezium部署以及mysql示例（1）-debezium的部署与示例",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135773104",
+      "title": "37、Flink 的CDC 格式：debezium部署以及mysql示例（2）-Flink 与Debezium 实践",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135841538",
+      "title": "60、Flink CDC 入门介绍及Streaming ELT示例（同步Mysql数据库数据到Elasticsearch）-CDC Connector介绍及示例 (1)",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/135841554",
+      "title": "60、Flink CDC 入门介绍及Streaming ELT示例（同步Mysql数据库数据到Elasticsearch）-Streaming ELT介绍及示例（2）",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/134845676",
+      "title": "60、Flink CDC 入门介绍及Streaming ELT示例（同步Mysql数据库数据到Elasticsearch）-完整版",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/134875714",
+      "title": "Flink 系列文章汇总索引",
+      "category": "Flink",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154637342",
+      "title": "电子书 Flink原理与实战（java版）- 目录结构",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154638284",
+      "title": "Flink原理与实战（java版）#第1章 Flink快速入门（整章）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154639542",
+      "title": "Flink原理与实战（java版）#第1章 Flink快速入门（第一节IDE词频统计）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154639411",
+      "title": "Flink原理与实战（java版）#第1章 Flink快速入门（第二节Local部署及验证）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154639471",
+      "title": "Flink原理与实战（java版）#第1章 Flink快速入门（第三节Flink SQL 客户端的“词频统计”及第四节本章小结）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154695487",
+      "title": "Flink原理与实战（java版）#第2章 Flink的入门（第一节大数据架构的演变）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154695604",
+      "title": "Flink原理与实战（java版）#第2章 Flink的入门（第二节Flink简介）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154695646",
+      "title": "Flink原理与实战（java版）#第2章 Flink的入门（第三节Flink应用场景和第四节Flink的主要组件）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154695676",
+      "title": "Flink原理与实战（java版）#第2章 Flink的入门（第五节Flink部署与验证（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154695775",
+      "title": "Flink原理与实战（java版）#第2章 Flink的入门（第五节Flink部署与验证（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154695845",
+      "title": "Flink原理与实战（java版）#第2章 Flink的入门（第六节Flink编程模型）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154695982",
+      "title": "Flink原理与实战（java版）#第2章 Flink的入门（第七节Flink的第一个流式计算示例和第八节本章小结）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154647830",
+      "title": "第2章 Flink的入门（整章）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154697646",
+      "title": "Flink原理与实战（java版）#第3章 Flink的工作原理与架构（第一节流处理和第二节有状态流处理）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154697684",
+      "title": "Flink原理与实战（java版）#第3章 Flink的工作原理与架构（第三节及时流处理和第四节Flink架构）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154697728",
+      "title": "Flink原理与实战（java版）#第3章 Flink的工作原理与架构（第五节作业调度和第六节任务生命周期）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154697762",
+      "title": "Flink原理与实战（java版）#第3章 Flink的工作原理与架构（第七节容错和第八节本章小结）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154648355",
+      "title": "Flink原理与实战（java版）#第3章 Flink的工作原理与架构（整章）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154839348",
+      "title": "Flink原理与实战（java版）#第4章 Flink的时间与窗口（第一节事件时间与水印）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154839377",
+      "title": "Flink原理与实战（java版）#第4章 Flink的时间与窗口（第二节窗口（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154839473",
+      "title": "Flink原理与实战（java版）#第4章 Flink的时间与窗口（第二节窗口（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154839542",
+      "title": "Flink原理与实战（java版）#第4章 Flink的时间与窗口（第二节窗口（三）及第三节本章小结）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154648629",
+      "title": "Flink原理与实战（java版）#第4章 Flink的时间与窗口（整章）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154839722",
+      "title": "Flink原理与实战（java版）#第5章 Flink的状态与容错（第一节有状态流处理及第二节使用状态（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154839957",
+      "title": "Flink原理与实战（java版）#第5章 Flink的状态与容错（第一节有状态流处理及第二节使用状态（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154839757",
+      "title": "Flink原理与实战（java版）#第5章 Flink的状态与容错（第三节广播状态模式）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154839821",
+      "title": "Flink原理与实战（java版）#第5章 Flink的状态与容错（第四节检查点（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841472",
+      "title": "Flink原理与实战（java版）#第5章 Flink的状态与容错（第四节检查点（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154839852",
+      "title": "Flink原理与实战（java版）#第5章 Flink的状态与容错（第五节状态后端）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154839881",
+      "title": "Flink原理与实战（java版）#第5章 Flink的状态与容错（第六节保存点）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154839898",
+      "title": "Flink原理与实战（java版）#第5章 Flink的状态与容错（第七节保存点与检查点、第八节任务故障恢复及第九节本章小结）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154648784",
+      "title": "Flink原理与实战（java版）#第5章 Flink的状态与容错（整章）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841561",
+      "title": "Flink原理与实战（java版）#第6章 Flink的 DataStream API（第一节DataStream API 编程指南（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841630",
+      "title": "Flink原理与实战（java版）#第6章 Flink的 DataStream API（第一节DataStream API 编程指南（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841605",
+      "title": "Flink原理与实战（java版）#第6章 Flink的 DataStream API（第一节DataStream API 编程指南（三））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841688",
+      "title": "Flink原理与实战（java版）#第6章 Flink的 DataStream API（第二节流批执行模式）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841725",
+      "title": "Flink原理与实战（java版）#第6章 Flink的 DataStream API（第三节数据源（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841750",
+      "title": "Flink原理与实战（java版）#第6章 Flink的 DataStream API（第三节数据源（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841790",
+      "title": "Flink原理与实战（java版）#第6章 Flink的 DataStream API（第四节转换算子）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841821",
+      "title": "Flink原理与实战（java版）#第6章 Flink的 DataStream API（第五节管理执行与第六节本章小结）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154650107",
+      "title": "Flink原理与实战（java版）#第6章 Flink的 DataStream API（整章）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841876",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第一节Table API& SQL编程指南（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841903",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第一节Table API& SQL编程指南（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841933",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第二节Table API 与 DataStream API集成（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154841955",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第二节Table API 与 DataStream API集成（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842019",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第三节Table API & SQL 的流式处理（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842071",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第三节Table API & SQL 的流式处理（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842044",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第三节Table API & SQL 的流式处理（三））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842105",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第四节SQL入门与查询（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842144",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第四节SQL入门与查询（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842181",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第五节流上的联接（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842224",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第五节流上的联接（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842269",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第六节窗口（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842296",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第六节窗口（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842332",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第七节函数（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842380",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第七节函数（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842461",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第八节Catalogs（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154842498",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（第八节Catalogs（二）及本章小结）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154650317",
+      "title": "Flink原理与实战（java版）#第7章 Flink的 Table API & SQL（整章）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155346412",
+      "title": "Flink原理与实战（java版）#第8章 Flink的 Connectors（第一节DataStream 连接器之Kafka（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155346692",
+      "title": "Flink原理与实战（java版）#第8章 Flink的 Connectors（第一节DataStream 连接器之Kafka（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155346817",
+      "title": "Flink原理与实战（java版）#第8章 Flink的 Connectors（第二节Table API & SQL连接器之Kafka（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155346913",
+      "title": "Flink原理与实战（java版）#第8章 Flink的 Connectors（第二节Table API & SQL连接器之Kafka（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155347003",
+      "title": "Flink原理与实战（java版）#第8章 Flink的 Connectors（第二节Table API & SQL连接器之Kafka（三）及第三节本章小结）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154651142",
+      "title": "Flink原理与实战（java版）#第8章 Flink的 Connectors（整章）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155348014",
+      "title": "Flink原理与实战（java版）#第9章 Flink的监控与优化（第一节Flink 指标体系）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155348076",
+      "title": "Flink原理与实战（java版）#第9章 Flink的监控与优化（第二节示例：Flink 的指标报告）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155348152",
+      "title": "Flink原理与实战（java版）#第9章 Flink的监控与优化（第三节监控反压、第四节内存调优及第五节大状态与检查点调优）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155348224",
+      "title": "Flink原理与实战（java版）#第9章 Flink的监控与优化（第六节网络缓冲调优）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155348269",
+      "title": "Flink原理与实战（java版）#第9章 Flink的监控与优化（第七节流式聚合调优及第八节本章小结）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154651537",
+      "title": "Flink原理与实战（java版）#第9章 Flink的监控与优化（整章）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155351866",
+      "title": "Flink原理与实战（java版）#第10章 Flink的 CEP（第一节Flink CEP介绍和第二节模式API（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155351882",
+      "title": "Flink原理与实战（java版）#第10章 Flink的 CEP（第二节模式API（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155351907",
+      "title": "Flink原理与实战（java版）#第10章 Flink的 CEP（第二节模式API（三））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155351797",
+      "title": "Flink原理与实战（java版）#第10章 Flink的 CEP（第三节检测模式（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155351951",
+      "title": "Flink原理与实战（java版）#第10章 Flink的 CEP（第三节检测模式（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155351822",
+      "title": "Flink原理与实战（java版）#第10章 Flink的 CEP（第四节CEP库中的时间和第五节本章小结）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154651752",
+      "title": "Flink原理与实战（java版）#第10章 Flink的 CEP（整章）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155352323",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（第一节Flink的CDC）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155352349",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（第二节通过Flink CDC将MySQL的user表数据同步至Elasticsearch表（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155352367",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（第二节通过Flink CDC将MySQL的user表数据同步至Elasticsearch表（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155352410",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（第三节Table & SQL 连接器之Hive（一））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155352435",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（第三节Table & SQL 连接器之Hive（二））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155352673",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（第三节Table & SQL 连接器之Hive（三））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155352694",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（第三节Table & SQL 连接器之Hive（四））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155352740",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（第三节Table & SQL 连接器之Hive（五））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155352465",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（第三节Table & SQL 连接器之Hive（六））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155352793",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（第三节Table & SQL 连接器之Hive（七））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155352818",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（第三节Table & SQL 连接器之Hive（八））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/155352488",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（第三节Table & SQL 连接器之Hive（九））",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/154652021",
+      "title": "Flink原理与实战（java版）#第11章Flink的应用（整章）",
+      "category": "Flink电子书",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141857061",
+      "title": "【运维监控】influxdb 2.0+telegraf 监控tomcat 8.5运行情况（1）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141857083",
+      "title": "【运维监控】influxdb 2.0+telegraf 监控tomcat 8.5运行情况（2）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141820030",
+      "title": "【运维监控】influxdb 2.0+telegraf 监控tomcat 8.5运行情况（完整版）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141818565",
+      "title": "【运维监控】prometheus+node exporter+grafana 监控linux机器运行情况（1）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141818596",
+      "title": "【运维监控】prometheus+node exporter+grafana 监控linux机器运行情况（2）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141623081",
+      "title": "【运维监控】prometheus+node exporter+grafana 监控linux机器运行情况（完整版）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141883308",
+      "title": "【运维监控】influxdb 2.0+grafana 监控java 虚拟机以及方法耗时情况（1）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141883325",
+      "title": "【运维监控】influxdb 2.0+grafana 监控java 虚拟机以及方法耗时情况（2）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141629406",
+      "title": "【运维监控】influxdb 2.0+grafana 监控java 虚拟机以及方法耗时情况（完整版）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141863833",
+      "title": "【运维监控】Prometheus+grafana监控tomcat运行情况",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141928536",
+      "title": "【运维监控】Prometheus+grafana监控spring boot 3运行情况",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/142056355",
+      "title": "【运维监控】Prometheus+grafana监控flink运行情况",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141953591",
+      "title": "【运维监控】Prometheus+grafana+kafka_exporter监控kafka运行情况",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/141951983",
+      "title": "【运维监控】Prometheus+grafana监控zookeeper运行情况",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/142080801",
+      "title": "【运维监控】influxdb 2.0 + grafana 11 监控jmeter 5.6.3 性能指标（完整版）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/142203984",
+      "title": "【运维监控】influxdb 2.0 + grafana 11 监控jmeter 5.6.3 性能指标（1）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/142204024",
+      "title": "【运维监控】influxdb 2.0 + grafana 11 监控jmeter 5.6.3 性能指标（2）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/142162968",
+      "title": "【运维监控】Prometheus+grafana+blackbox_exporter+alertmanager监控业务接口异常预警（完整版）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/142204047",
+      "title": "【运维监控】Prometheus+grafana+blackbox_exporter+alertmanager监控业务接口异常预警（1）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/142204073",
+      "title": "【运维监控】Prometheus+grafana+blackbox_exporter+alertmanager监控业务接口异常预警（2）",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/142202323",
+      "title": "【运维监控】系列文章汇总索引",
+      "category": "运维监控",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/154171231",
+      "title": "HTTPS接口国密安全设计-示例",
+      "category": "Spring AI",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/154173242",
+      "title": "HTTPS接口国密安全设计（含防重放设计）",
+      "category": "Spring AI",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/154171370",
+      "title": "API接口调用防重放设计",
+      "category": "Spring AI",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/130634490",
+      "title": "RESTFUL的实现-springboot2.0版本",
+      "category": "Spring",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://download.csdn.net/download/chenwewi520feng/87838105",
+      "title": "RESTFUL的实现-springboot2.0版本",
+      "category": "下载资源",
+      "type": "download",
+      "title_status": "from_owner_confirmation"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131822756",
+      "title": "Spring Batch教程（一） 简单的介绍以及通过springbatch将xml文件转成txt文件",
+      "category": "Spring Batch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131832050",
+      "title": "Spring Batch教程（二）示例：将txt文件转成xml文件以及读取xml文件内容存储到数据库mysql",
+      "category": "Spring Batch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131843805",
+      "title": "Spring Batch教程（三）示例：从mysql中读取数据写入文本和从多个文本中读取内容写入mysql",
+      "category": "Spring Batch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131849714",
+      "title": "Spring Batch教程（四）tasklet使用示例：spring batch的定时任务使用",
+      "category": "Spring Batch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131857843",
+      "title": "Spring Batch教程（五）spring boot实现batch功能注解示例：读写文本文件（读取一行数据，针对一行数据进行求和）",
+      "category": "Spring Batch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://blog.csdn.net/chenwewi520feng/article/details/131888181",
+      "title": "Spring Batch教程（六）spring boot实现batch功能注解示例：读文件写入mysql",
+      "category": "Spring Batch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/146310055",
+      "title": "通过AI自动生成springboot的CRUD以及单元测试与压力测试源码（一）",
+      "category": "Spring Batch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/146310008",
+      "title": "通过AI自动生成springboot的CRUD以及单元测试与压力测试源码（二）",
+      "category": "Spring Batch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/146262465",
+      "title": "通过AI自动生成springboot的CRUD以及单元测试与压力测试源码（完整版）",
+      "category": "Spring Batch",
+      "type": "article",
+      "title_status": "from_csdn_api"
+    },
+    {
+      "url": "https://cloud.tencent.com/developer/article/2370468",
+      "title": "【flink番外篇】1、flink的23种常用算子介绍及详细示例（2）- keyby、reduce和Aggregations-腾讯云开发者社区-腾讯云",
+      "category": "外部文章",
+      "type": "external",
+      "title_status": "from_page"
+    },
+    {
+      "url": "https://cloud.tencent.com/developer/article/2370465",
+      "title": "【flink番外篇】1、flink的23种常用算子介绍及详细示例（1）- map、flatmap和filter-腾讯云开发者社区-腾讯云",
+      "category": "外部文章",
+      "type": "external",
+      "title_status": "from_page"
+    },
+    {
+      "url": "https://developer.aliyun.com/article/1394760?spm=a2c6h.26396819.creator-center.6.51af3e18iddXSz",
+      "title": "【flink番外篇】1、flink的23种常用算子介绍及详细示例（2）- keyby、reduce和Aggregations-阿里云开发者社区",
+      "category": "外部文章",
+      "type": "external",
+      "title_status": "from_page"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/170692212",
+      "title": "专题导读：《从零手把手教你搭建 AI 驱动的 BI 系统》——技术路线、架构与实施规划",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/170735684",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第1篇：ChatBI 项目环境搭建与基础工程初始化",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/170696491",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第2篇：数据库元数据采集与结构化管理（一）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171105814",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第2篇：数据库元数据采集与结构化管理（二）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171106654",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第2篇：数据库元数据采集与结构化管理（全）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/170897950",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第3篇：基于向量检索的数据库 Schema 检索服务构建（一）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171106003",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第3篇：基于向量检索的数据库 Schema 检索服务构建（二）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171106050",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第3篇：基于向量检索的数据库 Schema 检索服务构建（三）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171106074",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第3篇：基于向量检索的数据库 Schema 检索服务构建（四）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171106389",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第3篇：基于向量检索的数据库 Schema 检索服务构建（全）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171608534",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第4篇：基于 LLM 的 Text2SQL Agent 构建与 SQL 处理（上篇）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171608551",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第4篇：基于 LLM 的 Text2SQL Agent 构建与 SQL 处理（中篇）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171608560",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第4篇：基于 LLM 的 Text2SQL Agent 构建与 SQL 处理（下篇）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/170898882",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第4篇：基于 LLM 的 Text2SQL Agent 构建与 SQL 处理（全）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/170898924",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第5篇：基于 FastAPI 的 ChatBI 对话 API 实现（全）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171108082",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（1-3节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171108128",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（4.1-4.2节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171108150",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（4.3节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171108407",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（4.4节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171108438",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（4.5节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171108466",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（4.6节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171108503",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（4.7节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171108527",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（第5节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171107193",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（第6、7、8、9、10节篇）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171108714",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（上篇）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171108636",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（中篇-1）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171108678",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（中篇-2）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171108701",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证（下篇）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172225218",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第7篇：FastAPI 架构完善与 LangGraph 流式接口集成（前三节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172225452",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第7篇：FastAPI 架构完善与 LangGraph 流式接口集成（第四节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172225586",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第7篇：FastAPI 架构完善与 LangGraph 流式接口集成（第五节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172225714",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第7篇：FastAPI 架构完善与 LangGraph 流式接口集成（第6、7、8、9节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171107221",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第7篇：FastAPI 架构完善与 LangGraph 流式接口集成（全）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172318780",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第八篇 ：Text2SQL 查询结果获取、结构化处理与智能分析（前三节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172318800",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第八篇 ：Text2SQL 查询结果获取、结构化处理与智能分析（第四节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172318825",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第八篇 ：Text2SQL 查询结果获取、结构化处理与智能分析（第五节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172318837",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第八篇 ：Text2SQL 查询结果获取、结构化处理与智能分析（第6、7、8节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171811602",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第八篇 ：Text2SQL 查询结果获取、结构化处理与智能分析",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172671045",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第九篇 ChatBI 查询结果可视化与智能图表推荐(前2节)",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172671237",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第九篇 ChatBI 查询结果可视化与智能图表推荐(第3节)",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172671343",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第九篇 ChatBI 查询结果可视化与智能图表推荐(第4节)",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172671445",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第九篇 ChatBI 查询结果可视化与智能图表推荐(第5节)",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172671770",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第九篇 ChatBI 查询结果可视化与智能图表推荐（第6、7、8节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/171867576",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第九篇 ChatBI 查询结果可视化与智能图表推荐",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172675364",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第十篇 ChatBI 项目路径配置统一与模块引用重构(前3节)",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172675460",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第十篇 ChatBI 项目路径配置统一与模块引用重构(第4节-1)",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172675579",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第十篇 ChatBI 项目路径配置统一与模块引用重构(第4-2节)",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172675695",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第十篇 ChatBI 项目路径配置统一与模块引用重构(第5-1节)",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172675750",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第十篇 ChatBI 项目路径配置统一与模块引用重构(第5-2节)",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172675840",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第十篇 ChatBI 项目路径配置统一与模块引用重构(第5-3节)",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172675940",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第十篇 ChatBI 项目路径配置统一与模块引用重构（第6、7、8节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172224088",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第十篇 ChatBI 项目路径配置统一与模块引用重构",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/173204457",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第十一篇 FastAPI 服务架构完善与多路由 API 集成（前三节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/173204470",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第十一篇 FastAPI 服务架构完善与多路由 API 集成（第4、5节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/173204489",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第十一篇 FastAPI 服务架构完善与多路由 API 集成（第6、7、8节）",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    },
+    {
+      "url": "https://alanchan2win.blog.csdn.net/article/details/172224130",
+      "title": "《从零手把手教你搭建 AI 驱动的 BI 系统》——第十一篇 FastAPI 服务架构完善与多路由 API 集成",
+      "category": "ChatBI",
+      "type": "article",
+      "title_status": "from_script"
+    }
+  ]
+}
