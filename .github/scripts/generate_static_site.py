@@ -69,7 +69,7 @@ for category in categories:
     if supplemental:
         sections.append('<section class="section"><h2>'+e(conf.get("supplemental_title","其他收录内容"))+'</h2><p class="intro">'+e(conf.get("supplemental_description"))+'</p><ol>'+''.join(map(article_item,supplemental))+'</ol></section>')
     description = conf.get("description", category+" 专题文章与资料目录。")
-    body = '<p class="intro">技术专题 / '+e(category)+'</p><h1>'+e(conf.get("title",category))+' 专题</h1><p class="intro">'+e(description)+'</p><p class="note">'+str(len(rows))+' 条收录内容 · 收录内容</p>'
+    body = '<p class="intro">技术专题 / '+e(category)+'</p><h1>'+e(conf.get("title",category))+' 专题</h1><p class="intro">'+e(description)+'</p><p class="note">'+str(len(rows))+' 条收录内容</p>'
     if guides: body += '<div class="card"><b>作者索引</b><p>'+guides+'</p></div>'
     body += ''.join(sections)+'<p><a href="/articles/topics/">返回全部专题</a></p>'
     page_url = BASE+"topics/"+slug(category)+"/"
@@ -119,7 +119,7 @@ for category in categories:
             '<section class="card"><h2><a href="/articles/topics/' + slug(category) +
             '/">' + e(category) + '</a> · ' + str(len(route_sections)) +
             ' 个目录板块</h2><p class="intro">' + e(conf.get("description")) +
-            '</p><p class="meta"> </p>' +
+            '</p>' +
             ''.join(route_sections) + '</section>'
         )
     else:
@@ -127,7 +127,7 @@ for category in categories:
             '<section class="card"><h2><a href="/articles/topics/' + slug(category) +
             '/">' + e(category) + '</a></h2><p class="intro">' +
             e(conf.get("description")) +
-            '</p><p class="meta">该专题暂无细分阅读顺序。</p></section>'
+            '</p></section>'
         )
     map_cards.append(
         '<details class="card"><summary><b>' + e(category) + '</b> · ' +
@@ -171,7 +171,7 @@ for category in categories:
             })
         section_urls = {u for section in sections for u in section.get("article_urls", [])}
         guide_urls = {u for guide in conf.get("source_guides", []) for u in (guide.get("url"), guide.get("catalogued_url")) if u}
-        supplemental_rows = [a for a in rows if a["url"] not in section_urls and a["url"] not in guide_urls]
+        supplemental_rows = order_numbered([a for a in rows if a["url"] not in section_urls and a["url"] not in guide_urls])
         if supplemental_rows:
             group_sections.append({
                 "id": category + "::supplemental",
