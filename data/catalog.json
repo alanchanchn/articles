@@ -5257,7 +5257,17 @@
       ],
       "related_categories": [],
       "supplemental_urls": [],
-      "index_unmatched": []
+      "index_unmatched": [],
+      "promotion": {
+        "platform": "CSDN",
+        "column_url": "https://blog.csdn.net/chenwewi520feng/category_13223482.html",
+        "article_count": 53,
+        "views": 21415,
+        "favorites": 363,
+        "average_quality_score": 77,
+        "captured_at": "2026-12-30",
+        "note": "CSDN专栏页面公开展示数据快照；与本站56条索引记录的统计口径不同，不代表实时数据。"
+      }
     },
     "Flink": {
       "title": "Flink",
