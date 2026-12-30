@@ -3957,5 +3957,11 @@
       "type": "article",
       "title_status": "from_script"
     }
-  ]
+  ],
+  "counts": {
+    "total_unique_urls": 565,
+    "articles": 493,
+    "downloads": 69,
+    "external": 3
+  }
 }
