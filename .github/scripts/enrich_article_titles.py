@@ -113,6 +113,10 @@ def main():
 
     accounts = sorted({account_for(row[0]) for row in rows if row[3] == "article"})
     title_maps = {username: fetch_account_titles(username) for username in accounts}
+    # CSDN subdomains can be legacy aliases of the same account; article IDs are globally unique.
+    all_titles = {}
+    for titles in title_maps.values():
+        all_titles.update(titles)
 
     updated_api = 0
     updated_page = 0
@@ -142,8 +146,7 @@ def main():
 
         if kind == "article":
             match = re.search(r"/(?:article/details/|article/)(\d+)", url)
-            username = account_for(url)
-            title = title_maps.get(username, {}).get(match.group(1)) if match else ""
+            title = all_titles.get(match.group(1)) if match else ""
             if title and (placeholder or not current):
                 row[1] = title
                 row[4] = "from_csdn_api"
