@@ -5,7 +5,6 @@ on:
     paths:
       - "index.html"
       - "data/catalog.json"
-      - "data/catalog.json"
       - ".github/scripts/generate_static_site.py"
       - ".github/workflows/generate-static-site.yml"
   workflow_dispatch:
@@ -28,4 +27,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: regenerate static topic pages and feeds"
-          file_pattern: "topics/** learning/** knowledge-map/** tags/** sitemap.xml rss.xml robots.txt"
+          file_pattern: "about/** topics/** learning/** knowledge-map/** tags/** sitemap.xml rss.xml robots.txt"
