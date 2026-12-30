@@ -5,8 +5,7 @@
     "ChatBI": {
       "title": "ChatBI",
       "organization_type": "系列教程型",
-      "description": "围绕从零搭建 AI 驱动 BI 系统，以实际项目开发为主线，按技术路线循序渐进；按篇章组织，每篇内部保留分段文章及完整版本，同篇文章按目录中可核实的发布时间排列。",
-      "ordering_note": "作者专题导读说明该系列以实际项目开发为主线，按技术路线循序渐进；作者另有持续更新的文章目录。当前按第1至第11篇编号分组，同篇内按目录中可核实的发布时间排列。",
+      "description": "围绕从零搭建 AI 驱动 BI 系统，以实际项目开发为主线，按篇章组织，保留分段文章及完整版本。",
       "verification_status": "chapter_grouping_from_titles; guide_content_partially_unverified",
       "source_guides": [
         {
@@ -33,7 +32,7 @@
         {
           "id": "chapter-1",
           "title": "第1篇：ChatBI 项目环境搭建与基础工程初始化",
-          "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
+          "description": "完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/170735684"
           ]
@@ -41,7 +40,7 @@
         {
           "id": "chapter-2",
           "title": "第2篇：数据库元数据采集与结构化管理",
-          "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
+          "description": "完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/170696491",
             "https://alanchan2win.blog.csdn.net/article/details/171105814",
@@ -51,7 +50,7 @@
         {
           "id": "chapter-3",
           "title": "第3篇：基于向量检索的数据库 Schema 检索服务构建",
-          "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
+          "description": "完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/170897950",
             "https://alanchan2win.blog.csdn.net/article/details/171106003",
@@ -63,7 +62,7 @@
         {
           "id": "chapter-4",
           "title": "第4篇：基于 LLM 的 Text2SQL Agent 构建与 SQL 处理",
-          "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
+          "description": "完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/171608534",
             "https://alanchan2win.blog.csdn.net/article/details/171608551",
@@ -74,7 +73,7 @@
         {
           "id": "chapter-5",
           "title": "第5篇：基于 FastAPI 的 ChatBI 对话 API 实现",
-          "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
+          "description": "完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/170898924"
           ]
@@ -82,7 +81,7 @@
         {
           "id": "chapter-6",
           "title": "第6篇：基于 LangGraph 的 Text2SQL 工作流构建与验证",
-          "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
+          "description": "完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/171108082",
             "https://alanchan2win.blog.csdn.net/article/details/171108128",
@@ -102,7 +101,7 @@
         {
           "id": "chapter-7",
           "title": "第7篇：FastAPI 架构完善与 LangGraph 流式接口集成",
-          "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
+          "description": "完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/172225218",
             "https://alanchan2win.blog.csdn.net/article/details/172225452",
@@ -114,7 +113,7 @@
         {
           "id": "chapter-8",
           "title": "第8篇：Text2SQL 查询结果获取、结构化处理与智能分析",
-          "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
+          "description": "完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/172318780",
             "https://alanchan2win.blog.csdn.net/article/details/172318800",
@@ -126,7 +125,7 @@
         {
           "id": "chapter-9",
           "title": "第9篇：ChatBI 查询结果可视化与智能图表推荐",
-          "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
+          "description": "完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/172671045",
             "https://alanchan2win.blog.csdn.net/article/details/172671237",
@@ -139,7 +138,7 @@
         {
           "id": "chapter-10",
           "title": "第10篇：ChatBI 项目路径配置统一与模块引用重构",
-          "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
+          "description": "完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/172675364",
             "https://alanchan2win.blog.csdn.net/article/details/172675460",
@@ -154,7 +153,7 @@
         {
           "id": "chapter-11",
           "title": "第11篇：FastAPI 服务架构完善与多路由 API 集成",
-          "description": "同一篇章的分段文章按已记录的发布时间排列；完整版本与分段内容均保留。",
+          "description": "完整版本与分段内容均保留。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/173204457",
             "https://alanchan2win.blog.csdn.net/article/details/173204470",
@@ -170,8 +169,7 @@
     "Flink": {
       "title": "Flink",
       "organization_type": "知识体系型 + 系列教程型 + 示例集合型",
-      "description": "围绕 Flink 部署、基础开发、Table API 与 SQL、连接器、监控及应用示例组织内容；按照作者系列索引的专题板块及板块内顺序展示，保留各系列自身的编号体系。",
-      "ordering_note": "按照作者系列索引的专题板块和板块内顺序组织；不同板块使用各自的编号体系，不进行跨板块的全局排序。",
+      "description": "围绕 Flink 部署、基础开发、Table API 与 SQL、连接器、监控及应用示例组织内容。",
       "verification_status": "author_index_read_and_matched",
       "source_guides": [
         {
@@ -338,7 +336,7 @@
         {
           "id": "examples",
           "title": "Flink 示例专栏",
-          "description": "作者明确说明该专栏以具体可运行示例为主，不再按知识目录细分；这里保留索引中的示例排列。",
+          "description": "以具体可运行示例为主。",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/134781106",
             "https://blog.csdn.net/chenwewi520feng/article/details/134781130",
@@ -427,8 +425,7 @@
     "运维监控": {
       "title": "运维监控",
       "organization_type": "系列教程型 + 问题实践型",
-      "description": "围绕 Prometheus 和 InfluxDB 2.0 两条监控实践线索组织内容，涵盖数据采集、监控组件与 Grafana 展示；各系列按作者汇总索引中的板块和文章顺序排列。",
-      "ordering_note": "各系列板块及文章顺序遵循作者《运维监控系列文章汇总索引》。",
+      "description": "围绕 Prometheus 和 InfluxDB 2.0 两条监控实践线索组织内容，涵盖数据采集、监控组件与 Grafana 展示。",
       "verification_status": "author_index_read_and_matched; catalog_count_difference",
       "source_guides": [
         {
@@ -491,7 +488,6 @@
       "title": "Hadoop",
       "organization_type": "系列教程型",
       "description": "按文章标题中的系列编号分为 HDFS 基础与管理、MapReduce 与 YARN 两个阶段。",
-      "ordering_note": "按文章标题中的明确编号组织；HDFS 相关内容为第1至14篇，MapReduce 与 YARN 相关内容为第15至23篇。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -540,15 +536,14 @@
     "下载资源": {
       "title": "下载资源",
       "organization_type": "资源集合型",
-      "description": "按所属技术领域和资源类型分组，组内依照资源标题中的编号排列；保留原始资源入口，作为资料集合使用，不设置课程式阅读顺序。",
-      "ordering_note": "按资源标题识别所属技术领域，组内依照原有文章编号排列。",
+      "description": "按技术领域和资源类型分组，保留原始资源入口，作为资料集合使用。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "hadoop",
           "title": "Hadoop / HDFS / MapReduce 资源",
-          "description": "下载资源按技术领域归类，组内按标题编号排列。",
+          "description": "Hadoop、HDFS 与 MapReduce 相关资源。",
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87839074",
             "https://download.csdn.net/download/chenwewi520feng/87839082",
@@ -579,7 +574,7 @@
         {
           "id": "zookeeper",
           "title": "ZooKeeper 资源",
-          "description": "下载资源按技术领域归类，组内按标题编号排列。",
+          "description": "ZooKeeper 相关资源。",
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87838131",
             "https://download.csdn.net/download/chenwewi520feng/87838140",
@@ -592,7 +587,7 @@
         {
           "id": "hive-impala",
           "title": "Hive / Impala 资源",
-          "description": "下载资源按技术领域归类，组内按标题编号排列。",
+          "description": "Hive 与 Impala 相关资源。",
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87838169",
             "https://download.csdn.net/download/chenwewi520feng/87838175"
@@ -602,7 +597,7 @@
         {
           "id": "clickhouse",
           "title": "ClickHouse 资源",
-          "description": "下载资源按技术领域归类，组内按标题编号排列。",
+          "description": "ClickHouse 相关资源。",
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87837877",
             "https://download.csdn.net/download/chenwewi520feng/87837897",
@@ -615,7 +610,7 @@
         {
           "id": "datax",
           "title": "DataX 资源",
-          "description": "下载资源按技术领域归类，组内按标题编号排列。",
+          "description": "DataX 相关资源。",
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87837949",
             "https://download.csdn.net/download/chenwewi520feng/87837959",
@@ -628,7 +623,7 @@
         {
           "id": "sqoop",
           "title": "Sqoop 资源",
-          "description": "下载资源按技术领域归类，组内按标题编号排列。",
+          "description": "Sqoop 相关资源。",
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87837719",
             "https://download.csdn.net/download/chenwewi520feng/87837728",
@@ -640,7 +635,7 @@
         {
           "id": "kafka",
           "title": "Kafka 资源",
-          "description": "下载资源按技术领域归类，组内按标题编号排列。",
+          "description": "Kafka 相关资源。",
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87838796",
             "https://download.csdn.net/download/chenwewi520feng/87838798",
@@ -653,7 +648,7 @@
         {
           "id": "nifi",
           "title": "Apache NiFi 资源",
-          "description": "下载资源按技术领域归类，组内按标题编号排列。",
+          "description": "Apache NiFi 相关资源。",
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87838914",
             "https://download.csdn.net/download/chenwewi520feng/87838919",
@@ -670,7 +665,7 @@
         {
           "id": "azkaban",
           "title": "Azkaban 资源",
-          "description": "下载资源按技术领域归类，组内按标题编号排列。",
+          "description": "Azkaban 相关资源。",
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87837785",
             "https://download.csdn.net/download/chenwewi520feng/87837799",
@@ -682,7 +677,7 @@
         {
           "id": "druid",
           "title": "Druid 资源",
-          "description": "下载资源按技术领域归类，组内按标题编号排列。",
+          "description": "Druid 相关资源。",
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87813728",
             "https://download.csdn.net/download/chenwewi520feng/87813732",
@@ -696,7 +691,7 @@
         {
           "id": "spring",
           "title": "Spring / REST 资源",
-          "description": "下载资源按技术领域归类，组内按标题编号排列。",
+          "description": "Spring 与 REST 相关资源。",
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87838105"
           ],
@@ -710,8 +705,7 @@
     "Zookeeper": {
       "title": "Zookeeper",
       "organization_type": "系列教程型 + 技术参考型",
-      "description": "按标题编号组织 ZooKeeper 与 Curator 系列，并将 Linux 环境准备文章单独归入环境基础。",
-      "ordering_note": "ZooKeeper 与 Curator 系列按标题编号1至5连续排列。",
+      "description": "收录 ZooKeeper 与 Curator 系列文章，以及 Linux 环境准备内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -740,15 +734,14 @@
     "ClickHouse": {
       "title": "ClickHouse",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 ClickHouse 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "ClickHouse 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "ClickHouse 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/130499343",
             "https://blog.csdn.net/chenwewi520feng/article/details/130501799",
@@ -765,15 +758,14 @@
     "DataX": {
       "title": "DataX",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 DataX 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "DataX 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "DataX 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/130508837",
             "https://blog.csdn.net/chenwewi520feng/article/details/130509875",
@@ -790,15 +782,14 @@
     "Sqoop": {
       "title": "Sqoop",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Sqoop 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "Sqoop 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "Sqoop 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/130571742",
             "https://blog.csdn.net/chenwewi520feng/article/details/130572275",
@@ -814,15 +805,14 @@
     "Kafka": {
       "title": "Kafka",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Kafka 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "Kafka 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "Kafka 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/130575377",
             "https://blog.csdn.net/chenwewi520feng/article/details/130577664",
@@ -839,15 +829,14 @@
     "Apache NiFi": {
       "title": "Apache NiFi",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Apache NiFi 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "Apache NiFi 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "Apache NiFi 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/130595158",
             "https://blog.csdn.net/chenwewi520feng/article/details/130596577",
@@ -868,15 +857,14 @@
     "Azkaban": {
       "title": "Azkaban",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Azkaban 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "Azkaban 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "Azkaban 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/130728956",
             "https://blog.csdn.net/chenwewi520feng/article/details/130742118",
@@ -892,15 +880,14 @@
     "Druid": {
       "title": "Druid",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Druid 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "Druid 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "Druid 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/130769332",
             "https://blog.csdn.net/chenwewi520feng/article/details/130800601",
@@ -918,15 +905,14 @@
     "HBase": {
       "title": "HBase",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 HBase 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "HBase 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "HBase 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/130940848",
             "https://blog.csdn.net/chenwewi520feng/article/details/130941987",
@@ -946,15 +932,14 @@
     "Hive": {
       "title": "Hive",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Hive 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "Hive 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "Hive 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/131042478",
             "https://blog.csdn.net/chenwewi520feng/article/details/131044112",
@@ -980,7 +965,6 @@
       "title": "CDH",
       "organization_type": "技术参考型",
       "description": "以独立参考文章为主，按具体技术主题查阅。",
-      "ordering_note": "文章按主题分类。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1001,15 +985,14 @@
     "Java": {
       "title": "Java",
       "organization_type": "多系列知识体系型",
-      "description": "按标题中的系列名称分别组织线程与线程池、Byteman 程序运行监控、数据安全等内容；未标明系列的 Java 文章归入 java基础。",
-      "ordering_note": "各明确系列内部按编号排列；其他 Java 基础文章单独归入 java基础。",
+      "description": "按系列组织 Java 线程与线程池、Byteman 程序运行监控、数据安全等内容；未标明系列的文章归入 java基础。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "thread",
           "title": "Java 线程及线程池系列",
-          "description": "按标题中的系列编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/131168589",
             "https://blog.csdn.net/chenwewi520feng/article/details/131172896",
@@ -1019,7 +1002,7 @@
         {
           "id": "byteman",
           "title": "Java 程序运行监控 Byteman 系列",
-          "description": "按标题中的系列编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/131239314",
             "https://blog.csdn.net/chenwewi520feng/article/details/131246691",
@@ -1029,7 +1012,7 @@
         {
           "id": "security",
           "title": "Java 数据安全系列",
-          "description": "按标题中的系列编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/131280324",
             "https://blog.csdn.net/chenwewi520feng/article/details/131302314",
@@ -1061,7 +1044,6 @@
       "title": "Spark",
       "organization_type": "技术参考型",
       "description": "以独立参考文章为主，按具体技术主题查阅。",
-      "ordering_note": "文章按主题分类。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1084,15 +1066,14 @@
     "Kylin": {
       "title": "Kylin",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Kylin 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "Kylin 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "Kylin 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/131343015",
             "https://blog.csdn.net/chenwewi520feng/article/details/131370319",
@@ -1110,15 +1091,14 @@
     "Kudu": {
       "title": "Kudu",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Kudu 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "Kudu 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "Kudu 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/131429237",
             "https://blog.csdn.net/chenwewi520feng/article/details/131431905",
@@ -1133,15 +1113,14 @@
     "Impala": {
       "title": "Impala",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Impala 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "Impala 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "Impala 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/131454068",
             "https://blog.csdn.net/chenwewi520feng/article/details/131454952"
@@ -1155,15 +1134,14 @@
     "Elasticsearch": {
       "title": "Elasticsearch",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Elasticsearch 系列。",
-      "ordering_note": "按标题中明确的文章编号升序排列。",
+      "description": "Elasticsearch 系列文章与实践内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "numbered-series",
           "title": "Elasticsearch 系列文章",
-          "description": "按作者标题编号排列。",
+          "description": "",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/131456252",
             "https://blog.csdn.net/chenwewi520feng/article/details/131456165",
@@ -1184,15 +1162,14 @@
     "Superset": {
       "title": "Superset",
       "organization_type": "系列教程型",
-      "description": "由部署和基本使用两部分组成，按标题中的（一）、（二）顺序排列。",
-      "ordering_note": "按标题中的（一）、（二）排列。",
+      "description": "收录 Superset 部署验证、基本使用与权限控制内容。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "superset-series",
           "title": "Superset 入门与使用",
-          "description": "先部署验证，再介绍基本使用和权限控制。",
+          "description": "部署验证、基本使用与权限控制。",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/131516262",
             "https://blog.csdn.net/chenwewi520feng/article/details/131517077"
@@ -1206,8 +1183,7 @@
     "Flink电子书": {
       "title": "Flink电子书",
       "organization_type": "电子书章节型",
-      "description": "按《Flink原理与实战（Java版）》的书籍目录组织章节和节次；同一章节先列分节文章，再列整章版本。",
-      "ordering_note": "按书籍章节号、节次排列；同一章节的分节内容先展示，整章版本置于该章末尾。此顺序来自文章标题中的书籍章节结构。",
+      "description": "收录《Flink原理与实战（Java版）》各章节及分节内容。",
       "verification_status": "title_based_organization",
       "source_guides": [
         {
@@ -1220,7 +1196,7 @@
         {
           "id": "book-directory",
           "title": "书籍目录",
-          "description": "作者提供的电子书目录结构。",
+          "description": "本章分节内容与整章版本。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/154637342"
           ]
@@ -1228,7 +1204,7 @@
         {
           "id": "chapter-1",
           "title": "第1章：Flink快速入门",
-          "description": "按书籍章节和节次组织；整章版本放在本章分节内容之后。",
+          "description": "本章分节内容与整章版本。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/154639542",
             "https://alanchan2win.blog.csdn.net/article/details/154639411",
@@ -1239,7 +1215,7 @@
         {
           "id": "chapter-2",
           "title": "第2章：Flink的入门",
-          "description": "按书籍章节和节次组织；整章版本放在本章分节内容之后。",
+          "description": "本章分节内容与整章版本。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/154695487",
             "https://alanchan2win.blog.csdn.net/article/details/154695604",
@@ -1254,7 +1230,7 @@
         {
           "id": "chapter-3",
           "title": "第3章：Flink的工作原理与架构",
-          "description": "按书籍章节和节次组织；整章版本放在本章分节内容之后。",
+          "description": "本章分节内容与整章版本。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/154697646",
             "https://alanchan2win.blog.csdn.net/article/details/154697684",
@@ -1266,7 +1242,7 @@
         {
           "id": "chapter-4",
           "title": "第4章：Flink的时间与窗口",
-          "description": "按书籍章节和节次组织；整章版本放在本章分节内容之后。",
+          "description": "本章分节内容与整章版本。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/154839348",
             "https://alanchan2win.blog.csdn.net/article/details/154839377",
@@ -1278,7 +1254,7 @@
         {
           "id": "chapter-5",
           "title": "第5章：Flink的状态与容错",
-          "description": "按书籍章节和节次组织；整章版本放在本章分节内容之后。",
+          "description": "本章分节内容与整章版本。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/154839722",
             "https://alanchan2win.blog.csdn.net/article/details/154839957",
@@ -1294,7 +1270,7 @@
         {
           "id": "chapter-6",
           "title": "第6章：Flink的 DataStream API",
-          "description": "按书籍章节和节次组织；整章版本放在本章分节内容之后。",
+          "description": "本章分节内容与整章版本。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/154841561",
             "https://alanchan2win.blog.csdn.net/article/details/154841630",
@@ -1310,7 +1286,7 @@
         {
           "id": "chapter-7",
           "title": "第7章：Flink的 Table API & SQL",
-          "description": "按书籍章节和节次组织；整章版本放在本章分节内容之后。",
+          "description": "本章分节内容与整章版本。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/154841876",
             "https://alanchan2win.blog.csdn.net/article/details/154841903",
@@ -1335,7 +1311,7 @@
         {
           "id": "chapter-8",
           "title": "第8章：Flink的 Connectors",
-          "description": "按书籍章节和节次组织；整章版本放在本章分节内容之后。",
+          "description": "本章分节内容与整章版本。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/155346412",
             "https://alanchan2win.blog.csdn.net/article/details/155346692",
@@ -1348,7 +1324,7 @@
         {
           "id": "chapter-9",
           "title": "第9章：Flink的监控与优化",
-          "description": "按书籍章节和节次组织；整章版本放在本章分节内容之后。",
+          "description": "本章分节内容与整章版本。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/155348014",
             "https://alanchan2win.blog.csdn.net/article/details/155348076",
@@ -1361,7 +1337,7 @@
         {
           "id": "chapter-10",
           "title": "第10章：Flink的 CEP",
-          "description": "按书籍章节和节次组织；整章版本放在本章分节内容之后。",
+          "description": "本章分节内容与整章版本。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/155351866",
             "https://alanchan2win.blog.csdn.net/article/details/155351882",
@@ -1375,7 +1351,7 @@
         {
           "id": "chapter-11",
           "title": "第11章：Flink的应用",
-          "description": "按书籍章节和节次组织；整章版本放在本章分节内容之后。",
+          "description": "本章分节内容与整章版本。",
           "article_urls": [
             "https://alanchan2win.blog.csdn.net/article/details/155352323",
             "https://alanchan2win.blog.csdn.net/article/details/155352349",
@@ -1401,7 +1377,6 @@
       "title": "Spring AI",
       "organization_type": "技术参考型",
       "description": "以独立参考文章为主，按具体技术主题查阅。",
-      "ordering_note": "文章按主题分类。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1425,7 +1400,6 @@
       "title": "Spring",
       "organization_type": "技术参考型",
       "description": "以独立参考文章为主，按具体技术主题查阅。",
-      "ordering_note": "文章按主题分类。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1446,8 +1420,7 @@
     "Spring Batch": {
       "title": "Spring Batch",
       "organization_type": "多系列教程型",
-      "description": "分为 Spring Batch 教程和 Spring Boot CRUD 与测试示例两个独立系列；各系列内部按标题中的篇章编号排列，两个系列之间不建立前后依赖。",
-      "ordering_note": "按系列标题拆分；每个系列内部按标题中的篇章编号排列，两个系列之间不建立前后依赖。",
+      "description": "分为 Spring Batch 教程和 Spring Boot CRUD 与测试示例两个独立系列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1483,7 +1456,6 @@
       "title": "外部文章",
       "organization_type": "外部资源集合型",
       "description": "收录与 Flink 番外篇相关的外部平台文章及不同平台版本，仅作为外部参考链接，不建立前后阅读关系。",
-      "ordering_note": "这些链接属于外部平台资源，其中可能存在同一文章的不同平台版本；仅作为外部参考，不建立前后阅读关系。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1507,14 +1479,13 @@
       "title": "应用实例",
       "organization_type": "示例专题型",
       "description": "收录 Hive 与 Impala 存储格式性能对比的上下篇实践文章。",
-      "ordering_note": "上下篇按（一）、（二）的内容顺序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
         {
           "id": "hive-impala-performance",
           "title": "Hive 与 Impala 存储格式性能对比",
-          "description": "同一主题的上下篇，按（一）、（二）排列。",
+          "description": "同一主题的上下篇。",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/130465139",
             "https://blog.csdn.net/chenwewi520feng/article/details/130465463"
