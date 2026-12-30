@@ -6,7 +6,7 @@
       "title": "ChatBI",
       "organization_type": "系列教程型",
       "description": "围绕从零搭建 AI 驱动 BI 系统的系列教程，按篇章组织；每篇内部保留分段文章及完整版本。",
-      "ordering_note": "当前按文章标题中的篇章编号分组，同篇分段按目录中可核实的发布时间排列。作者提供的两篇专题说明作为路线依据；第二篇说明目前未能从公开页面读取，后续应以其原文核验章节内部的细节顺序。",
+      "ordering_note": "作者专题导读说明该系列以实际项目开发为主线，按技术路线循序渐进；作者另有持续更新的文章目录。当前按第1至第11篇编号分组，同篇内按目录中可核实的发布时间排列。",
       "verification_status": "chapter_grouping_from_titles; guide_content_partially_unverified",
       "source_guides": [
         {
@@ -15,10 +15,10 @@
           "catalogued": true
         },
         {
-          "title": "作者补充的 ChatBI 专题说明",
+          "title": "ChatBI 文章目录（持续更新）",
           "url": "https://alanchan2win.blog.csdn.net/article/details/171810841",
           "catalogued": false,
-          "note": "该链接未匹配到当前文章索引；保留为路线依据，不擅自新增文章记录。"
+          "note": "作者博客公开文章列表中可见同名目录及其摘要；该链接作为作者目录依据保留，不单独加入56篇文章清单。"
         }
       ],
       "sections": [
@@ -179,9 +179,10 @@
           "catalogued": true
         },
         {
-          "title": "运维监控系列文章汇总索引（由 Flink 索引关联发现，尚未读取正文）",
-          "url": "https://alanchan2win.blog.csdn.net/article/details/142202323",
-          "catalogued": false
+          "title": "运维监控系列文章汇总索引",
+          "url": "https://blog.csdn.net/chenwewi520feng/article/details/142202323",
+          "catalogued": true,
+          "note": "该索引明确列出 Prometheus 与 InfluxDB 2.0 两个系列。"
         }
       ],
       "sections": [
@@ -419,6 +420,67 @@
       "cross_category_urls": [
         "https://alanchan2win.blog.csdn.net/article/details/142056355"
       ]
+    },
+    "运维监控": {
+      "title": "运维监控",
+      "organization_type": "系列教程型 + 问题实践型",
+      "description": "作者的运维监控索引将内容分为 Prometheus 系列和 InfluxDB 2.0 系列，分别围绕不同监控数据源、采集组件和 Grafana 展示组织实践文章。",
+      "ordering_note": "板块及文章顺序遵循作者《运维监控系列文章汇总索引》。当前网站已匹配索引中可点击的20篇具体文章；作者专栏页面显示22篇文章，和当前网站21条分类记录（含索引文章）存在1条数量差异，未推测缺失文章。",
+      "verification_status": "author_index_read_and_matched; catalog_count_difference",
+      "source_guides": [
+        {
+          "title": "运维监控系列文章汇总索引",
+          "url": "https://blog.csdn.net/chenwewi520feng/article/details/142202323",
+          "catalogued": true
+        }
+      ],
+      "sections": [
+        {
+          "id": "prometheus",
+          "title": "Prometheus 系列",
+          "description": "通过 Prometheus、Exporter 与 Grafana 监控 Linux、Tomcat、Spring Boot、Flink、Zookeeper、Kafka 及业务接口。",
+          "article_urls": [
+            "https://alanchan2win.blog.csdn.net/article/details/141818565",
+            "https://alanchan2win.blog.csdn.net/article/details/141818596",
+            "https://alanchan2win.blog.csdn.net/article/details/141623081",
+            "https://alanchan2win.blog.csdn.net/article/details/141863833",
+            "https://alanchan2win.blog.csdn.net/article/details/141928536",
+            "https://alanchan2win.blog.csdn.net/article/details/142056355",
+            "https://alanchan2win.blog.csdn.net/article/details/141951983",
+            "https://alanchan2win.blog.csdn.net/article/details/141953591",
+            "https://alanchan2win.blog.csdn.net/article/details/142204047",
+            "https://alanchan2win.blog.csdn.net/article/details/142204073",
+            "https://alanchan2win.blog.csdn.net/article/details/142162968"
+          ]
+        },
+        {
+          "id": "influxdb",
+          "title": "InfluxDB 2.0 系列",
+          "description": "通过 InfluxDB、Telegraf 与 Grafana 监控 Tomcat、Java 虚拟机及 JMeter 性能指标。",
+          "article_urls": [
+            "https://alanchan2win.blog.csdn.net/article/details/141857061",
+            "https://alanchan2win.blog.csdn.net/article/details/141857083",
+            "https://alanchan2win.blog.csdn.net/article/details/141820030",
+            "https://alanchan2win.blog.csdn.net/article/details/141883308",
+            "https://alanchan2win.blog.csdn.net/article/details/141883325",
+            "https://alanchan2win.blog.csdn.net/article/details/141629406",
+            "https://alanchan2win.blog.csdn.net/article/details/142203984",
+            "https://alanchan2win.blog.csdn.net/article/details/142204024",
+            "https://alanchan2win.blog.csdn.net/article/details/142080801"
+          ]
+        }
+      ],
+      "related_categories": [
+        "Flink"
+      ],
+      "supplemental_urls": [],
+      "index_unmatched": [
+        {
+          "title": "作者专栏显示22篇文章，当前网站分类收录21条记录（含索引文章）",
+          "reason": "当前网站匹配到20篇具体文章及1篇索引文章；作者索引的专栏计数多1篇，现有索引页面可见链接中未能定位差异项，暂不补造文章。"
+        }
+      ],
+      "cross_category_urls": []
     }
   }
 }
