@@ -5,7 +5,7 @@
     "ChatBI": {
       "title": "ChatBI",
       "organization_type": "系列教程型",
-      "description": "围绕从零搭建 AI 驱动 BI 系统，以实际项目开发为主线，按技术路线循序渐进；按第1至第11篇组织，每篇内部保留分段文章及完整版本，同篇文章按目录中可核实的发布时间排列。",
+      "description": "围绕从零搭建 AI 驱动 BI 系统，以实际项目开发为主线，按技术路线循序渐进；按篇章组织，每篇内部保留分段文章及完整版本，同篇文章按目录中可核实的发布时间排列。",
       "ordering_note": "作者专题导读说明该系列以实际项目开发为主线，按技术路线循序渐进；作者另有持续更新的文章目录。当前按第1至第11篇编号分组，同篇内按目录中可核实的发布时间排列。",
       "verification_status": "chapter_grouping_from_titles; guide_content_partially_unverified",
       "source_guides": [
@@ -488,7 +488,7 @@
     "Hadoop": {
       "title": "Hadoop",
       "organization_type": "系列教程型",
-      "description": "按文章标题中的系列编号分为 HDFS 基础与管理、MapReduce 与 YARN 两个阶段；第1至14篇为 HDFS 内容，第15至23篇为 MapReduce 与 YARN 内容，编号用于组织目录，不额外推断技术依赖。",
+      "description": "按文章标题中的系列编号分为 HDFS 基础与管理、MapReduce 与 YARN 两个阶段；编号用于组织目录，不额外推断技术依赖。",
       "ordering_note": "按文章标题中的明确编号组织；HDFS 相关内容为第1至14篇，MapReduce 与 YARN 相关内容为第15至23篇。编号表示作者系列顺序，不额外推断未写明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -719,7 +719,7 @@
     "Zookeeper": {
       "title": "Zookeeper",
       "organization_type": "系列教程型 + 技术参考型",
-      "description": "前五篇按标题编号组成 ZooKeeper 与 Curator 系列，其余分类内容作为补充文章保留，不与该系列建立未经确认的关联。",
+      "description": "按标题编号组织 ZooKeeper 与 Curator 系列；其他分类内容作为独立补充文章保留，不与该系列建立未经确认的关联。",
       "ordering_note": "ZooKeeper 系列按标题编号1至5排列；其他条目保留在补充区，不因当前分类位置而强行建立关联。",
       "verification_status": "title_based_organization",
       "source_guides": [],
