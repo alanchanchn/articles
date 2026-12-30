@@ -397,7 +397,8 @@
             "https://alanchan2win.blog.csdn.net/article/details/135452234",
             "https://alanchan2win.blog.csdn.net/article/details/135459360",
             "https://alanchan2win.blog.csdn.net/article/details/135459429"
-          ]
+          ],
+          "show_navigation": false
         }
       ],
       "related_categories": [
@@ -568,7 +569,8 @@
             "https://download.csdn.net/download/chenwewi520feng/87839256",
             "https://download.csdn.net/download/chenwewi520feng/87839260",
             "https://download.csdn.net/download/chenwewi520feng/87839263"
-          ]
+          ],
+          "show_navigation": false
         },
         {
           "id": "zookeeper",
@@ -580,7 +582,8 @@
             "https://download.csdn.net/download/chenwewi520feng/87838151",
             "https://download.csdn.net/download/chenwewi520feng/87838158",
             "https://download.csdn.net/download/chenwewi520feng/87838164"
-          ]
+          ],
+          "show_navigation": false
         },
         {
           "id": "hive-impala",
@@ -589,7 +592,8 @@
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87838175",
             "https://download.csdn.net/download/chenwewi520feng/87838169"
-          ]
+          ],
+          "show_navigation": false
         },
         {
           "id": "clickhouse",
@@ -601,7 +605,8 @@
             "https://download.csdn.net/download/chenwewi520feng/87837910",
             "https://download.csdn.net/download/chenwewi520feng/87837916",
             "https://download.csdn.net/download/chenwewi520feng/87837925"
-          ]
+          ],
+          "show_navigation": false
         },
         {
           "id": "datax",
@@ -613,7 +618,8 @@
             "https://download.csdn.net/download/chenwewi520feng/87837966",
             "https://download.csdn.net/download/chenwewi520feng/87838074",
             "https://download.csdn.net/download/chenwewi520feng/87838083"
-          ]
+          ],
+          "show_navigation": false
         },
         {
           "id": "sqoop",
@@ -624,7 +630,8 @@
             "https://download.csdn.net/download/chenwewi520feng/87837728",
             "https://download.csdn.net/download/chenwewi520feng/87837741",
             "https://download.csdn.net/download/chenwewi520feng/87837753"
-          ]
+          ],
+          "show_navigation": false
         },
         {
           "id": "kafka",
@@ -636,7 +643,8 @@
             "https://download.csdn.net/download/chenwewi520feng/87838800",
             "https://download.csdn.net/download/chenwewi520feng/87838806",
             "https://download.csdn.net/download/chenwewi520feng/87838908"
-          ]
+          ],
+          "show_navigation": false
         },
         {
           "id": "nifi",
@@ -652,7 +660,8 @@
             "https://download.csdn.net/download/chenwewi520feng/87838937",
             "https://download.csdn.net/download/chenwewi520feng/87839041",
             "https://download.csdn.net/download/chenwewi520feng/87839046"
-          ]
+          ],
+          "show_navigation": false
         },
         {
           "id": "azkaban",
@@ -663,7 +672,8 @@
             "https://download.csdn.net/download/chenwewi520feng/87837799",
             "https://download.csdn.net/download/chenwewi520feng/87837815",
             "https://download.csdn.net/download/chenwewi520feng/87837818"
-          ]
+          ],
+          "show_navigation": false
         },
         {
           "id": "druid",
@@ -676,7 +686,8 @@
             "https://download.csdn.net/download/chenwewi520feng/87813735",
             "https://download.csdn.net/download/chenwewi520feng/87813739",
             "https://download.csdn.net/download/chenwewi520feng/87813747"
-          ]
+          ],
+          "show_navigation": false
         },
         {
           "id": "spring",
@@ -684,7 +695,8 @@
           "description": "下载资源按技术领域归类，组内按标题编号排列。",
           "article_urls": [
             "https://download.csdn.net/download/chenwewi520feng/87838105"
-          ]
+          ],
+          "show_navigation": false
         }
       ],
       "related_categories": [
