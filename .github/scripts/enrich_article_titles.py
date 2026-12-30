@@ -14,7 +14,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import Counter
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
-from urllib.error import HTTPError
 
 DATA = "data/articles.json.gz.b64"
 API = "https://blog.csdn.net/community/home-api/v1/get-business-list"
@@ -27,7 +26,7 @@ def get(url, referer="https://blog.csdn.net/"):
         "Accept": "application/json,text/html,*/*",
         "Referer": referer,
     })
-    with urlopen(request, timeout=10) as response:
+    with urlopen(request, timeout=25) as response:
         return response.read()
 
 
@@ -51,7 +50,6 @@ def account_for(url):
 
 def fetch_account_titles(username):
     found = {}
-    total = None
     for page in range(1, 31):
         params = {
             "page": page, "size": 100, "businessType": "blog", "orderby": "",
@@ -62,11 +60,6 @@ def fetch_account_titles(username):
             payload = json.loads(get(url).decode("utf-8", "replace"))
             data = payload.get("data") or {}
             items = data.get("list") or []
-            if total is None and data.get("total") is not None:
-                try:
-                    total = int(data.get("total"))
-                except (TypeError, ValueError):
-                    total = None
             if not items:
                 break
             for item in items:
@@ -74,15 +67,135 @@ def fetch_account_titles(username):
                 title = clean_title(item.get("title"))
                 if article_id and title:
                     found[article_id] = title
-            if total is not None and len(found) >= total:
-                break
-            # The API's noMore flag can be premature while total still indicates
-            # additional records; only trust it on a short final page.
+            # CSDN may set noMore prematurely even when a full page is returned.
             if len(items) < 20 and data.get("noMore") is True:
                 break
         except Exception as exc:
-            print(f"[WARN] CSDN API {username} page {page}: {exc}")
+            print(f"[WARN] CSDN API {username} page {page}: {exc}", flush=True)
             break
         time.sleep(0.6)
-    print(f"[INFO] {username}: fetched {len(found)} article titles")
+    print(f"[INFO] {username}: fetched {len(found)} article titles", flush=True)
     return found
+
+
+def fetch_page_title(url):
+    parsed = urlparse(url)
+    referer = f"{parsed.scheme}://{parsed.netloc}/"
+    try:
+        document = get(url, referer).decode("utf-8", "replace")
+        patterns = (
+            r'<meta[^>]+property="og:title"[^>]+content="([^"]+)',
+            r'<meta[^>]+content="([^"]+)"[^>]+property="og:title"',
+            r'<title[^>]*>(.*?)</title>',
+        )
+        for pattern in patterns:
+            match = re.search(pattern, document, re.I | re.S)
+            if match:
+                title = clean_title(match.group(1))
+                if title:
+                    return title
+    except Exception as exc:
+        print(f"[WARN] page metadata {url}: {exc}", flush=True)
+    return ""
+
+
+def main():
+    with open(DATA, "rb") as source:
+        packed = source.read().strip()
+    document = json.loads(gzip.decompress(base64.b64decode(packed)).decode("utf-8"))
+    rows = document["articles"]
+
+    accounts = sorted({account_for(row[0]) for row in rows if row[3] == "article"})
+    title_maps = {username: fetch_account_titles(username) for username in accounts}
+
+    # Legacy CSDN subdomains can be aliases of the same author account.
+    # Article IDs are globally unique, so match against the union of returned IDs.
+    all_titles = {}
+    for titles in title_maps.values():
+        all_titles.update(titles)
+
+    updated_api = 0
+    updated_page = 0
+    unresolved = []
+
+    # Only the three external links are fetched here. CSDN download pages
+    # return HTTP 521 from the public runner, so do not repeatedly request them.
+    page_candidates = [
+        row for row in rows
+        if row[3] == "external" and (
+            row[4] == "needs_verification"
+            or "标题待核实" in (row[1] or "")
+            or (row[1] or "").startswith(("文章 ", "下载资源 ", "外部文章 "))
+        )
+    ]
+    page_titles = {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {pool.submit(fetch_page_title, row[0]): row[0] for row in page_candidates}
+        for future in as_completed(futures):
+            url = futures[future]
+            try:
+                page_titles[url] = future.result()
+            except Exception as exc:
+                print(f"[WARN] page title lookup {url}: {exc}", flush=True)
+                page_titles[url] = ""
+
+    for row in rows:
+        url, old_title, category, kind, status = row[:5]
+        current = old_title or ""
+        placeholder = (
+            status == "needs_verification"
+            or "标题待核实" in current
+            or current.startswith(("文章 ", "下载资源 ", "外部文章 "))
+        )
+
+        if kind == "article":
+            match = re.search(r"/(?:article/details/|article/)(\d+)", url)
+            title = all_titles.get(match.group(1)) if match else ""
+            if title and (placeholder or not current):
+                row[1] = title
+                row[4] = "from_csdn_api"
+                updated_api += 1
+        elif kind == "external" and placeholder:
+            title = page_titles.get(url, "")
+            if title:
+                row[1] = title
+                row[4] = "from_page"
+                updated_page += 1
+
+        if row[4] == "needs_verification":
+            unresolved.append({"url": url, "title": row[1], "type": kind})
+        del row[5:]
+
+    counts = Counter(row[3] for row in rows)
+    document["counts"] = {
+        "total_unique_urls": len(rows),
+        "articles": counts["article"],
+        "downloads": counts["download"],
+        "external": counts["external"],
+    }
+
+    compressed = gzip.compress(
+        json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8"),
+        mtime=0,
+    )
+    with open(DATA, "wb") as output:
+        output.write(base64.b64encode(compressed) + b"\n")
+
+    report = {
+        "updated_from_csdn_api": updated_api,
+        "updated_from_page": updated_page,
+        "unresolved_count": len(unresolved),
+        "unresolved": unresolved,
+    }
+    with open("data/title_enrichment_report.json", "w", encoding="utf-8") as output:
+        json.dump(report, output, ensure_ascii=False, indent=2)
+
+    print(
+        f"[DONE] total={len(rows)} api={updated_api} "
+        f"page={updated_page} unresolved={len(unresolved)}",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()
