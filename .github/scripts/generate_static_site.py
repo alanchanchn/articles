@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Refreshed after catalog title/date enrichment; generated outputs must match the latest catalog.
 """Generate static, crawlable topic pages and site discovery feeds from source data."""
 import hashlib, html, json, re
 from pathlib import Path
