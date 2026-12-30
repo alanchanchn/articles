@@ -95,7 +95,7 @@ for category in categories:
         else:
             article_list = '<p class="meta">当前目录没有可访问的文章链接。</p>'
         route_sections.append(
-            '<details class="section" open><summary><b>' + e(section.get("title")) +
+            '<details class="section"><summary><b>' + e(section.get("title")) +
             '</b> · ' + str(len(section_articles)) + ' 篇</summary><p class="intro">' +
             e(section.get("description")) + '</p>' + article_list + '</details>'
         )
@@ -130,9 +130,9 @@ for category in categories:
     )
 
 learning_body = (
-    '<h1>专题系列阅读路线</h1><p class="intro">这里展示的是现有专题目录中已经明确的系列、阶段和文章顺序，不是根据技术名称自动拼出的课程。'
+    '<h1>专题系列阅读路线</h1><p class="intro">这里展示的是现有专题目录中已经明确的系列板块和文章顺序，不是根据技术名称自动拼出的课程。'
     '有作者索引或明确编号的专题按其顺序组织；没有确认阶段的分类只提供资料入口。</p>' +
-    '<div class="card"><b>阅读方式</b><p>先看每个专题的简介，再按目录阶段从上到下阅读。分段文章按专题配置顺序排列；'
+    '<div class="card"><b>阅读方式</b><p>先看每个专题的简介，再按目录板块顺序阅读。分段文章按专题配置顺序排列；'
     '下载资源和未纳入主线的基础文章保留在各自专题页，不擅自插入主线。</p></div>' +
     ''.join(learning_cards)
 )
