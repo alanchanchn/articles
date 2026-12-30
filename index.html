@@ -52,6 +52,11 @@ main{padding:28px 0 48px}.section-head{display:flex;align-items:end;justify-cont
  .home-right{grid-area:right}
  .home-left,.home-right{position:static;max-height:none;overflow:visible}
 }
+
+/* ChatBI 首页文章标题完整显示：允许标题换行，不再用单行省略隐藏后半部分 */
+#ongoingTopics .topic-feature .step{height:auto;min-height:42px;white-space:normal;overflow:hidden;align-items:start;padding:8px 9px;}
+#ongoingTopics .topic-feature .step .step-title{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:break-word;line-height:1.55;}
+#ongoingTopics .topic-feature .step-arrow{align-self:center;}
 @media(max-width:680px){
  .home-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "left" "right";gap:14px}
  .home-right{grid-template-columns:minmax(0,1fr)}
