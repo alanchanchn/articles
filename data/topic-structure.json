@@ -5,7 +5,7 @@
     "ChatBI": {
       "title": "ChatBI",
       "organization_type": "系列教程型",
-      "description": "围绕从零搭建 AI 驱动 BI 系统的系列教程，按篇章组织；每篇内部保留分段文章及完整版本。",
+      "description": "围绕从零搭建 AI 驱动 BI 系统，以实际项目开发为主线，按技术路线循序渐进；按第1至第11篇组织，每篇内部保留分段文章及完整版本，同篇文章按目录中可核实的发布时间排列。",
       "ordering_note": "作者专题导读说明该系列以实际项目开发为主线，按技术路线循序渐进；作者另有持续更新的文章目录。当前按第1至第11篇编号分组，同篇内按目录中可核实的发布时间排列。",
       "verification_status": "chapter_grouping_from_titles; guide_content_partially_unverified",
       "source_guides": [
@@ -169,7 +169,7 @@
     "Flink": {
       "title": "Flink",
       "organization_type": "知识体系型 + 系列教程型 + 示例集合型",
-      "description": "按照作者的《Flink 系列文章汇总索引》组织：五个知识专栏板块与一个独立示例专栏。板块顺序遵循原始索引，不对所有文章编号做全局排序。",
+      "description": "围绕 Flink 的部署、基础原理、Table API 与 SQL、监控及应用示例组织内容；按作者系列索引中的五个知识专栏板块和独立示例专栏排列，不对不同板块的文章编号做全局排序。",
       "ordering_note": "作者原文说明：文章编号按写作时的安排，整体编号可能不连续；每个专题内部的编号体系一致。页面按索引中的板块和板块内顺序展示。",
       "verification_status": "author_index_read_and_matched",
       "source_guides": [
@@ -425,7 +425,7 @@
     "运维监控": {
       "title": "运维监控",
       "organization_type": "系列教程型 + 问题实践型",
-      "description": "作者的运维监控索引将内容分为 Prometheus 系列和 InfluxDB 2.0 系列，分别围绕不同监控数据源、采集组件和 Grafana 展示组织实践文章。",
+      "description": "围绕 Prometheus 和 InfluxDB 2.0 两条监控实践线索组织内容，涵盖数据采集、监控组件与 Grafana 展示；各系列按作者汇总索引中的板块和文章顺序排列。",
       "ordering_note": "板块及文章顺序遵循作者《运维监控系列文章汇总索引》。当前网站已匹配索引中可点击的20篇具体文章；作者专栏页面显示22篇文章，和当前网站21条分类记录（含索引文章）存在1条数量差异，未推测缺失文章。",
       "verification_status": "author_index_read_and_matched; catalog_count_difference",
       "source_guides": [
@@ -487,7 +487,7 @@
     "Hadoop": {
       "title": "Hadoop",
       "organization_type": "系列教程型",
-      "description": "Hadoop 内容按标题编号分为 HDFS 基础与管理、MapReduce 与 YARN 两个阶段。",
+      "description": "按文章标题中的系列编号分为 HDFS 基础与管理、MapReduce 与 YARN 两个阶段；第1至14篇为 HDFS 内容，第15至23篇为 MapReduce 与 YARN 内容，编号用于组织目录，不额外推断技术依赖。",
       "ordering_note": "按文章标题中的明确编号组织；HDFS 相关内容为第1至14篇，MapReduce 与 YARN 相关内容为第15至23篇。编号表示作者系列顺序，不额外推断未写明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -537,7 +537,7 @@
     "下载资源": {
       "title": "下载资源",
       "organization_type": "资源集合型",
-      "description": "下载资源按所属技术领域分组，保留原有资源链接，不把资源集合当作独立课程。",
+      "description": "按所属技术领域和资源类型分组，组内依照资源标题中的编号排列；保留原始资源入口，作为资料集合使用，不设置课程式阅读顺序。",
       "ordering_note": "按资源标题识别所属技术领域，组内依照原有文章编号排列；这表示资源目录顺序，不代表阅读前置依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -718,7 +718,7 @@
     "Zookeeper": {
       "title": "Zookeeper",
       "organization_type": "系列教程型 + 技术参考型",
-      "description": "前五篇构成 ZooKeeper 与 Curator 系列；原分类中其余条目不属于这一组，保留为补充内容。",
+      "description": "前五篇按标题编号组成 ZooKeeper 与 Curator 系列，其余分类内容作为补充文章保留，不与该系列建立未经确认的关联。",
       "ordering_note": "ZooKeeper 系列按标题编号1至5排列；其他条目保留在补充区，不因当前分类位置而强行建立关联。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -749,7 +749,7 @@
     "ClickHouse": {
       "title": "ClickHouse",
       "organization_type": "系列教程型",
-      "description": "ClickHouse 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 ClickHouse 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -774,7 +774,7 @@
     "DataX": {
       "title": "DataX",
       "organization_type": "系列教程型",
-      "description": "DataX 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 DataX 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -799,7 +799,7 @@
     "Sqoop": {
       "title": "Sqoop",
       "organization_type": "系列教程型",
-      "description": "Sqoop 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 Sqoop 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -823,7 +823,7 @@
     "Kafka": {
       "title": "Kafka",
       "organization_type": "系列教程型",
-      "description": "Kafka 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 Kafka 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -848,7 +848,7 @@
     "Apache NiFi": {
       "title": "Apache NiFi",
       "organization_type": "系列教程型",
-      "description": "Apache NiFi 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 Apache NiFi 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -877,7 +877,7 @@
     "Azkaban": {
       "title": "Azkaban",
       "organization_type": "系列教程型",
-      "description": "Azkaban 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 Azkaban 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -901,7 +901,7 @@
     "Druid": {
       "title": "Druid",
       "organization_type": "系列教程型",
-      "description": "Druid 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 Druid 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -927,7 +927,7 @@
     "HBase": {
       "title": "HBase",
       "organization_type": "系列教程型",
-      "description": "HBase 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 HBase 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -955,7 +955,7 @@
     "Hive": {
       "title": "Hive",
       "organization_type": "系列教程型",
-      "description": "Hive 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 Hive 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -988,7 +988,7 @@
     "CDH": {
       "title": "CDH",
       "organization_type": "技术参考型",
-      "description": "本分类目前以独立参考文章为主，暂未发现足以证明统一系列顺序的索引。",
+      "description": "以独立参考文章为主，按具体技术主题查阅；目前没有足以确认统一系列顺序的目录，因此不设置前置、后续或学习顺序。",
       "ordering_note": "文章按主题收录，不强行指定前置、后续或学习顺序。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -1010,7 +1010,7 @@
     "Java": {
       "title": "Java",
       "organization_type": "多系列知识体系型",
-      "description": "Java 分类包含线程与线程池、Byteman 运行监控、数据安全等多个独立系列，以及若干单篇参考文章。",
+      "description": "按标题中的系列名称分别组织线程与线程池、Byteman 程序运行监控、数据安全等内容；各系列内部按明确编号排列，未标明系列的文章作为独立参考内容。",
       "ordering_note": "按标题中的明确系列名称拆分；各系列内部按编号排列。没有系列标识的文章放入独立参考区，不混入其他系列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -1067,7 +1067,7 @@
     "Spark": {
       "title": "Spark",
       "organization_type": "技术参考型",
-      "description": "本分类目前以独立参考文章为主，暂未发现足以证明统一系列顺序的索引。",
+      "description": "以独立参考文章为主，按具体技术主题查阅；目前没有足以确认统一系列顺序的目录，因此不设置前置、后续或学习顺序。",
       "ordering_note": "文章按主题收录，不强行指定前置、后续或学习顺序。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -1091,7 +1091,7 @@
     "Kylin": {
       "title": "Kylin",
       "organization_type": "系列教程型",
-      "description": "Kylin 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 Kylin 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -1117,7 +1117,7 @@
     "Kudu": {
       "title": "Kudu",
       "organization_type": "系列教程型",
-      "description": "Kudu 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 Kudu 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -1140,7 +1140,7 @@
     "Impala": {
       "title": "Impala",
       "organization_type": "系列教程型",
-      "description": "Impala 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 Impala 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -1162,7 +1162,7 @@
     "Elasticsearch": {
       "title": "Elasticsearch",
       "organization_type": "系列教程型",
-      "description": "Elasticsearch 专题按文章标题中的编号组织为连续系列。",
+      "description": "按文章标题中明确的编号升序组织 Elasticsearch 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -1191,7 +1191,7 @@
     "Superset": {
       "title": "Superset",
       "organization_type": "系列教程型",
-      "description": "Superset 部署与基本使用两篇内容构成一个短系列。",
+      "description": "由部署和基本使用两部分组成，按标题中的（一）、（二）顺序排列。",
       "ordering_note": "按标题中的（一）、（二）排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -1213,7 +1213,7 @@
     "Flink电子书": {
       "title": "Flink电子书",
       "organization_type": "电子书章节型",
-      "description": "《Flink原理与实战（Java版）》按书籍目录、章节和节次组织，分节文章与整章版本归入同一章。",
+      "description": "按《Flink原理与实战（Java版）》的书籍目录组织章节和节次；同一章节先列分节文章，再列整章版本。",
       "ordering_note": "按书籍章节号、节次排列；同一章节的分节内容先展示，整章版本置于该章末尾。此顺序来自文章标题中的书籍章节结构。",
       "verification_status": "title_based_organization",
       "source_guides": [
@@ -1409,7 +1409,7 @@
     "Spring AI": {
       "title": "Spring AI",
       "organization_type": "技术参考型",
-      "description": "本分类目前以独立参考文章为主，暂未发现足以证明统一系列顺序的索引。",
+      "description": "以独立参考文章为主，按具体技术主题查阅；目前没有足以确认统一系列顺序的目录，因此不设置前置、后续或学习顺序。",
       "ordering_note": "文章按主题收录，不强行指定前置、后续或学习顺序。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -1433,7 +1433,7 @@
     "Spring": {
       "title": "Spring",
       "organization_type": "技术参考型",
-      "description": "本分类目前以独立参考文章为主，暂未发现足以证明统一系列顺序的索引。",
+      "description": "以独立参考文章为主，按具体技术主题查阅；目前没有足以确认统一系列顺序的目录，因此不设置前置、后续或学习顺序。",
       "ordering_note": "文章按主题收录，不强行指定前置、后续或学习顺序。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -1455,7 +1455,7 @@
     "Spring Batch": {
       "title": "Spring Batch",
       "organization_type": "多系列教程型",
-      "description": "本分类包含 Spring Batch 六篇教程，以及另一组 Spring Boot CRUD 与测试源码示例。",
+      "description": "分为 Spring Batch 教程和 Spring Boot CRUD 与测试示例两个独立系列；各系列内部按标题中的篇章编号排列，两个系列之间不建立前后依赖。",
       "ordering_note": "按系列标题拆分；每个系列内部按标题中的篇章编号排列，两个系列之间不建立前后依赖。",
       "verification_status": "title_based_organization",
       "source_guides": [],
@@ -1491,7 +1491,7 @@
     "外部文章": {
       "title": "外部文章",
       "organization_type": "外部资源集合型",
-      "description": "收录与 Flink 番外篇相关的外部平台文章链接。",
+      "description": "收录与 Flink 番外篇相关的外部平台文章及不同平台版本，仅作为外部参考链接，不建立前后阅读关系。",
       "ordering_note": "这些链接属于外部平台资源，其中可能存在同一文章的不同平台版本；仅作为外部参考，不建立前后阅读关系。",
       "verification_status": "title_based_organization",
       "source_guides": [],
