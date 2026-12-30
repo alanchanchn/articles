@@ -4,8 +4,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
-      - "data/articles.json"
-      - "data/topic-structure.json"
+      - "data/catalog.json"
+      - "data/catalog.json"
       - ".github/scripts/generate_static_site.py"
       - ".github/workflows/generate-static-site.yml"
   workflow_dispatch:
