@@ -164,7 +164,8 @@
         }
       ],
       "related_categories": [],
-      "supplemental_urls": []
+      "supplemental_urls": [],
+      "index_unmatched": []
     },
     "Flink": {
       "title": "Flink",
@@ -427,7 +428,7 @@
       "title": "运维监控",
       "organization_type": "系列教程型 + 问题实践型",
       "description": "围绕 Prometheus 和 InfluxDB 2.0 两条监控实践线索组织内容，涵盖数据采集、监控组件与 Grafana 展示；各系列按作者汇总索引中的板块和文章顺序排列。",
-      "ordering_note": "板块及文章顺序遵循作者《运维监控系列文章汇总索引》。当前网站已匹配索引中可点击的20篇具体文章；作者专栏页面显示22篇文章，和当前网站21条分类记录（含索引文章）存在1条数量差异，未推测缺失文章。",
+      "ordering_note": "各系列板块及文章顺序遵循作者《运维监控系列文章汇总索引》。",
       "verification_status": "author_index_read_and_matched; catalog_count_difference",
       "source_guides": [
         {
@@ -438,6 +439,14 @@
         }
       ],
       "sections": [
+        {
+          "id": "guide",
+          "title": "系列导航",
+          "description": "作者提供的运维监控系列文章目录。",
+          "article_urls": [
+            "https://alanchan2win.blog.csdn.net/article/details/142202323"
+          ]
+        },
         {
           "id": "prometheus",
           "title": "Prometheus 系列",
@@ -473,16 +482,9 @@
           ]
         }
       ],
-      "related_categories": [
-        "Flink"
-      ],
+      "related_categories": [],
       "supplemental_urls": [],
-      "index_unmatched": [
-        {
-          "title": "作者专栏显示22篇文章，当前网站分类收录21条记录（含索引文章）",
-          "reason": "当前网站匹配到20篇具体文章及1篇索引文章；作者索引的专栏计数多1篇，现有索引页面可见链接中未能定位差异项，暂不补造文章。"
-        }
-      ],
+      "index_unmatched": [],
       "cross_category_urls": []
     },
     "Hadoop": {
@@ -701,26 +703,15 @@
           "show_navigation": false
         }
       ],
-      "related_categories": [
-        "Hadoop",
-        "Zookeeper",
-        "Hive",
-        "ClickHouse",
-        "DataX",
-        "Sqoop",
-        "Kafka",
-        "Apache NiFi",
-        "Azkaban",
-        "Druid"
-      ],
+      "related_categories": [],
       "supplemental_urls": [],
       "index_unmatched": []
     },
     "Zookeeper": {
       "title": "Zookeeper",
       "organization_type": "系列教程型 + 技术参考型",
-      "description": "按标题编号组织 ZooKeeper 与 Curator 系列；其他分类内容作为独立补充文章保留，不与该系列建立未经确认的关联。",
-      "ordering_note": "ZooKeeper 系列按标题编号1至5排列；其他条目保留在补充区，不因当前分类位置而强行建立关联。",
+      "description": "按标题编号组织 ZooKeeper 与 Curator 系列，并将 Linux 环境准备文章单独归入环境基础。",
+      "ordering_note": "ZooKeeper 与 Curator 系列按标题编号1至5连续排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -729,11 +720,7 @@
           "title": "ZooKeeper 与 Curator 系列",
           "description": "部署、基本操作、选举机制、客户端及服务注册发现。",
           "article_urls": [
-            "https://blog.csdn.net/chenwewi520feng/article/details/130271381",
-            "https://blog.csdn.net/chenwewi520feng/article/details/130270354",
             "https://blog.csdn.net/chenwewi520feng/article/details/130280946",
-            "https://blog.csdn.net/chenwewi520feng/article/details/130465463",
-            "https://blog.csdn.net/chenwewi520feng/article/details/130271037",
             "https://blog.csdn.net/chenwewi520feng/article/details/130282964",
             "https://blog.csdn.net/chenwewi520feng/article/details/130287503",
             "https://blog.csdn.net/chenwewi520feng/article/details/130288718",
@@ -743,9 +730,11 @@
       ],
       "related_categories": [],
       "supplemental_urls": [
-        "https://blog.csdn.net/chenwewi520feng/article/details/130465139"
+        "https://blog.csdn.net/chenwewi520feng/article/details/130270354",
+        "https://blog.csdn.net/chenwewi520feng/article/details/130271037"
       ],
-      "index_unmatched": []
+      "index_unmatched": [],
+      "supplemental_title": "环境基础"
     },
     "ClickHouse": {
       "title": "ClickHouse",
@@ -1011,8 +1000,8 @@
     "Java": {
       "title": "Java",
       "organization_type": "多系列知识体系型",
-      "description": "按标题中的系列名称分别组织线程与线程池、Byteman 程序运行监控、数据安全等内容；各系列内部按明确编号排列，未标明系列的文章作为独立参考内容。",
-      "ordering_note": "按标题中的明确系列名称拆分；各系列内部按编号排列。没有系列标识的文章放入独立参考区，不混入其他系列。",
+      "description": "按标题中的系列名称分别组织线程与线程池、Byteman 程序运行监控、数据安全等内容；未标明系列的 Java 文章归入 java基础。",
+      "ordering_note": "各明确系列内部按编号排列；其他 Java 基础文章单独归入 java基础。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1063,7 +1052,8 @@
         "https://blog.csdn.net/chenwewi520feng/article/details/131228360",
         "https://blog.csdn.net/chenwewi520feng/article/details/131515357"
       ],
-      "index_unmatched": []
+      "index_unmatched": [],
+      "supplemental_title": "java基础"
     },
     "Spark": {
       "title": "Spark",
@@ -1401,9 +1391,7 @@
           ]
         }
       ],
-      "related_categories": [
-        "Flink"
-      ],
+      "related_categories": [],
       "supplemental_urls": [],
       "index_unmatched": []
     },
@@ -1506,6 +1494,28 @@
             "https://cloud.tencent.com/developer/article/2370468",
             "https://cloud.tencent.com/developer/article/2370465",
             "https://developer.aliyun.com/article/1394760?spm=a2c6h.26396819.creator-center.6.51af3e18iddXSz"
+          ]
+        }
+      ],
+      "related_categories": [],
+      "supplemental_urls": [],
+      "index_unmatched": []
+    },
+    "应用实例": {
+      "title": "应用实例",
+      "organization_type": "示例专题型",
+      "description": "收录 Hive 与 Impala 存储格式性能对比的上下篇实践文章。",
+      "ordering_note": "上下篇按（一）、（二）的内容顺序排列。",
+      "verification_status": "title_based_organization",
+      "source_guides": [],
+      "sections": [
+        {
+          "id": "hive-impala-performance",
+          "title": "Hive 与 Impala 存储格式性能对比",
+          "description": "同一主题的上下篇，按（一）、（二）排列。",
+          "article_urls": [
+            "https://blog.csdn.net/chenwewi520feng/article/details/130465139",
+            "https://blog.csdn.net/chenwewi520feng/article/details/130465463"
           ]
         }
       ],
