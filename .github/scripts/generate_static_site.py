@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate static, crawlable topic pages and site discovery feeds from source data."""
-import hashlib, html, json
+import hashlib, html, json, re
 from pathlib import Path
 from datetime import datetime, timezone
 from xml.sax.saxutils import escape
