@@ -535,7 +535,7 @@
     },
     {
       "url": "https://blog.csdn.net/chenwewi520feng/article/details/130465139",
-      "title": "通过亿级数据量在hive和impala中查询比较text、orc和parquet性能表现",
+      "title": "1、通过亿级数据量在hive和impala中查询比较text、orc和parquet性能表现（一）",
       "category": "应用实例",
       "type": "article",
       "title_status": "from_script",
@@ -544,7 +544,7 @@
     },
     {
       "url": "https://blog.csdn.net/chenwewi520feng/article/details/130465463",
-      "title": "1、通过亿级数据量在hive和impala中查询比较text、orc和parquet性能表现（二）",
+      "title": "2、通过亿级数据量在hive和impala中查询比较text、orc和parquet性能表现（二）",
       "category": "应用实例",
       "type": "article",
       "title_status": "from_csdn_api",
