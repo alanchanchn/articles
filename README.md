@@ -71,6 +71,7 @@
 - `data/articles.json.gz.b64`：历史压缩备份，不参与网站运行或日常维护。
 - `index.html`：静态导航页面。
 - `.github/workflows/`：自动化校验和部署工作流。
+- `about/`：关于本站页面，由静态生成脚本自动生成。
 
 ## 数据口径
 
@@ -94,6 +95,16 @@
 - 相关专题：专题详情页提供其他技术分类入口。
 - 访问统计：Umami 自动统计页面访问，并通过 `article_click` 事件记录文章点击。
 - 内容巡检：每月自动检查外链，并可在 GitHub Actions 中手动运行；仅将 HTTP 404/410 判为失效，403/429、服务器错误和网络异常归入待人工复核。检查报告作为 Actions artifact 保存。
+
+
+
+### 搜索引擎与外部传播
+
+- 首页和静态专题页提供独立的页面标题、摘要、规范链接（canonical）、Open Graph / Twitter 分享元信息及 Schema.org 结构化数据。
+- 静态专题页使用 `CollectionPage`、`BreadcrumbList` 和目录 `ItemList` 描述页面主题及文章索引关系；这些标记用于帮助搜索引擎理解页面，不保证获得特定搜索排名或富媒体展示。
+- `robots.txt` 指向自动生成的 `sitemap.xml`；RSS 提供最近更新的文章入口。
+- 站长平台验证、站点地图提交及索引状态检查需要站点所有者在 Google Search Console、Bing Webmaster Tools 中完成。
+- 外部推广应以发布有实际内容的技术总结、教程和问答为主，再链接到对应专题；不建议批量发布重复广告或购买低质量外链。
 
 ### 热门文章统计说明
 
