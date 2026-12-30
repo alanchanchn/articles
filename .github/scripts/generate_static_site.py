@@ -80,10 +80,85 @@ map_body = '<h1>技术知识地图</h1><p class="intro">以现有技术分类和
 (ROOT/"knowledge-map"/"index.html").write_text(shell("技术知识地图","以现有技术专题为基础的知识领域索引。",BASE+"knowledge-map/",map_body),encoding="utf-8")
 
 
-# Cross-topic tags are literal title-keyword matches, not inferred dependencies.
+# Build discovery pages from the verified topic sections and article membership.
+# Do not infer dependencies between separate categories.
+learning_cards, map_cards = [], []
+for category in categories:
+    conf = TOPICS.get(category, {})
+    rows = [a for a in ARTICLES if a["category"] == category]
+    route_sections = []
+    map_sections = []
+    for index, section in enumerate(conf.get("sections", []), 1):
+        section_articles = [by_url[u] for u in section.get("article_urls", []) if u in by_url]
+        if section_articles:
+            article_list = '<ol>' + ''.join(article_item(a) for a in section_articles) + '</ol>'
+        else:
+            article_list = '<p class="meta">当前目录没有可访问的文章链接。</p>'
+        route_sections.append(
+            '<details class="section" open><summary><b>' + e(section.get("title")) +
+            '</b> · ' + str(len(section_articles)) + ' 篇</summary><p class="intro">' +
+            e(section.get("description")) + '</p>' + article_list + '</details>'
+        )
+        map_sections.append(
+            '<li><b>' + e(section.get("title")) + '</b> <span class="meta">(' +
+            str(len(section_articles)) + '篇)</span><p class="intro">' +
+            e(section.get("description")) + '</p></li>'
+        )
+    if route_sections:
+        learning_cards.append(
+            '<section class="card"><h2><a href="/articles/topics/' + slug(category) +
+            '/">' + e(category) + '</a> · ' + str(len(route_sections)) +
+            ' 个目录阶段</h2><p class="intro">' + e(conf.get("description")) +
+            '</p><p class="meta">阶段顺序严格沿用专题结构配置；配置中的顺序是作者目录顺序或已核实的专题编排，不额外推断技术前置关系。</p>' +
+            ''.join(route_sections) + '</section>'
+        )
+    else:
+        learning_cards.append(
+            '<section class="card"><h2><a href="/articles/topics/' + slug(category) +
+            '/">' + e(category) + '</a></h2><p class="intro">' +
+            e(conf.get("description")) +
+            '</p><p class="meta">该专题目前没有经过确认的分阶段目录，作为资料入口提供，不虚构学习顺序。</p></section>'
+        )
+    map_cards.append(
+        '<details class="card"><summary><b>' + e(category) + '</b> · ' +
+        str(len(rows)) + ' 条文章记录 · ' + str(len(map_sections)) +
+        ' 个已配置目录板块</summary><p class="intro">' +
+        e(conf.get("description")) + '</p>' +
+        ('<ol>' + ''.join(map_sections) + '</ol>' if map_sections else
+         '<p class="meta">当前按分类收录，尚无经过确认的内部板块关系。</p>') +
+        '<p><a href="/articles/topics/' + slug(category) + '/">查看专题文章目录</a></p></details>'
+    )
+
+learning_body = (
+    '<h1>专题学习路线</h1><p class="intro">这里展示的是现有专题目录中已经明确的系列、阶段和文章顺序，不是根据技术名称自动拼出的课程。'
+    '有作者索引或明确编号的专题按其顺序组织；没有确认阶段的分类只提供资料入口。</p>' +
+    '<div class="card"><b>阅读方式</b><p>先看每个专题的简介，再按目录阶段从上到下阅读。分段文章按专题配置顺序排列；'
+    '下载资源和未纳入主线的基础文章保留在各自专题页，不擅自插入主线。</p></div>' +
+    ''.join(learning_cards)
+)
+(ROOT/"learning").mkdir(exist_ok=True)
+(ROOT/"learning"/"index.html").write_text(
+    shell("专题学习路线","依据作者索引和已确认专题目录组织的分阶段阅读路线。",BASE+"learning/",learning_body),
+    encoding="utf-8"
+)
+
+map_body = (
+    '<h1>技术知识地图</h1><p class="intro">地图展示当前知识库真实存在的层级：技术分类 → 已确认的系列/专题板块 → 文章。'
+    '它表达的是内容归属和目录组织，不代表不同技术之间的依赖关系、难度顺序或先修要求。</p>' +
+    '<div class="card"><b>图谱边界</b><p>只有专题配置中明确记录的板块关系才会展示。跨专题技术关系尚未经过逐项核实，因此不绘制推测性的连线。</p></div>' +
+    ''.join(map_cards)
+)
+(ROOT/"knowledge-map").mkdir(exist_ok=True)
+(ROOT/"knowledge-map"/"index.html").write_text(
+    shell("技术知识地图","按技术分类、已确认专题板块和文章归属展示的知识目录图谱。",BASE+"knowledge-map/",map_body),
+    encoding="utf-8"
+)
+
+# Cross-topic subject index: use explicit section metadata as well as article titles.
+# This is a discovery index, not a claim that keyword matches imply technical dependency.
 TAG_TERMS = [
- ("Flink SQL", ["flink sql"]), ("Text2SQL", ["text2sql"]), ("CDC", ["cdc"]),
- ("SQL", ["sql"]), ("ChatBI", ["chatbi"]), ("LLM", ["llm"]),
+ ("Flink", ["flink"]), ("Flink SQL", ["flink sql"]), ("Text2SQL", ["text2sql"]),
+ ("CDC", ["cdc"]), ("SQL", ["sql"]), ("ChatBI", ["chatbi"]), ("LLM", ["llm"]),
  ("元数据", ["元数据"]), ("向量检索", ["向量检索"]), ("Hadoop", ["hadoop"]),
  ("HDFS", ["hdfs"]), ("MapReduce", ["mapreduce"]), ("Hive", ["hive"]),
  ("Impala", ["impala"]), ("HBase", ["hbase"]), ("ZooKeeper", ["zookeeper"]),
@@ -94,16 +169,30 @@ TAG_TERMS = [
  ("Spark", ["spark"]), ("Kylin", ["kylin"]), ("Druid", ["druid"]),
  ("Superset", ["superset"])
 ]
+article_context = {a["url"]: a.get("title", "") for a in ARTICLES}
+for category, conf in TOPICS.items():
+    for section in conf.get("sections", []):
+        context = " ".join([category, section.get("title", ""), section.get("description", "")]).casefold()
+        for url in section.get("article_urls", []):
+            if url in article_context:
+                article_context[url] += " " + context
 tag_sections, tag_links = [], []
 for label, needles in TAG_TERMS:
-    matched = [a for a in ARTICLES if any(term in a.get("title","").casefold() for term in needles)]
+    matched = [a for a in ARTICLES if any(term in article_context.get(a["url"], "").casefold() for term in needles)]
     if not matched: continue
     anchor = "tag-" + hashlib.sha1(label.encode()).hexdigest()[:10]
-    tag_links.append('<a class="topic-card" href="#'+anchor+'"><h2>'+e(label)+'</h2><p>'+str(len(matched))+' 条标题命中</p></a>')
-    tag_sections.append('<details class="section" id="'+anchor+'"><summary><b>'+e(label)+'</b> · '+str(len(matched))+' 条标题命中</summary><ol>'+''.join(article_item(a) for a in matched)+'</ol></details>')
-tag_body = '<h1>技术主题标签</h1><p class="intro">标签按文章标题中的明确关键词匹配，便于跨专题发现内容；命中不代表文章之间存在前置依赖或完整知识关系。</p><div class="grid">'+''.join(tag_links)+'</div>'+''.join(tag_sections)
+    tag_links.append('<a class="topic-card" href="#'+anchor+'"><h2>'+e(label)+'</h2><p>'+str(len(matched))+' 篇跨专题内容</p></a>')
+    tag_sections.append('<details class="section" id="'+anchor+'"><summary><b>'+e(label)+'</b> · '+str(len(matched))+' 篇</summary><ol>'+''.join(article_item(a) for a in matched)+'</ol></details>')
+tag_body = (
+    '<h1>技术主题索引</h1><p class="intro">按文章标题及专题目录板块的明确关键词聚合跨专题内容。'
+    '同一篇文章可以出现在多个主题下；主题命中表示目录或标题包含相关关键词，不代表完整语义标注或技术依赖。</p>' +
+    '<div class="grid">' + ''.join(tag_links) + '</div>' + ''.join(tag_sections)
+)
 (ROOT/"tags").mkdir(exist_ok=True)
-(ROOT/"tags"/"index.html").write_text(shell("技术主题标签","按文章标题关键词检索跨专题技术内容。",BASE+"tags/",tag_body),encoding="utf-8")
+(ROOT/"tags"/"index.html").write_text(
+    shell("技术主题索引","按文章标题和已确认专题板块关键词聚合的跨专题内容索引。",BASE+"tags/",tag_body),
+    encoding="utf-8"
+)
 sitemap.append(BASE+"tags/")
 
 dated = [a for a in ARTICLES if a.get("published_at")]
