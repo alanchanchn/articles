@@ -159,6 +159,17 @@ for category in categories:
                 "articles": [{"title": a["title"], "url": a["url"], "type": a.get("type", "article")} for a in section_articles],
                 "count": len(section_articles)
             })
+        section_urls = {u for section in sections for u in section.get("article_urls", [])}
+        guide_urls = {u for guide in conf.get("source_guides", []) for u in (guide.get("url"), guide.get("catalogued_url")) if u}
+        supplemental_rows = [a for a in rows if a["url"] not in section_urls and a["url"] not in guide_urls]
+        if supplemental_rows:
+            group_sections.append({
+                "id": category + "::supplemental",
+                "title": conf.get("supplemental_title", "其他收录内容"),
+                "description": conf.get("supplemental_description", ""),
+                "articles": [{"title": a["title"], "url": a["url"], "type": a.get("type", "article")} for a in supplemental_rows],
+                "count": len(supplemental_rows)
+            })
     else:
         group_sections.append({
             "id": category + "::all",
