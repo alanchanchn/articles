@@ -1,7 +1,8 @@
 {
+  "updated_from_owner_confirmation": 1,
   "updated_from_csdn_api": 0,
   "updated_from_page": 0,
-  "unresolved_count": 70,
+  "unresolved_count": 69,
   "unresolved": [
     {
       "url": "https://download.csdn.net/download/chenwewi520feng/87839263",
@@ -342,11 +343,6 @@
       "url": "https://download.csdn.net/download/chenwewi520feng/87813728",
       "title": "下载资源 87813728",
       "type": "download"
-    },
-    {
-      "url": "https://blog.csdn.net/chenwewi520feng/article/details/133433144",
-      "title": "文章 133433144（标题待核实）",
-      "type": "article"
     },
     {
       "url": "https://download.csdn.net/download/chenwewi520feng/87838105",
