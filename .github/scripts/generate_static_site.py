@@ -6,8 +6,9 @@ from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTICLES = json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))["articles"]
-TOPICS = json.loads((ROOT / "data/topic-structure.json").read_text(encoding="utf-8")).get("topics", {})
+CATALOG = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))
+ARTICLES = CATALOG["articles"]
+TOPICS = CATALOG.get("topics", {})
 BASE = "https://alanchanchn.github.io/articles/"
 SLUGS = {
  "ChatBI":"chatbi","Flink":"flink","运维监控":"operations-monitoring","Hadoop":"hadoop",
