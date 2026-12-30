@@ -50,7 +50,8 @@ def account_for(url):
 
 def fetch_account_titles(username):
     found = {}
-    for page in range(1, 31):
+    total = None
+    for page in range(1, 11):
         params = {
             "page": page, "size": 100, "businessType": "blog", "orderby": "",
             "noMore": "false", "year": "", "month": "", "username": username,
@@ -60,6 +61,11 @@ def fetch_account_titles(username):
             payload = json.loads(get(url).decode("utf-8", "replace"))
             data = payload.get("data") or {}
             items = data.get("list") or []
+            if total is None and data.get("total") is not None:
+                try:
+                    total = int(data.get("total"))
+                except (TypeError, ValueError):
+                    total = None
             if not items:
                 break
             for item in items:
@@ -67,6 +73,10 @@ def fetch_account_titles(username):
                 title = clean_title(item.get("title"))
                 if article_id and title:
                     found[article_id] = title
+            if total is not None and len(found) >= total:
+                break
+            if data.get("noMore") is True:
+                break
         except Exception as exc:
             print(f"[WARN] CSDN API {username} page {page}: {exc}")
             break
@@ -111,7 +121,7 @@ def main():
     # Fetch non-article page titles concurrently; serial requests can take many minutes.
     page_candidates = [row for row in rows if row[3] != "article" and (row[4] == "needs_verification" or "标题待核实" in (row[1] or "") or (row[1] or "").startswith(("文章 ", "下载资源 ", "外部文章 ")))]
     page_titles = {}
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {pool.submit(fetch_page_title, row[0]): row[0] for row in page_candidates}
         for future in as_completed(futures):
             url = futures[future]
