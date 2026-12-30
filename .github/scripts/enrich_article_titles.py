@@ -245,7 +245,7 @@ def main():
                 row[4] = "from_csdn_api"
                 updated_api += 1
         elif kind == "download":
-            download_match = re.search(r"/(\\d+)(?:[/?#]|$)", url)
+            download_match = re.search(r"/(\d+)(?:[/?#]|$)", url)
             download_id = download_match.group(1) if download_match else ""
             manual_title = MANUAL_TITLES.get(download_id)
             if manual_title and (placeholder or not current):
