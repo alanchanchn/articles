@@ -1,0 +1,26 @@
+name: Validate article index
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/articles.json"
+      - ".github/scripts/validate_articles.py"
+      - ".github/workflows/validate-article-data.yml"
+  pull_request:
+    paths:
+      - "data/articles.json"
+      - ".github/scripts/validate_articles.py"
+      - ".github/workflows/validate-article-data.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate article data
+        run: python .github/scripts/validate_articles.py
