@@ -12,9 +12,9 @@
 {
   "url": "https://blog.csdn.net/用户名/article/details/文章ID",
   "title": "文章完整标题",
-  "category": "原有分类名称",
+  "category": "Hadoop",
   "type": "article",
-  "title_status": "confirmed",
+  "title_status": "from_owner_confirmation",
   "published_at": "2026-12-30"
 }
 ```
@@ -25,9 +25,9 @@
 |---|---|---|
 | `url` | 原文或下载资源链接 | 必填，不能重复 |
 | `title` | 页面显示标题 | 必填，尽量使用原文完整标题 |
-| `category` | 技术分类 | 必填，沿用现有分类名称，不要随意新建或改名 |
+| `category` | 分类名称 | 必填；文章沿用已有技术分类，下载资源使用 `下载资源`，外部链接使用 `外部文章` |
 | `type` | 内容类型 | `article`、`download` 或 `external` |
-| `title_status` | 标题核实状态 | 可选；如 `needs_verification`、`from_csdn_api`、`from_owner_confirmation` |
+| `title_status` | 标题核实状态 | 可选；人工确认可填 `from_owner_confirmation`，待核实填 `needs_verification` |
 | `published_at` | 原文发布时间 | 可选，建议使用 `YYYY-MM-DD` |
 
 ### 新增文章
@@ -50,7 +50,7 @@
 3. 修改后点击 **Commit changes**。
 4. 提交后网站会读取更新后的数据；等待 GitHub Pages 完成发布后刷新网页。
 
-## 文件说明
+## 数据校验与排序\n\n每次修改 `data/articles.json` 都会触发 GitHub Actions 校验，检查必填字段、HTTPS 链接、重复 URL、内容类型和日期格式。校验结果可在仓库的 Actions 页面查看。\n\n当前迁移的 565 条记录尚未补入发布时间；因此目前全部文章仍按原始清单顺序显示。后续逐步补充 `published_at` 后，列表才会体现真实发布时间排序。\n\n## 文件说明
 
 - `data/articles.json`：人工维护的唯一数据源。
 - `data/articles.json.gz.b64`：旧版压缩数据，迁移完成后不再作为维护入口。
