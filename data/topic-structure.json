@@ -487,7 +487,7 @@
     "Hadoop": {
       "title": "Hadoop",
       "organization_type": "系列教程型",
-      "description": "按文章标题中的系列编号分为 HDFS 基础与管理、MapReduce 与 YARN 两个阶段。",
+      "description": "分为 HDFS 基础与管理、MapReduce 与 YARN 两个阶段。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
