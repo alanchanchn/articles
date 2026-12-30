@@ -81,8 +81,8 @@ def fetch_page_title(url):
     try:
         document = get(url, referer).decode("utf-8", "replace")
         patterns = (
-            r"<meta[^>]+property=['\"]og:title['\"][^>]+content=['\"]([^'\"]+)",
-            r"<meta[^>]+content=['\"]([^'\"]+)['\"][^>]+property=['\"]og:title['\"]",
+            r"<meta[^>]+property=['"]og:title['"][^>]+content=['"]([^'"]+)",
+            r"<meta[^>]+content=['"]([^'"]+)['"][^>]+property=['"]og:title['"]",
             r"<title[^>]*>(.*?)</title>",
         )
         for pattern in patterns:
@@ -109,7 +109,7 @@ def main():
     unresolved = []
 
     # Fetch non-article page titles concurrently; serial requests can take many minutes.
-    page_candidates = [row for row in rows if row[3] != \"article\" and (row[4] == \"needs_verification\" or \"标题待核实\" in (row[1] or \"\") or (row[1] or \"\").startswith((\"文章 \", \"下载资源 \", \"外部文章 \")))]
+    page_candidates = [row for row in rows if row[3] != "article" and (row[4] == "needs_verification" or "标题待核实" in (row[1] or "") or (row[1] or "").startswith(("文章 ", "下载资源 ", "外部文章 ")))]
     page_titles = {}
     with ThreadPoolExecutor(max_workers=12) as pool:
         futures = {pool.submit(fetch_page_title, row[0]): row[0] for row in page_candidates}
@@ -118,8 +118,8 @@ def main():
             try:
                 page_titles[url] = future.result()
             except Exception as exc:
-                print(f\"[WARN] page title lookup {url}: {exc}\")
-                page_titles[url] = \"\"
+                print(f"[WARN] page title lookup {url}: {exc}")
+                page_titles[url] = ""
 
     for row in rows:
         url, old_title, category, kind, status = row[:5]
@@ -139,7 +139,7 @@ def main():
                 row[4] = "from_csdn_api"
                 updated_api += 1
         elif placeholder:
-            title = page_titles.get(url, \"\")
+            title = page_titles.get(url, "")
             if title:
                 row[1] = title
                 row[4] = "from_page"
