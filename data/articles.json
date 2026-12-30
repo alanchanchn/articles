@@ -509,7 +509,7 @@
     {
       "url": "https://blog.csdn.net/chenwewi520feng/article/details/130271381",
       "title": "0、hadoop3.1.4的centos7-snappy编译",
-      "category": "Zookeeper",
+      "category": "Hadoop",
       "type": "article",
       "title_status": "from_csdn_api",
       "published_at": "2023-04-20T17:37:37+08:00",
@@ -536,7 +536,7 @@
     {
       "url": "https://blog.csdn.net/chenwewi520feng/article/details/130465139",
       "title": "通过亿级数据量在hive和impala中查询比较text、orc和parquet性能表现",
-      "category": "Zookeeper",
+      "category": "应用实例",
       "type": "article",
       "title_status": "from_script",
       "published_at": "2023-05-02T17:42:10+08:00",
@@ -545,7 +545,7 @@
     {
       "url": "https://blog.csdn.net/chenwewi520feng/article/details/130465463",
       "title": "1、通过亿级数据量在hive和impala中查询比较text、orc和parquet性能表现（二）",
-      "category": "Zookeeper",
+      "category": "应用实例",
       "type": "article",
       "title_status": "from_csdn_api",
       "published_at": "2023-05-02T17:59:56+08:00",
