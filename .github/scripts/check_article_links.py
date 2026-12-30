@@ -54,7 +54,7 @@ def main():
         for item in items
         if item.get("title_status") == "needs_verification"
         or not item.get("title", "").strip()
-        or re.match(r"^(文章|下载资源|外部文章)\\s+\\d+", item.get("title", ""))
+        or re.match(r"^(文章|下载资源|外部文章)\s+\d+", item.get("title", ""))
     ]
     report = {
         "checked_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -68,7 +68,7 @@ def main():
             "unknown": "Includes 401/403/429, server errors, network failures and timeouts; review manually.",
         },
     }
-    OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"total": len(results), "counts": counts, "title_issue_count": len(title_issues)}, ensure_ascii=False))
     if counts["broken"]:
         print(f"[WARN] {counts['broken']} links returned 404/410; inspect the report artifact.")
