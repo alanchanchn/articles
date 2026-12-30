@@ -324,7 +324,7 @@ map_script = r"""<script>
     if(!svg||!stage||!view||!details)return;
     let scale=1,tx=0,ty=0,drag=null;
     function apply(){view.setAttribute("transform","translate("+tx+" "+ty+") scale("+scale+")");}
-    function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]));}
+    function esc(s){return String(s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
     function show(ci,si){
       const group=data[ci];if(!group)return;
       svg.querySelectorAll(".map-node").forEach(n=>n.classList.remove("selected"));
