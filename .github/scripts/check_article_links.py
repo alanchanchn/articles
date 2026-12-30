@@ -9,7 +9,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data" / "articles.json"
+DATA = ROOT / "data" / "catalog.json"
 OUTPUT = ROOT / "link-check-report.json"
 UA = "Mozilla/5.0 (compatible; ArticleIndexLinkChecker/1.0)"
 TIMEOUT = 20
