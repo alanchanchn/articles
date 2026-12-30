@@ -81,9 +81,9 @@ def fetch_page_title(url):
     try:
         document = get(url, referer).decode("utf-8", "replace")
         patterns = (
-            r"<meta[^>]+property=['"]og:title['"][^>]+content=['"]([^'"]+)",
-            r"<meta[^>]+content=['"]([^'"]+)['"][^>]+property=['"]og:title['"]",
-            r"<title[^>]*>(.*?)</title>",
+            r'<meta[^>]+property="og:title"[^>]+content="([^"]+)',
+            r'<meta[^>]+content="([^"]+)"[^>]+property="og:title"',
+            r'<title[^>]*>(.*?)</title>',
         )
         for pattern in patterns:
             match = re.search(pattern, document, re.I | re.S)
