@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - ".github/workflows/validate-site-script.yml"
+      - ".github/scripts/check_article_links.py"
   workflow_dispatch:
 
 jobs:
@@ -49,3 +50,5 @@ jobs:
           PY
       - name: Check JavaScript syntax
         run: node --check /tmp/site.js
+      - name: Check Python maintenance scripts
+        run: python -m py_compile .github/scripts/check_article_links.py .github/scripts/validate_articles.py
