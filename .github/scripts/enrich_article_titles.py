@@ -123,7 +123,7 @@ def main():
     unresolved = []
 
     # Fetch non-article page titles concurrently; serial requests can take many minutes.
-    page_candidates = [row for row in rows if row[3] != "article" and (row[4] == "needs_verification" or "标题待核实" in (row[1] or "") or (row[1] or "").startswith(("文章 ", "下载资源 ", "外部文章 ")))]
+    page_candidates = [row for row in rows if row[3] == "external" and (row[4] == "needs_verification" or "标题待核实" in (row[1] or "") or (row[1] or "").startswith(("文章 ", "下载资源 ", "外部文章 ")))]
     page_titles = {}
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {pool.submit(fetch_page_title, row[0]): row[0] for row in page_candidates}
