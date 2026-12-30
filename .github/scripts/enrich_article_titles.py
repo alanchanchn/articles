@@ -19,11 +19,78 @@ DATA = "data/articles.json.gz.b64"
 API = "https://blog.csdn.net/community/home-api/v1/get-business-list"
 UA = "Mozilla/5.0 (compatible; ArticleIndexBot/1.0; +https://github.com/alanchanchn/articles)"
 
-# Titles explicitly confirmed by the site owner.
-MANUAL_TITLES = {
-    "133433144": "29、Flink SQL之UPDATE、DELETE（3）",
-}
-
+# Titles explicitly confirmed by the site owner.\nMANUAL_TITLES = {
+    "87813728": "1、Druid（Imply-3.0.4）介绍及部署（centos6.10）、验证",
+    "87813732": "2、Druid的入门示例（使用三种不同的方式摄入数据和提交任务）",
+    "87813733": "3、Druid的load data 示例（实时kafka数据和离线-本地或hdfs数据）",
+    "87813735": "4、java操作druid api",
+    "87813739": "5、Druid配置文件详细介绍以及示例",
+    "87813747": "6、Druid的Roll up详细介绍及示例",
+    "87837719": "1、Apache Sqoop介绍及部署",
+    "87837728": "2、sqoop导入（RMDB-mysql、sybase到HDFS-hive）",
+    "87837741": "3、Sqoop导出(HDFS到RMDB-mysql)",
+    "87837753": "4、Sqoop job任务",
+    "87837785": "1、azkaban介绍、三种（solo-server、two-server和multiple-executor）部署方式及验证",
+    "87837799": "2、azkaban-3.51.0 任务类型（Jobtypes，详细介绍command、java2种类型及示例）",
+    "87837815": "3、azkaban-3.51.0 条件工作流flow和参数传递",
+    "87837818": "4、azkaban-3.51.0 通过api进行操作azkaban界面功能",
+    "87837877": "1、ClickHouse介绍",
+    "87837897": "2、clickhouse安装与简单验证（centos）",
+    "87837910": "3、ClickHouse表引擎-MergeTree引擎",
+    "87837916": "4、clickhouse的Log系列表引擎、外部集成表引擎和其他特殊的表引擎介绍及使用",
+    "87837925": "5、ClickHouse查看数据库容量、表的指标、表分区、数据大小等",
+    "87837949": "1、datax3.0部署与验证",
+    "87837959": "2、通过datax同步mysql相关-mysql同步到mysql、mysql和hdfs相互同步",
+    "87837966": "3、通过datax同步oracle相关-oracle到hdfs",
+    "87838074": "4、datax同步sybase相关-sybase到hdfs",
+    "87838083": "5、ETL工具的比较(DataPipeline，Kettle，Talend，Informatica，Datax ，Oracle ",
+    "87838105": "RESTFUL的实现-springboot2.0版本",
+    "87838131": "1、zookeeper3.7.1安装与验证",
+    "87838140": "2、zookeeper基本操作及应用示例（shell、java api、应用场景示例）",
+    "87838151": "3、zookeeper的选举",
+    "87838158": "4、zookeeper的java三种客户端介绍-Curator（crud、事务操作、监听、分布式计数器、分布式锁）",
+    "87838164": "5、zookeeper的java -Curator（服务注册与发现）",
+    "87838169": "1、通过亿级数据量在hive和impala中查询比较text、orc和parquet性能表现（一）",
+    "87838175": "1、通过亿级数据量在hive和impala中查询比较text、orc和parquet性能表现（二）",
+    "87838796": "1、kafka（2.12-3.0.0）介绍、部署及验证、基准测试",
+    "87838798": "2、java调用kafka api",
+    "87838800": "3、kafka重要概念介紹及示例",
+    "87838806": "4、kafka分区、副本介绍及示例、高级API与低级API",
+    "87838908": "5、kafka监控工具Kafka-Eagle介绍及使用",
+    "87838914": "1、nifi-1.9.2介绍、单机部署及简单验证",
+    "87838919": "2、NIFI应用示例-GetFile和PutFile应用",
+    "87838924": "3、NIFI处理器介绍、FlowFlie常见属性、模板介绍和运行情况信息查看",
+    "87838930": "4、NIFI集群部署及验证",
+    "87838935": "5、NiFi FileFlow示例和NIFI模板示例",
+    "87838936": "6、NIFI应用场景-离线同步Mysql数据到HDFS中",
+    "87838937": "7、NIFI综合应用场景-将mysql查询出的json数据转换成txt后存储至HDFS中",
+    "87839041": "8、NIFI综合应用场景-NiFi监控MySQL binlog进行实时同步到hive",
+    "87839046": "9、NIFI综合应用场景-通过NIFI配置kafka的数据同步",
+    "87839074": "1、hadoop3.1.4简单介绍及部署、简单验证",
+    "87839082": "2、HDFS操作 - shell客户端",
+    "87839084": "3、HDFS的使用（读写、上传、下载、遍历、查找文件、整个目录拷贝、只拷贝文件、列出文件夹下文件、删除文件及目录、获取文件及文件",
+    "87839086": "4、HDFS-java操作类HDFSUtil及junit测试（HDFS的常见操作以及HA环境的配置）",
+    "87839089": "5、HDFS API的RESTful风格-WebHDFS",
+    "87839094": "6、HDFS的HttpFS-代理服务",
+    "87839106": "7、大数据中常见的文件存储格式以及hadoop中支持的压缩算法",
+    "87839110": "8、HDFS内存存储策略支持和“冷热温”存储",
+    "87839168": "9、hadoop高可用HA集群部署及三种方式验证",
+    "87839174": "10、HDFS小文件解决方案-Archive",
+    "87839181": "11、hadoop环境下的Sequence File的读写与合并",
+    "87839184": "12、HDFS Trash垃圾桶回收介绍与示例",
+    "87839200": "13、HDFS Snapshot快照",
+    "87839204": "14、HDFS 透明加密KMS",
+    "87839212": "15、MapReduce介绍及wordcount",
+    "87839218": "16、MapReduce的基本用法示例-自定义序列化、排序、分区、分组和topN",
+    "87839227": "17、MapReduce的分区Partition介绍",
+    "87839234": "18、MapReduce的计数器与通过MapReduce读取-写入数据库示例",
+    "87839246": "19、Join操作map side join 和 reduce side join",
+    "87839249": "20、MapReduce 工作流介绍",
+    "87839256": "21、MapReduce读写SequenceFile、MapFile、ORCFile和ParquetFile文件",
+    "87839260": "22、MapReduce使用Gzip压缩、Snappy压缩和Lzo压缩算法写文件和读取相应的文件",
+    "87839263": "23、hadoop集群中yarn运行mapreduce的内存、CPU分配调度计算与优化",
+    "133433144": "29、Flink SQL之UPDATE、DELETE（3）"
+}\n
 
 def get(url, referer="https://blog.csdn.net/"):
     request = Request(url, headers={
@@ -175,6 +242,15 @@ def main():
                 row[1] = title
                 row[4] = "from_csdn_api"
                 updated_api += 1
+        elif kind == "download":
+            download_match = re.search(r"/(\\d+)(?:[/?#]|$)", url)
+            download_id = download_match.group(1) if download_match else ""
+            manual_title = MANUAL_TITLES.get(download_id)
+            if manual_title and (placeholder or not current):
+                row[1] = manual_title
+                row[4] = "from_owner_confirmation"
+                updated_manual += 1
+
         elif kind in ("external", "article") and placeholder:
             title = page_titles.get(url, "")
             if title:
