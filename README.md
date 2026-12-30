@@ -4,9 +4,9 @@
 
 ## 如何维护文章
 
-**日常只需要编辑 `data/articles.json`。**
+**日常只需要编辑 `data/catalog.json`。文章信息和专题组织配置都在这个文件中维护。**
 
-每篇文章对应一个对象。新增记录时必须填写 `published_at`，否则 GitHub Actions 数据校验会失败，不能把没有时间的记录提交为有效数据。
+文件顶层包含 `articles` 和 `topics` 两部分：`articles` 维护文章基本信息，`topics` 维护专题说明、系列目录、篇章和文章归属。新增文章必须填写 `published_at`；如果需要将文章放入特定系列篇章，还需要在同一文件的 `topics` 对应章节 `article_urls` 中加入该 URL。
 
 ```json
 {
@@ -52,7 +52,7 @@
 
 ### GitHub 网页端编辑
 
-1. 打开仓库中的 `data/articles.json`。
+1. 打开仓库中的 `data/catalog.json`。
 2. 点击铅笔图标编辑。
 3. 修改后点击 **Commit changes**。
 4. GitHub Actions 自动校验数据；校验通过后等待 GitHub Pages 发布完成，再刷新网站。
@@ -63,12 +63,12 @@
 
 ## 数据校验
 
-每次修改 `data/articles.json` 都会触发 GitHub Actions，检查必填字段、HTTPS 链接、重复 URL、内容类型和日期格式。除标记为 `legacy_unknown` 的历史记录外，`published_at` 必须填写有效 ISO 8601 日期或时间。
+每次修改 `data/catalog.json` 都会触发 GitHub Actions，检查文章必填字段、HTTPS 链接、重复 URL、内容类型、日期格式、分类配置、专题引用链接、跨分类引用声明、目录锚点及篇章结构。除标记为 `legacy_unknown` 的历史记录外，`published_at` 必须填写有效 ISO 8601 日期或时间。
 
 ## 文件说明
 
-- `data/articles.json`：人工维护的唯一数据源。
-- `data/articles.json.gz.b64`：旧版压缩数据备份，不再作为网站数据来源。
+- `data/catalog.json`：唯一人工维护的数据源，包含文章数据和专题结构。
+- `data/articles.json.gz.b64`：历史压缩备份，不参与网站运行或日常维护。
 - `index.html`：静态导航页面。
 - `.github/workflows/`：自动化校验和部署工作流。
 
