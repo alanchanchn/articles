@@ -10,6 +10,7 @@ import html
 import json
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import Counter
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
@@ -25,7 +26,7 @@ def get(url, referer="https://blog.csdn.net/"):
         "Accept": "application/json,text/html,*/*",
         "Referer": referer,
     })
-    with urlopen(request, timeout=25) as response:
+    with urlopen(request, timeout=10) as response:
         return response.read()
 
 
@@ -107,6 +108,19 @@ def main():
     updated_page = 0
     unresolved = []
 
+    # Fetch non-article page titles concurrently; serial requests can take many minutes.
+    page_candidates = [row for row in rows if row[3] != \"article\" and (row[4] == \"needs_verification\" or \"标题待核实\" in (row[1] or \"\") or (row[1] or \"\").startswith((\"文章 \", \"下载资源 \", \"外部文章 \")))]
+    page_titles = {}
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futures = {pool.submit(fetch_page_title, row[0]): row[0] for row in page_candidates}
+        for future in as_completed(futures):
+            url = futures[future]
+            try:
+                page_titles[url] = future.result()
+            except Exception as exc:
+                print(f\"[WARN] page title lookup {url}: {exc}\")
+                page_titles[url] = \"\"
+
     for row in rows:
         url, old_title, category, kind, status = row[:5]
         current = old_title or ""
@@ -125,12 +139,11 @@ def main():
                 row[4] = "from_csdn_api"
                 updated_api += 1
         elif placeholder:
-            title = fetch_page_title(url)
+            title = page_titles.get(url, \"\")
             if title:
                 row[1] = title
                 row[4] = "from_page"
                 updated_page += 1
-            time.sleep(0.5)
 
         if row[4] == "needs_verification":
             unresolved.append({"url": url, "title": row[1], "type": kind})
