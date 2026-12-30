@@ -734,7 +734,8 @@
         "https://blog.csdn.net/chenwewi520feng/article/details/130271037"
       ],
       "index_unmatched": [],
-      "supplemental_title": "环境基础"
+      "supplemental_title": "环境基础",
+      "supplemental_description": "Linux 登录与用户权限配置，为 ZooKeeper 环境准备提供基础支持。"
     },
     "ClickHouse": {
       "title": "ClickHouse",
@@ -1053,7 +1054,8 @@
         "https://blog.csdn.net/chenwewi520feng/article/details/131515357"
       ],
       "index_unmatched": [],
-      "supplemental_title": "java基础"
+      "supplemental_title": "java基础",
+      "supplemental_description": "未纳入上述系列的 Java 基础知识与常用工具文章。"
     },
     "Spark": {
       "title": "Spark",
