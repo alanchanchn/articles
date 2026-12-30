@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Resolve titles from public source metadata
+      - name: Resolve article titles from CSDN public metadata
         run: python .github/scripts/enrich_article_titles.py
       - name: Commit enriched index data
         run: |
