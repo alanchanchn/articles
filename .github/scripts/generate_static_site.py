@@ -22,11 +22,47 @@ SLUGS = {
 }
 def slug(name): return SLUGS.get(name, "topic-" + hashlib.sha1(name.encode()).hexdigest()[:12])
 def e(value): return html.escape(str(value or ""), quote=True)
-def shell(title, desc, canonical, body):
+def collection_schema(title, desc, canonical, items=None, page_type="CollectionPage"):
+    page = {
+        "@type": page_type,
+        "name": title + "｜技术知识库",
+        "description": desc,
+        "url": canonical,
+        "inLanguage": "zh-CN",
+        "isPartOf": {"@type": "WebSite", "name": "技术知识库｜一瓢一瓢的饮", "url": BASE},
+    }
+    if items is not None:
+        page["mainEntity"] = {
+            "@type": "ItemList",
+            "numberOfItems": len(items),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": item["title"], "url": item["url"]}
+                for i, item in enumerate(items, 1)
+            ],
+        }
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            page,
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页", "item": BASE},
+                {"@type": "ListItem", "position": 2, "name": title, "item": canonical},
+            ]},
+        ],
+    }
+
+
+def shell(title, desc, canonical, body, structured_data=None):
+    if structured_data is None:
+        structured_data = collection_schema(title, desc, canonical)
+    schema_json = json.dumps(structured_data, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}｜技术知识库</title><meta name="description" content="{e(desc[:155])}"><link rel="canonical" href="{canonical}"><meta name="robots" content="index,follow">
-<meta property="og:type" content="website"><meta property="og:site_name" content="技术知识库｜一瓢一瓢的饮"><meta property="og:title" content="{e(title)}｜技术知识库"><meta property="og:description" content="{e(desc[:200])}"><meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="技术知识库 RSS" href="/articles/rss.xml">
-<style>body{{margin:0;background:#f5f7fb;color:#18263b;font:15px/1.7 system-ui,'Microsoft YaHei',sans-serif}}a{{color:#315b89;text-decoration:none}}a:hover{{text-decoration:underline}}.wrap{{width:min(1100px,calc(100% - 32px));margin:auto}}header{{background:#14243b;padding:15px 0}}header a{{color:#fff;margin-right:18px}}main{{padding:28px 0 55px}}h1{{font-size:clamp(27px,4vw,36px);line-height:1.3}}h2{{font-size:18px;margin:0 0 8px}}.intro,.meta,.note{{color:#718096}}.card,.section,.topic-card{{background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:16px;margin:12px 0}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}}.section ul{{padding-left:28px}}.article{{padding:7px 0;border-bottom:1px solid #edf1f6}}.article a{{color:#18263b;font-weight:600}}.meta{{font-size:12px}}footer{{padding:20px 0;color:#718096;font-size:12px}}.back-to-top{{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:48px;height:48px;border:1px solid #cbd7e5;border-radius:50%;background:#fff;color:#315b89;box-shadow:0 5px 18px #172b4526;cursor:pointer;font-size:20px;line-height:1}}.back-to-top span{{font-size:10px;line-height:1.2}}.back-to-top:hover{{background:#edf3fa;border-color:#9db5d0}}.back-to-top[hidden]{{display:none!important}}@media(max-width:520px){{.back-to-top{{right:14px;bottom:16px;width:42px;height:42px}}}}.map-shell{{background:#fff;border:1px solid #e3e9f1;border-radius:12px;padding:12px;overflow:hidden}}.map-tabs{{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px;padding:5px;background:#eaf0f6;border:1px solid #dce5ef;border-radius:10px}}.map-tab{{border:1px solid transparent;border-radius:7px;background:transparent;color:#52647a;padding:9px 15px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}}.map-tab:hover{{color:#315b89;background:#fff}}.map-tab.active{{background:#fff;border-color:#d7e1ec;color:#244b75;box-shadow:0 2px 7px #172b4510}}.map-pane{{min-width:0}}.map-intro{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin:18px 0 12px;padding:0 2px}}.map-intro b{{font-size:17px}}.map-intro>span{{align-self:center;color:#718096;font-size:12px}}.map-intro p{{grid-column:1/-1;margin:0;color:#718096;font-size:13px}}.map-source{{margin:12px 2px 2px;font-size:13px;font-weight:650}}.map-stage svg{{width:1060px;height:auto;max-width:none;display:block;cursor:grab}}.map-stage svg.dragging{{cursor:grabbing}}.resource-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}}.resource-card{{min-width:0;background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:0 14px}}.resource-card summary{{display:flex;align-items:center;gap:10px;min-height:66px;cursor:pointer;list-style:none}}.resource-card summary::-webkit-details-marker{{display:none}}.resource-icon{{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:#edf3fa;color:#315b89;font-size:19px}}.resource-title{{display:grid;gap:2px;min-width:0;flex:1}}.resource-title b{{font-size:14px}}.resource-title small{{color:#718096;font-size:11px}}.resource-toggle{{color:#315b89;font-size:17px}}.resource-card[open] .resource-toggle{{transform:rotate(45deg)}}.resource-card>p{{font-size:12px}}.resource-card ul{{padding-left:22px;margin:6px 0 14px}}.resource-card .article{{font-size:13px;overflow-wrap:anywhere}}.resource-kind{{display:inline-block;margin-right:6px;color:#718096;font-size:10px}}.map-details section{{padding-top:8px;border-top:1px solid #edf1f6}}.map-details section h3{{font-size:15px;margin:8px 0}}.map-details li{{overflow-wrap:anywhere}}.map-toolbar{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}}.map-toolbar button{{border:1px solid #d8e0eb;background:#fff;border-radius:7px;padding:7px 11px;color:#315b89;cursor:pointer}}.map-stage{{height:min(72vh,780px);min-height:460px;overflow:auto;background:#f8fafc;border:1px solid #edf1f6;border-radius:9px;touch-action:pan-x pan-y}}.map-edge{{fill:none;stroke:#c5d2e0;stroke-width:1.6}}.map-category rect{{fill:#e8f0f8;stroke:#7d9cbd;stroke-width:1.5}}.map-section rect{{fill:#fff;stroke:#b8c8d9;stroke-width:1.3}}.map-node{{cursor:pointer}}.map-node text{{font:13px system-ui,'Microsoft YaHei',sans-serif;fill:#263f5d;pointer-events:none}}.map-node .count{{font-size:11px;fill:#718096}}.map-node.selected rect{{stroke:#315b89;stroke-width:3;fill:#edf3fa}}.map-details{{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}}.map-details ul{{margin:8px 0;padding-left:24px;max-height:420px;overflow:auto}}.map-details li{{padding:6px 0;border-bottom:1px solid #edf1f6}}@media(max-width:600px){{.map-stage{{height:58vh;min-height:380px}}.map-tabs{{gap:4px}}.map-tab{{flex:1 1 auto;padding:8px 9px;font-size:12px}}.map-intro{{grid-template-columns:1fr}}.map-intro>span{{align-self:start}}.resource-grid{{grid-template-columns:1fr}}}}</style></head><body><header><div class="wrap"><a href="/articles/">首页</a><a href="/articles/topics/">全部专题</a><a href="/articles/learning/">系列阅读路线</a><a href="/articles/knowledge-map/">知识地图</a><a href="/articles/rss.xml">RSS</a></div></header><main class="wrap">{body}</main><button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部" title="返回顶部" hidden>↑<span>顶部</span></button><footer class="wrap">技术文章与实践笔记导航 · 正文保留在原发布平台。</footer><script>(function(){{var b=document.getElementById('backToTop');function u(){{b.hidden=window.scrollY<360}}b.addEventListener('click',function(){{window.scrollTo({{top:0,behavior:'smooth'}})}});window.addEventListener('scroll',u,{{passive:true}});u()}})();</script></body></html>"""
+<meta property="og:type" content="website"><meta property="og:site_name" content="技术知识库｜一瓢一瓢的饮"><meta property="og:title" content="{e(title)}｜技术知识库"><meta property="og:description" content="{e(desc[:200])}"><meta property="og:url" content="{canonical}">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{e(title)}｜技术知识库"><meta name="twitter:description" content="{e(desc[:200])}">
+<link rel="alternate" type="application/rss+xml" title="技术知识库 RSS" href="/articles/rss.xml">
+<script type="application/ld+json">{schema_json}</script>
+<style>body{{margin:0;background:#f5f7fb;color:#18263b;font:15px/1.7 system-ui,'Microsoft YaHei',sans-serif}}a{{color:#315b89;text-decoration:none}}a:hover{{text-decoration:underline}}.wrap{{width:min(1100px,calc(100% - 32px));margin:auto}}header{{background:#14243b;padding:15px 0}}header a{{color:#fff;margin-right:18px}}main{{padding:28px 0 55px}}h1{{font-size:clamp(27px,4vw,36px);line-height:1.3}}h2{{font-size:18px;margin:0 0 8px}}.intro,.meta,.note{{color:#718096}}.card,.section,.topic-card{{background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:16px;margin:12px 0}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}}.section ul{{padding-left:28px}}.article{{padding:7px 0;border-bottom:1px solid #edf1f6}}.article a{{color:#18263b;font-weight:600}}.meta{{font-size:12px}}footer{{padding:20px 0;color:#718096;font-size:12px}}.back-to-top{{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:48px;height:48px;border:1px solid #cbd7e5;border-radius:50%;background:#fff;color:#315b89;box-shadow:0 5px 18px #172b4526;cursor:pointer;font-size:20px;line-height:1}}.back-to-top span{{font-size:10px;line-height:1.2}}.back-to-top:hover{{background:#edf3fa;border-color:#9db5d0}}.back-to-top[hidden]{{display:none!important}}@media(max-width:520px){{.back-to-top{{right:14px;bottom:16px;width:42px;height:42px}}}}.map-shell{{background:#fff;border:1px solid #e3e9f1;border-radius:12px;padding:12px;overflow:hidden}}.map-tabs{{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px;padding:5px;background:#eaf0f6;border:1px solid #dce5ef;border-radius:10px}}.map-tab{{border:1px solid transparent;border-radius:7px;background:transparent;color:#52647a;padding:9px 15px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}}.map-tab:hover{{color:#315b89;background:#fff}}.map-tab.active{{background:#fff;border-color:#d7e1ec;color:#244b75;box-shadow:0 2px 7px #172b4510}}.map-pane{{min-width:0}}.map-intro{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin:18px 0 12px;padding:0 2px}}.map-intro b{{font-size:17px}}.map-intro>span{{align-self:center;color:#718096;font-size:12px}}.map-intro p{{grid-column:1/-1;margin:0;color:#718096;font-size:13px}}.map-source{{margin:12px 2px 2px;font-size:13px;font-weight:650}}.map-stage svg{{width:1060px;height:auto;max-width:none;display:block;cursor:grab}}.map-stage svg.dragging{{cursor:grabbing}}.resource-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}}.resource-card{{min-width:0;background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:0 14px}}.resource-card summary{{display:flex;align-items:center;gap:10px;min-height:66px;cursor:pointer;list-style:none}}.resource-card summary::-webkit-details-marker{{display:none}}.resource-icon{{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:#edf3fa;color:#315b89;font-size:19px}}.resource-title{{display:grid;gap:2px;min-width:0;flex:1}}.resource-title b{{font-size:14px}}.resource-title small{{color:#718096;font-size:11px}}.resource-toggle{{color:#315b89;font-size:17px}}.resource-card[open] .resource-toggle{{transform:rotate(45deg)}}.resource-card>p{{font-size:12px}}.resource-card ul{{padding-left:22px;margin:6px 0 14px}}.resource-card .article{{font-size:13px;overflow-wrap:anywhere}}.resource-kind{{display:inline-block;margin-right:6px;color:#718096;font-size:10px}}.map-details section{{padding-top:8px;border-top:1px solid #edf1f6}}.map-details section h3{{font-size:15px;margin:8px 0}}.map-details li{{overflow-wrap:anywhere}}.map-toolbar{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}}.map-toolbar button{{border:1px solid #d8e0eb;background:#fff;border-radius:7px;padding:7px 11px;color:#315b89;cursor:pointer}}.map-stage{{height:min(72vh,780px);min-height:460px;overflow:auto;background:#f8fafc;border:1px solid #edf1f6;border-radius:9px;touch-action:pan-x pan-y}}.map-edge{{fill:none;stroke:#c5d2e0;stroke-width:1.6}}.map-category rect{{fill:#e8f0f8;stroke:#7d9cbd;stroke-width:1.5}}.map-section rect{{fill:#fff;stroke:#b8c8d9;stroke-width:1.3}}.map-node{{cursor:pointer}}.map-node text{{font:13px system-ui,'Microsoft YaHei',sans-serif;fill:#263f5d;pointer-events:none}}.map-node .count{{font-size:11px;fill:#718096}}.map-node.selected rect{{stroke:#315b89;stroke-width:3;fill:#edf3fa}}.map-details{{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}}.map-details ul{{margin:8px 0;padding-left:24px;max-height:420px;overflow:auto}}.map-details li{{padding:6px 0;border-bottom:1px solid #edf1f6}}@media(max-width:600px){{.map-stage{{height:58vh;min-height:380px}}.map-tabs{{gap:4px}}.map-tab{{flex:1 1 auto;padding:8px 9px;font-size:12px}}.map-intro{{grid-template-columns:1fr}}.map-intro>span{{align-self:start}}.resource-grid{{grid-template-columns:1fr}}}}</style></head><body><header><div class="wrap"><a href="/articles/">首页</a><a href="/articles/topics/">全部专题</a><a href="/articles/learning/">系列阅读路线</a><a href="/articles/knowledge-map/">知识地图</a><a href="/articles/about/">关于本站</a><a href="/articles/rss.xml">RSS</a></div></header><main class="wrap">{body}</main><button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部" title="返回顶部" hidden>↑<span>顶部</span></button><footer class="wrap">技术文章与实践笔记导航 · 正文保留在原发布平台。</footer><script>(function(){{var b=document.getElementById('backToTop');function u(){{b.hidden=window.scrollY<360}}b.addEventListener('click',function(){{window.scrollTo({{top:0,behavior:'smooth'}})}});window.addEventListener('scroll',u,{{passive:true}});u()}})();</script></body></html>"""
 def article_number(a):
     title = a.get("title", "")
     match = re.match(r"^\s*(\d+(?:\.\d+)*)\s*[、.．:：)）]", title)
@@ -59,7 +95,7 @@ def article_item(a):
 
 by_url = {a["url"]:a for a in ARTICLES}
 categories = list(dict.fromkeys(a["category"] for a in ARTICLES))
-sitemap = [BASE, BASE+"topics/", BASE+"learning/", BASE+"knowledge-map/"]
+sitemap = [BASE, BASE+"about/", BASE+"topics/", BASE+"learning/", BASE+"knowledge-map/"]
 topic_cards = []
 for category in categories:
     conf = TOPICS.get(category, {})
@@ -92,9 +128,25 @@ for category in categories:
     page_url = BASE+"topics/"+slug(category)+"/"
     target = ROOT/"topics"/slug(category)/"index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(shell(category+"专题",description,page_url,body),encoding="utf-8")
+    target.write_text(shell(category+"专题",description,page_url,body,collection_schema(category+"专题",description,page_url,rows)),encoding="utf-8")
     sitemap.append(page_url)
     topic_cards.append('<a class="topic-card" href="/articles/topics/'+slug(category)+'/"><h2>'+e(category)+'</h2><p>'+e(description)+'</p></a>')
+
+about_body = (
+    '<h1>关于本站</h1>'
+    '<p class="intro">技术知识库是一个按技术领域和作者系列整理的文章导航站，帮助读者发现技术文章、项目实践、学习路线与配套资料。</p>'
+    '<section class="section"><h2>收录内容</h2><p>目前索引覆盖 Hadoop、Flink、Kafka、Java、Spring、ChatBI 等技术领域，并提供技术知识地图、专题目录和下载资源入口。文章正文仍由原作者及原发布平台提供，本网站主要承担索引、分类和阅读导航。</p></section>'
+    '<section class="section"><h2>内容组织方式</h2><p>文章按原有技术分类归档；作者明确提供系列目录时，优先沿用其篇章和阅读顺序。跨专题收录仅依据已确认的目录关系，不将关键词相似误认为技术依赖。</p><p>网站提供全文检索、专题筛选、阅读路线、知识地图、RSS 订阅和本地阅读记录等功能。</p></section>'
+    '<section class="section"><h2>内容更新与来源</h2><p>文章标题、原文链接、分类和专题关系集中维护在公开仓库的 <code>data/catalog.json</code> 中。专题页面及站点发现文件由自动化流程生成。</p><p>文章版权归原作者及原发布平台所有；如发现标题、链接或分类错误，可通过 GitHub 仓库反馈。</p><p><a href="https://github.com/alanchanchn/articles" target="_blank" rel="noopener">查看网站源代码与反馈问题 ↗</a>　<a href="https://blog.csdn.net/chenwewi520feng" target="_blank" rel="noopener">原作者 CSDN 博客 ↗</a></p></section>'
+    '<p><a href="/articles/">返回技术知识库首页</a></p>'
+)
+(ROOT/"about").mkdir(exist_ok=True)
+about_url = BASE + "about/"
+(ROOT/"about"/"index.html").write_text(
+    shell("关于本站","技术知识库的收录范围、内容来源、专题组织方式和更新说明。",about_url,about_body,
+          collection_schema("关于本站","技术知识库的收录范围、内容来源、专题组织方式和更新说明。",about_url,page_type="AboutPage")),
+    encoding="utf-8"
+)
 
 cards = '<div class="grid">' + ''.join(topic_cards) + '</div>'
 (ROOT/"topics").mkdir(exist_ok=True)
@@ -418,4 +470,4 @@ rss = '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>
 (ROOT/"rss.xml").write_text(rss,encoding="utf-8")
 (ROOT/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+BASE+"sitemap.xml\n",encoding="utf-8")
 (ROOT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in sitemap)+'</urlset>',encoding="utf-8")
-print("Generated",len(categories),"topic pages and static discovery files.")
+print("Generated",len(categories),"topic pages, about page, and static discovery files.")
