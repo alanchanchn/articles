@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Catalog validation is run against the complete single-source catalog, including topic relationships.
 """Validate the single maintained article catalog and its explicit topic relations."""
 import json
 import sys
