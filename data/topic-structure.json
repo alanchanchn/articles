@@ -317,11 +317,6 @@
               "number": 16,
               "title": "16、Flink 的 table api 与 sql 之连接外部系统：Apache HBase 示例（5）",
               "after_url": "https://blog.csdn.net/chenwewi520feng/article/details/132044496"
-            },
-            {
-              "number": 34,
-              "title": "33、Flink之hive介绍与简单示例",
-              "after_url": "https://blog.csdn.net/chenwewi520feng/article/details/134331371"
             }
           ]
         },
