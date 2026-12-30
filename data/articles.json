@@ -1,12 +1,6 @@
 {
   "schema_version": 1,
   "description": "Human-maintained source of truth for the article navigation site.",
-  "counts": {
-    "total_unique_urls": 565,
-    "articles": 493,
-    "downloads": 69,
-    "external": 3
-  },
   "articles": [
     {
       "url": "https://blog.csdn.net/chenwewi520feng/article/details/130322812",
