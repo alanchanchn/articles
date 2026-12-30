@@ -169,8 +169,8 @@
     "Flink": {
       "title": "Flink",
       "organization_type": "知识体系型 + 系列教程型 + 示例集合型",
-      "description": "围绕 Flink 的部署、基础原理、Table API 与 SQL、监控及应用示例组织内容；按作者系列索引中的五个知识专栏板块和独立示例专栏排列，不对不同板块的文章编号做全局排序。",
-      "ordering_note": "作者原文说明：文章编号按写作时的安排，整体编号可能不连续；每个专题内部的编号体系一致。页面按索引中的板块和板块内顺序展示。",
+      "description": "围绕 Flink 部署、基础开发、Table API 与 SQL、连接器、监控及应用示例组织内容；按照作者系列索引的专题板块及板块内顺序展示，保留各系列自身的编号体系。",
+      "ordering_note": "按照作者系列索引的专题板块和板块内顺序组织；不同板块使用各自的编号体系，不进行跨板块的全局排序。",
       "verification_status": "author_index_read_and_matched",
       "source_guides": [
         {
@@ -231,6 +231,13 @@
             "https://alanchan2win.blog.csdn.net/article/details/135841538",
             "https://alanchan2win.blog.csdn.net/article/details/135841554",
             "https://alanchan2win.blog.csdn.net/article/details/134845676"
+          ],
+          "catalog_entries": [
+            {
+              "number": 34,
+              "title": "34、Flink 的 DataStream connector 之文件系统",
+              "before_url": "https://blog.csdn.net/chenwewi520feng/article/details/134537400"
+            }
           ]
         },
         {
@@ -276,9 +283,9 @@
           "description": "外部系统连接、函数、格式、CDC 与生产应用。",
           "article_urls": [
             "https://blog.csdn.net/chenwewi520feng/article/details/131953429",
+            "https://blog.csdn.net/chenwewi520feng/article/details/132044433",
             "https://blog.csdn.net/chenwewi520feng/article/details/132044461",
             "https://blog.csdn.net/chenwewi520feng/article/details/132044496",
-            "https://blog.csdn.net/chenwewi520feng/article/details/132044433",
             "https://blog.csdn.net/chenwewi520feng/article/details/132044551",
             "https://blog.csdn.net/chenwewi520feng/article/details/131953571",
             "https://blog.csdn.net/chenwewi520feng/article/details/132731154",
@@ -288,6 +295,7 @@
             "https://blog.csdn.net/chenwewi520feng/article/details/132039965",
             "https://blog.csdn.net/chenwewi520feng/article/details/132039995",
             "https://blog.csdn.net/chenwewi520feng/article/details/134331371",
+            "https://blog.csdn.net/chenwewi520feng/article/details/132040008",
             "https://blog.csdn.net/chenwewi520feng/article/details/132041995",
             "https://blog.csdn.net/chenwewi520feng/article/details/132042063",
             "https://alanchan2win.blog.csdn.net/article/details/135773037",
@@ -303,6 +311,18 @@
             "https://alanchan2win.blog.csdn.net/article/details/134797815",
             "https://alanchan2win.blog.csdn.net/article/details/134797829",
             "https://alanchan2win.blog.csdn.net/article/details/135400349"
+          ],
+          "catalog_entries": [
+            {
+              "number": 16,
+              "title": "16、Flink 的 table api 与 sql 之连接外部系统：Apache HBase 示例（5）",
+              "after_url": "https://blog.csdn.net/chenwewi520feng/article/details/132044496"
+            },
+            {
+              "number": 34,
+              "title": "33、Flink之hive介绍与简单示例",
+              "after_url": "https://blog.csdn.net/chenwewi520feng/article/details/134331371"
+            }
           ]
         },
         {
@@ -401,23 +421,9 @@
           "show_navigation": false
         }
       ],
-      "related_categories": [
-        "Flink电子书",
-        "运维监控"
-      ],
-      "supplemental_urls": [
-        "https://blog.csdn.net/chenwewi520feng/article/details/132040008"
-      ],
-      "index_unmatched": [
-        {
-          "title": "16、Flink 的 table api 与 sql 之连接外部系统：Apache HBase 示例（5）",
-          "reason": "作者索引中以纯文本列出，未提供可点击链接；当前文章索引也未匹配到对应记录。"
-        },
-        {
-          "title": "34、Flink 的 DataStream connector 之文件系统",
-          "reason": "作者索引中以纯文本列出，未提供可点击链接；当前文章索引也未匹配到对应记录。"
-        }
-      ],
+      "related_categories": [],
+      "supplemental_urls": [],
+      "index_unmatched": [],
       "cross_category_urls": [
         "https://alanchan2win.blog.csdn.net/article/details/142056355"
       ]
