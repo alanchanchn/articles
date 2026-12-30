@@ -8,7 +8,7 @@ import html
 import json
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import Counter
 from urllib.parse import urlencode, urlparse
@@ -122,7 +122,7 @@ def account_for(url):
 
 
 def normalize_post_time(value):
-    """Normalize CSDN's publication time without guessing missing dates."""
+    """Normalize CSDN publication time; naive CSDN times are China Standard Time."""
     if isinstance(value, (int, float)):
         try:
             seconds = value / 1000 if value > 100000000000 else value
@@ -132,13 +132,17 @@ def normalize_post_time(value):
     if not isinstance(value, str) or not value.strip():
         return ""
     raw = value.strip()
-    for pattern in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y.%m.%d"):
+    china_tz = timezone(timedelta(hours=8))
+    for pattern in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
         try:
-            return datetime.strptime(raw, pattern).isoformat(timespec="seconds")
+            return datetime.strptime(raw, pattern).replace(tzinfo=china_tz).isoformat(timespec="seconds")
         except ValueError:
             pass
     try:
-        return datetime.fromisoformat(raw.replace("Z", "+00:00")).isoformat(timespec="seconds")
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=china_tz)
+        return parsed.isoformat(timespec="seconds")
     except ValueError:
         return ""
 
@@ -275,7 +279,7 @@ def main():
             metadata = all_titles.get(article_id) or {}
             title = manual_title or metadata.get("title", "")
             api_date = metadata.get("published_at", "")
-            if api_date and not row[5]:
+            if api_date and (not row[5] or row[6] == "from_csdn_api") and row[5] != api_date:
                 row[5] = api_date
                 row[6] = "from_csdn_api"
                 updated_dates += 1
