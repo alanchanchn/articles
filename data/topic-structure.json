@@ -490,8 +490,8 @@
     "Hadoop": {
       "title": "Hadoop",
       "organization_type": "系列教程型",
-      "description": "按文章标题中的系列编号分为 HDFS 基础与管理、MapReduce 与 YARN 两个阶段；编号用于组织目录，不额外推断技术依赖。",
-      "ordering_note": "按文章标题中的明确编号组织；HDFS 相关内容为第1至14篇，MapReduce 与 YARN 相关内容为第15至23篇。编号表示作者系列顺序，不额外推断未写明的技术依赖。",
+      "description": "按文章标题中的系列编号分为 HDFS 基础与管理、MapReduce 与 YARN 两个阶段。",
+      "ordering_note": "按文章标题中的明确编号组织；HDFS 相关内容为第1至14篇，MapReduce 与 YARN 相关内容为第15至23篇。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -541,7 +541,7 @@
       "title": "下载资源",
       "organization_type": "资源集合型",
       "description": "按所属技术领域和资源类型分组，组内依照资源标题中的编号排列；保留原始资源入口，作为资料集合使用，不设置课程式阅读顺序。",
-      "ordering_note": "按资源标题识别所属技术领域，组内依照原有文章编号排列；这表示资源目录顺序，不代表阅读前置依赖。",
+      "ordering_note": "按资源标题识别所属技术领域，组内依照原有文章编号排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -740,8 +740,8 @@
     "ClickHouse": {
       "title": "ClickHouse",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 ClickHouse 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 ClickHouse 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -765,8 +765,8 @@
     "DataX": {
       "title": "DataX",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 DataX 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 DataX 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -790,8 +790,8 @@
     "Sqoop": {
       "title": "Sqoop",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Sqoop 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 Sqoop 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -814,8 +814,8 @@
     "Kafka": {
       "title": "Kafka",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Kafka 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 Kafka 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -839,8 +839,8 @@
     "Apache NiFi": {
       "title": "Apache NiFi",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Apache NiFi 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 Apache NiFi 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -868,8 +868,8 @@
     "Azkaban": {
       "title": "Azkaban",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Azkaban 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 Azkaban 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -892,8 +892,8 @@
     "Druid": {
       "title": "Druid",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Druid 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 Druid 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -918,8 +918,8 @@
     "HBase": {
       "title": "HBase",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 HBase 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 HBase 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -946,8 +946,8 @@
     "Hive": {
       "title": "Hive",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Hive 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 Hive 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1084,8 +1084,8 @@
     "Kylin": {
       "title": "Kylin",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Kylin 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 Kylin 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1110,8 +1110,8 @@
     "Kudu": {
       "title": "Kudu",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Kudu 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 Kudu 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1133,8 +1133,8 @@
     "Impala": {
       "title": "Impala",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Impala 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 Impala 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1155,8 +1155,8 @@
     "Elasticsearch": {
       "title": "Elasticsearch",
       "organization_type": "系列教程型",
-      "description": "按文章标题中明确的编号升序组织 Elasticsearch 系列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
-      "ordering_note": "按标题中明确的文章编号升序排列；编号用于目录排序，不额外推断未明确说明的技术依赖。",
+      "description": "按文章标题中明确的编号升序组织 Elasticsearch 系列。",
+      "ordering_note": "按标题中明确的文章编号升序排列。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
