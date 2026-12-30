@@ -4,7 +4,11 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/enrich-article-titles.yml"
+      - ".github/scripts/enrich_article_titles.py"
   workflow_dispatch:
+concurrency:
+  group: article-title-enrichment
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
