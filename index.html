@@ -24,6 +24,11 @@ main{padding:28px 0 48px}.section-head{display:flex;align-items:end;justify-cont
 .home-left,.home-right,.home-main{min-width:0}
 .home-left,.home-right{position:sticky;top:78px;align-self:start;overflow:visible}
 .home-left .sidebar-panel,.home-right .sidebar-panel{padding:13px}
+.home-right .sidebar-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:3px}
+.home-right .sidebar-heading>div{display:contents}
+.home-right .sidebar-heading h2{grid-column:1;grid-row:1}
+.home-right .sidebar-heading p{grid-column:1/-1;grid-row:2}
+.home-right .sidebar-heading>.text-link{grid-column:2;grid-row:1;align-self:start}
 .home-left .mini-list,.home-right .mini-list{gap:7px}
 .home-left .mini-item,.home-right .mini-item{padding:9px;font-size:12px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .home-left .mini-item small,.home-right .mini-item small{font-size:10px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
