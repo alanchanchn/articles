@@ -61,7 +61,7 @@ for category in categories:
     description = conf.get("description", category+" 专题文章与资料目录。")
     body = '<p class="intro">技术专题 / '+e(category)+'</p><h1>'+e(conf.get("title",category))+' 专题</h1><p class="intro">'+e(description)+'</p><p class="note">'+str(len(rows))+' 条收录内容 · 目录顺序沿用专题配置</p>'
     if guides: body += '<div class="card"><b>作者索引</b><p>'+guides+'</p></div>'
-    body += '<p class="note">部分目录条目暂未提供文章链接。</p>'+''.join(sections)+'<p><a href="/articles/topics/">返回全部专题</a></p>'
+    body += ''.join(sections)+'<p><a href="/articles/topics/">返回全部专题</a></p>'
     page_url = BASE+"topics/"+slug(category)+"/"
     target = ROOT/"topics"/slug(category)/"index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
