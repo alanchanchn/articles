@@ -9,6 +9,9 @@ on:
       - ".github/scripts/generate_static_site.py"
       - ".github/workflows/generate-static-site.yml"
   workflow_dispatch:
+concurrency:
+  group: generate-static-site
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
