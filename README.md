@@ -97,4 +97,20 @@
 
 ### 热门文章统计说明
 
-热门文章必须依据 Umami 的全站统计数据生成，不能用单个访客浏览器中的本地点击次数代替。Umami Cloud 的数据 API 需要 API Key；密钥不得写入公开的 `index.html`。后续如启用自动热门榜，应将 API Key 配置为 GitHub Actions Secret，再由定时工作流生成公开的统计数据文件。当前首页明确显示尚未接入统计 API，不会展示虚构排名。
+热门文章统计独立使用 Cloudflare Workers + D1，不依赖 Umami API。Umami 继续负责页面访问统计；Worker 接收文章点击事件，D1 按文章 URL 和日期聚合点击量，首页读取近 30 天真实点击排名，并同时显示累计点击量。
+
+#### Cloudflare 部署
+
+1. 在 Cloudflare 创建 D1 数据库，名称为 `articles-analytics-db`。
+2. 打开该数据库的 SQL Console，执行仓库中的 `cloudflare/schema.sql`。
+3. 创建一个 Worker（建议命名 `articles-analytics`），将 `cloudflare/worker.js` 的完整内容粘贴到 Worker 编辑器并部署。
+4. 在 Worker 的 Settings → Bindings 中添加 D1 database binding：
+   - Variable name：`DB`
+   - D1 database：`articles-analytics-db`
+5. Worker 重新部署后，记录其 `workers.dev` URL。网站接入时只需要公开的 Worker URL，不需要把 Cloudflare API Token 或其他密钥写入网站。
+
+Worker 提供两个接口：
+- `POST /click`：请求体为 `{"url":"https://..."}`，记录一次文章点击。
+- `GET /popular?days=30&limit=8`：返回近 N 天点击量及累计点击量排名。
+
+接口仅接受来自 `https://alanchanchn.github.io` 的浏览器 Origin，并限制可统计的文章域名；不保存访客 IP、Cookie 或个人身份信息。Origin/CORS 校验不是身份认证，公开接口仍可能受到伪造请求或自动化流量影响，因此热门榜应理解为站内点击热度，而非去重访客数或 CSDN 原文阅读量。
