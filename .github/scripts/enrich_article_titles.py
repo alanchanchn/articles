@@ -52,54 +52,37 @@ def account_for(url):
 def fetch_account_titles(username):
     found = {}
     total = None
-    for page in range(1, 11):
+    for page in range(1, 31):
         params = {
             "page": page, "size": 100, "businessType": "blog", "orderby": "",
             "noMore": "false", "year": "", "month": "", "username": username,
         }
         url = API + "?" + urlencode(params)
-        payload = None
-        for attempt in range(2):
-            try:
-                payload = json.loads(get(url).decode("utf-8", "replace"))
+        try:
+            payload = json.loads(get(url).decode("utf-8", "replace"))
+            data = payload.get("data") or {}
+            items = data.get("list") or []
+            if total is None and data.get("total") is not None:
+                try:
+                    total = int(data.get("total"))
+                except (TypeError, ValueError):
+                    total = None
+            if not items:
                 break
-            except HTTPError as exc:
-                if exc.code == 521 and attempt == 0:
-                    # Respect the upstream throttle: wait before one retry.
-                    print(f"[WARN] CSDN API {username} page {page}: HTTP 521; retrying after backoff")
-                    time.sleep(20)
-                    continue
-                print(f"[WARN] CSDN API {username} page {page}: {exc}")
+            for item in items:
+                article_id = str(item.get("articleId") or item.get("id") or "")
+                title = clean_title(item.get("title"))
+                if article_id and title:
+                    found[article_id] = title
+            if total is not None and len(found) >= total:
                 break
-            except Exception as exc:
-                print(f"[WARN] CSDN API {username} page {page}: {exc}")
+            # The API's noMore flag can be premature while total still indicates
+            # additional records; only trust it on a short final page.
+            if len(items) < 20 and data.get("noMore") is True:
                 break
-        if payload is None:
+        except Exception as exc:
+            print(f"[WARN] CSDN API {username} page {page}: {exc}")
             break
-
-        data = payload.get("data") or {}
-        items = data.get("list") or []
-        if total is None and data.get("total") is not None:
-            try:
-                total = int(data.get("total"))
-            except (TypeError, ValueError):
-                total = None
-        if not items:
-            break
-
-        for item in items:
-            article_id = str(item.get("articleId") or item.get("id") or "")
-            title = clean_title(item.get("title"))
-            if article_id and title:
-                found[article_id] = title
-
-        if total is not None and len(found) >= total:
-            break
-        if total is None and data.get("noMore") is True:
-            break
-
-        # Keep requests deliberately spaced to avoid stressing the public API.
-        time.sleep(5)
-
+        time.sleep(0.6)
     print(f"[INFO] {username}: fetched {len(found)} article titles")
     return found
