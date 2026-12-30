@@ -14,7 +14,7 @@ from collections import Counter
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
-DATA = "data/articles.json"
+DATA = "data/catalog.json"
 API = "https://blog.csdn.net/community/home-api/v1/get-business-list"
 UA = "Mozilla/5.0 (compatible; ArticleIndexBot/1.0; +https://github.com/alanchanchn/articles)"
 
