@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/scripts/migrate_article_data.py"
       - ".github/workflows/migrate-article-data.yml"
+      - "README.md"
   workflow_dispatch:
 permissions:
   contents: write
