@@ -19,6 +19,11 @@ DATA = "data/articles.json.gz.b64"
 API = "https://blog.csdn.net/community/home-api/v1/get-business-list"
 UA = "Mozilla/5.0 (compatible; ArticleIndexBot/1.0; +https://github.com/alanchanchn/articles)"
 
+# Titles explicitly confirmed by the site owner.
+MANUAL_TITLES = {
+    "133433144": "29、Flink SQL之UPDATE、DELETE（3）",
+}
+
 
 def get(url, referer="https://blog.csdn.net/"):
     request = Request(url, headers={
@@ -114,6 +119,7 @@ def main():
     for titles in title_maps.values():
         all_titles.update(titles)
 
+    updated_manual = 0
     updated_api = 0
     updated_page = 0
     unresolved = []
@@ -158,8 +164,14 @@ def main():
 
         if kind == "article":
             match = re.search(r"/(?:article/details/|article/)(\d+)", url)
-            title = all_titles.get(match.group(1)) if match else ""
-            if title and (placeholder or not current):
+            article_id = match.group(1) if match else ""
+            manual_title = MANUAL_TITLES.get(article_id)
+            title = manual_title or all_titles.get(article_id)
+            if manual_title and (placeholder or not current):
+                row[1] = manual_title
+                row[4] = "from_owner_confirmation"
+                updated_manual += 1
+            elif title and (placeholder or not current):
                 row[1] = title
                 row[4] = "from_csdn_api"
                 updated_api += 1
@@ -190,6 +202,7 @@ def main():
         output.write(base64.b64encode(compressed) + b"\n")
 
     report = {
+        "updated_from_owner_confirmation": updated_manual,
         "updated_from_csdn_api": updated_api,
         "updated_from_page": updated_page,
         "unresolved_count": len(unresolved),
@@ -199,7 +212,7 @@ def main():
         json.dump(report, output, ensure_ascii=False, indent=2)
 
     print(
-        f"[DONE] total={len(rows)} api={updated_api} "
+        f"[DONE] total={len(rows)} manual={updated_manual} api={updated_api} "
         f"page={updated_page} unresolved={len(unresolved)}",
         flush=True,
     )
