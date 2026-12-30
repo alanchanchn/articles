@@ -25,6 +25,16 @@ def shell(title, desc, canonical, body):
 <title>{e(title)}｜技术知识库</title><meta name="description" content="{e(desc[:155])}"><link rel="canonical" href="{canonical}"><meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="技术知识库｜一瓢一瓢的饮"><meta property="og:title" content="{e(title)}｜技术知识库"><meta property="og:description" content="{e(desc[:200])}"><meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="技术知识库 RSS" href="/articles/rss.xml">
 <style>body{{margin:0;background:#f5f7fb;color:#18263b;font:15px/1.7 system-ui,'Microsoft YaHei',sans-serif}}a{{color:#315b89;text-decoration:none}}a:hover{{text-decoration:underline}}.wrap{{width:min(1100px,calc(100% - 32px));margin:auto}}header{{background:#14243b;padding:15px 0}}header a{{color:#fff;margin-right:18px}}main{{padding:28px 0 55px}}h1{{font-size:clamp(27px,4vw,36px);line-height:1.3}}h2{{font-size:18px;margin:0 0 8px}}.intro,.meta,.note{{color:#718096}}.card,.section,.topic-card{{background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:16px;margin:12px 0}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}}.section ol{{padding-left:28px}}.article{{padding:7px 0;border-bottom:1px solid #edf1f6}}.article a{{color:#18263b;font-weight:600}}.meta{{font-size:12px}}footer{{padding:20px 0;color:#718096;font-size:12px}}.back-to-top{{position:fixed;right:22px;bottom:22px;z-index:50;width:48px;height:48px;border:1px solid #cbd7e5;border-radius:50%;background:#fff;color:#315b89;box-shadow:0 5px 18px #172b4526;cursor:pointer;font-size:13px;font-weight:700}}.back-to-top[hidden]{{display:none}}@media(max-width:520px){{.back-to-top{{right:14px;bottom:16px;width:42px;height:42px}}}}.map-shell{{background:#fff;border:1px solid #e3e9f1;border-radius:12px;padding:12px;overflow:hidden}}.map-toolbar{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}}.map-toolbar button{{border:1px solid #d8e0eb;background:#fff;border-radius:7px;padding:7px 11px;color:#315b89;cursor:pointer}}.map-stage{{height:min(72vh,780px);min-height:460px;overflow:auto;background:#f8fafc;border:1px solid #edf1f6;border-radius:9px;touch-action:pan-x pan-y}}#knowledgeGraph{{width:1060px;height:auto;max-width:none;display:block;cursor:grab}}#knowledgeGraph.dragging{{cursor:grabbing}}.map-edge{{fill:none;stroke:#c5d2e0;stroke-width:1.6}}.map-category rect{{fill:#e8f0f8;stroke:#7d9cbd;stroke-width:1.5}}.map-section rect{{fill:#fff;stroke:#b8c8d9;stroke-width:1.3}}.map-node{{cursor:pointer}}.map-node text{{font:13px system-ui,'Microsoft YaHei',sans-serif;fill:#263f5d;pointer-events:none}}.map-node .count{{font-size:11px;fill:#718096}}.map-node.selected rect{{stroke:#315b89;stroke-width:3;fill:#edf3fa}}.map-details{{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}}.map-details ol{{margin:8px 0;padding-left:24px;max-height:420px;overflow:auto}}.map-details li{{padding:6px 0;border-bottom:1px solid #edf1f6}}@media(max-width:600px){{.map-stage{{height:58vh;min-height:380px}}}}</style></head><body><header><div class="wrap"><a href="/articles/">首页</a><a href="/articles/topics/">全部专题</a><a href="/articles/learning/">系列阅读路线</a><a href="/articles/knowledge-map/">知识地图</a><a href="/articles/rss.xml">RSS</a></div></header><main class="wrap">{body}</main><button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部" title="返回顶部" hidden>↑ 顶部</button><footer class="wrap">技术文章与实践笔记导航 · 正文保留在原发布平台。</footer><script>(function(){{var b=document.getElementById('backToTop');function u(){{b.hidden=window.scrollY<360}}b.addEventListener('click',function(){{window.scrollTo({{top:0,behavior:'smooth'}})}});window.addEventListener('scroll',u,{{passive:true}});u()}})();</script></body></html>"""
+def article_number(a):
+    match = re.match(r"^\s*(\d+(?:\.\d+)*)\s*[、.．:：)）]", a.get("title", ""))
+    return tuple(int(part) for part in match.group(1).split(".")) if match else None
+
+def order_numbered(rows):
+    numbers = [article_number(a) for a in rows]
+    if len(rows) > 1 and all(number is not None for number in numbers):
+        return [row for _, row in sorted(zip(numbers, rows), key=lambda item: item[0])]
+    return rows
+
 def article_item(a):
     kind = {"download":"下载资源","external":"外部文章"}.get(a.get("type"), "文章")
     date = str(a.get("published_at") or "")[:10]
@@ -40,9 +50,9 @@ for category in categories:
     used, sections = set(), []
     for section in conf.get("sections", []):
         entries, catalog = [], section.get("catalog_entries", [])
-        for url in section.get("article_urls", []):
-            article = by_url.get(url)
-            if not article: continue
+        section_articles = order_numbered([by_url[url] for url in section.get("article_urls", []) if url in by_url])
+        for article in section_articles:
+            url = article["url"]
             for item in catalog:
                 if item.get("before_url") == url:
                     entries.append('<li class="article">'+e(item.get("title"))+' <span class="meta">（无链接目录项）</span></li>')
@@ -55,11 +65,11 @@ for category in categories:
         sections.append('<section class="section"><h2>'+e(section.get("title"))+'</h2><p class="intro">'+e(section.get("description"))+'</p><ol>'+''.join(entries)+'</ol></section>')
     guides = ' '.join('<a href="'+e(g.get("url"))+'" target="_blank" rel="noopener">'+e(g.get("title","作者索引"))+' ↗</a>' for g in conf.get("source_guides",[]) if g.get("url"))
     guide_urls = {u for g in conf.get("source_guides",[]) for u in (g.get("url"),g.get("catalogued_url")) if u}
-    supplemental = [a for a in rows if a["url"] not in used and a["url"] not in guide_urls]
+    supplemental = order_numbered([a for a in rows if a["url"] not in used and a["url"] not in guide_urls])
     if supplemental:
         sections.append('<section class="section"><h2>'+e(conf.get("supplemental_title","其他收录内容"))+'</h2><p class="intro">'+e(conf.get("supplemental_description"))+'</p><ol>'+''.join(map(article_item,supplemental))+'</ol></section>')
     description = conf.get("description", category+" 专题文章与资料目录。")
-    body = '<p class="intro">技术专题 / '+e(category)+'</p><h1>'+e(conf.get("title",category))+' 专题</h1><p class="intro">'+e(description)+'</p><p class="note">'+str(len(rows))+' 条收录内容 · 目录顺序沿用专题配置</p>'
+    body = '<p class="intro">技术专题 / '+e(category)+'</p><h1>'+e(conf.get("title",category))+' 专题</h1><p class="intro">'+e(description)+'</p><p class="note">'+str(len(rows))+' 条收录内容 · 收录内容</p>'
     if guides: body += '<div class="card"><b>作者索引</b><p>'+guides+'</p></div>'
     body += ''.join(sections)+'<p><a href="/articles/topics/">返回全部专题</a></p>'
     page_url = BASE+"topics/"+slug(category)+"/"
@@ -72,9 +82,9 @@ for category in categories:
 cards = '<div class="grid">' + ''.join(topic_cards) + '</div>'
 (ROOT/"topics").mkdir(exist_ok=True)
 (ROOT/"topics"/"index.html").write_text(shell("全部技术专题","按技术领域和作者系列索引浏览全部专题。",BASE+"topics/",'<h1>全部技术专题</h1><p class="intro">专题页由文章索引与专题结构配置生成。</p>'+cards),encoding="utf-8")
-learning_body = '<h1>专题系列阅读路线</h1><p class="intro">按各专题的系列目录和文章编号整理，点击专题查看分组文章。</p>'+cards
+learning_body = '<h1>专题系列阅读路线</h1><p class="intro">按专题系列板块浏览文章，点击专题查看分组文章。</p>'+cards
 (ROOT/"learning").mkdir(exist_ok=True)
-(ROOT/"learning"/"index.html").write_text(shell("专题系列阅读路线","按作者已有系列目录整理的技术阅读入口。",BASE+"learning/",learning_body),encoding="utf-8")
+(ROOT/"learning"/"index.html").write_text(shell("专题系列阅读路线","按专题板块浏览系列文章。",BASE+"learning/",learning_body),encoding="utf-8")
 map_body = '<h1>技术知识地图</h1><p class="intro">按技术分类、专题板块和文章展示知识库内容。</p>'+cards
 (ROOT/"knowledge-map").mkdir(exist_ok=True)
 (ROOT/"knowledge-map"/"index.html").write_text(shell("技术知识地图","以现有技术专题为基础的知识领域索引。",BASE+"knowledge-map/",map_body),encoding="utf-8")
@@ -89,7 +99,7 @@ for category in categories:
     route_sections = []
     map_sections = []
     for index, section in enumerate(conf.get("sections", []), 1):
-        section_articles = [by_url[u] for u in section.get("article_urls", []) if u in by_url]
+        section_articles = order_numbered([by_url[u] for u in section.get("article_urls", []) if u in by_url])
         if section_articles:
             article_list = '<ol>' + ''.join(article_item(a) for a in section_articles) + '</ol>'
         else:
@@ -109,7 +119,7 @@ for category in categories:
             '<section class="card"><h2><a href="/articles/topics/' + slug(category) +
             '/">' + e(category) + '</a> · ' + str(len(route_sections)) +
             ' 个目录板块</h2><p class="intro">' + e(conf.get("description")) +
-            '</p><p class="meta">按专题目录顺序排列。</p>' +
+            '</p><p class="meta"> </p>' +
             ''.join(route_sections) + '</section>'
         )
     else:
