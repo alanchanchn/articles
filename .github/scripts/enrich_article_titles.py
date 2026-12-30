@@ -277,8 +277,7 @@ def main():
         mtime=0,
     )
     with open(DATA, "wb") as output:
-        output.write(base64.b64encode(compressed) + b"
-")
+        output.write(base64.b64encode(compressed) + b"\n")
 
     report = {
         "updated_from_owner_confirmation": updated_manual,
