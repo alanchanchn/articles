@@ -183,7 +183,8 @@ def main():
             item["category"],
             item["type"],
             item.get("title_status", ""),
-            item.get("published_at", ""),
+            item.get("published_at"),
+            item.get("date_status", ""),
         ]
         for item in document["articles"]
     ]
@@ -271,8 +272,6 @@ def main():
 
         if row[4] == "needs_verification":
             unresolved.append({"url": url, "title": row[1], "type": kind})
-        if len(row) > 6:
-            del row[6:]
 
     counts = Counter(row[3] for row in rows)
     document["counts"] = {
@@ -289,7 +288,8 @@ def main():
             "category": row[2],
             "type": row[3],
             "title_status": row[4],
-            **({"published_at": row[5]} if len(row) > 5 and row[5] else {}),
+            "published_at": row[5],
+            **({"date_status": row[6]} if len(row) > 6 and row[6] else {}),
         }
         for row in rows
     ]
