@@ -128,6 +128,14 @@ def main():
             or (row[1] or "").startswith(("文章 ", "下载资源 ", "外部文章 "))
         )
     ]
+    # A single article may be absent from the author-list API (for example,
+    # an old/private/deleted post). Try its own public page before leaving it unresolved.
+    for row in rows:
+        if row[3] != "article":
+            continue
+        article_match = re.search(r"/(?:article/details/|article/)(\\d+)", row[0])
+        if article_match and article_match.group(1) not in all_titles:
+            page_candidates.append(row)
     page_titles = {}
     with ThreadPoolExecutor(max_workers=3) as pool:
         futures = {pool.submit(fetch_page_title, row[0]): row[0] for row in page_candidates}
@@ -155,7 +163,7 @@ def main():
                 row[1] = title
                 row[4] = "from_csdn_api"
                 updated_api += 1
-        elif kind == "external" and placeholder:
+        elif kind in ("external", "article") and placeholder:
             title = page_titles.get(url, "")
             if title:
                 row[1] = title
