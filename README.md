@@ -1,41 +1,68 @@
 # 技术文章导航
 
-本仓库提供 alanchanchn 已发布技术文章的公开索引。文章正文仍保留在 CSDN 或原发布平台，本仓库只保存链接、分类和导航页面。
+本仓库提供技术文章索引。文章正文保留在 CSDN 或原发布平台，本仓库维护链接、标题、分类和导航页面。
 
-## 页面功能
+## 如何维护文章
 
-- 文章关键词搜索（标题、分类、文章 ID 和 URL）
-- 按技术分类、资源类型和标题核实状态筛选
-- 分页浏览
-- 技术分类入口与 ChatBI 专题目录
-- 点击条目后在新窗口打开原始文章或资源
+**日常只需要编辑 `data/articles.json`，不要手工修改压缩文件。**
 
-## 文件结构
+打开 [data/articles.json](data/articles.json)，每篇文章对应一个对象：
 
-- `index.html`：完整静态导航页面（样式和交互脚本内嵌）
-- `data/articles.json.gz.b64`：压缩后的文章索引数据，浏览器端解压
-- `.nojekyll`：关闭 GitHub Pages 的 Jekyll 处理
+```json
+{
+  "url": "https://blog.csdn.net/用户名/article/details/文章ID",
+  "title": "文章完整标题",
+  "category": "原有分类名称",
+  "type": "article",
+  "title_status": "confirmed",
+  "published_at": "2026-12-30"
+}
+```
+
+字段说明：
+
+| 字段 | 含义 | 规则 |
+|---|---|---|
+| `url` | 原文或下载资源链接 | 必填，不能重复 |
+| `title` | 页面显示标题 | 必填，尽量使用原文完整标题 |
+| `category` | 技术分类 | 必填，沿用现有分类名称，不要随意新建或改名 |
+| `type` | 内容类型 | `article`、`download` 或 `external` |
+| `title_status` | 标题核实状态 | 可选；如 `needs_verification`、`from_csdn_api`、`from_owner_confirmation` |
+| `published_at` | 原文发布时间 | 可选，建议使用 `YYYY-MM-DD` |
+
+### 新增文章
+
+1. 在 `articles` 数组末尾复制一个对象。
+2. 修改链接、标题、分类和类型。
+3. 如果知道原文发布时间，填写 `published_at`。
+4. 保存并提交到 `main` 分支。
+
+### 修改或删除文章
+
+- 修改标题、分类或链接：编辑对应对象。
+- 删除文章：删除对应对象；不要只删除其中某个字段。
+- 调整分类：只有确认原始分类确实有误时才调整。
+
+### GitHub 网页端编辑
+
+1. 打开仓库中的 `data/articles.json`。
+2. 点击铅笔图标编辑。
+3. 修改后点击 **Commit changes**。
+4. 提交后网站会读取更新后的数据；等待 GitHub Pages 完成发布后刷新网页。
+
+## 文件说明
+
+- `data/articles.json`：人工维护的唯一数据源。
+- `data/articles.json.gz.b64`：旧版压缩数据，迁移完成后不再作为维护入口。
+- `index.html`：静态导航页面。
+- `.github/workflows/`：自动化工作流。
 
 ## 数据口径
 
-数据来自整理时提供的 URL 清单。原始清单有 566 条 URL，按 URL 完全一致去重后为 565 条：
+初始数据来自整理时提供的 URL 清单。原始清单有 566 条 URL，按 URL 完全一致去重后为 565 条：
 
 - 493 条 CSDN 文章链接
 - 69 条 CSDN 下载资源链接
 - 3 条外部链接
 
-标题仅采用清单中明确提供的标题。缺少标题的记录以文章 ID 临时标识，并标记为“标题待核实”，不推测标题。该清单不代表作者全部已发布文章；后续可继续与 CSDN 博客主页核对补齐。
-
-## 本地预览
-
-在仓库根目录运行：
-
-```bash
-python -m http.server 8000
-```
-
-访问 `http://localhost:8000`。页面使用浏览器的 `DecompressionStream` gzip 解压能力，建议使用近期版本的 Chrome、Edge 或 Safari。
-
-## GitHub Pages
-
-在仓库 Settings → Pages 中选择 Deploy from a branch，分支选择 `main`，目录选择 `/(root)`。保存并等待 GitHub Pages 部署完成。
+原有分类以最初整理的清单为准。缺少标题的记录应明确标记待核实，不要根据 URL 或文章 ID 猜测标题。
