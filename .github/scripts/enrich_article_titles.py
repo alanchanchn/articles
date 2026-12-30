@@ -4,8 +4,6 @@
 No title is guessed: only titles returned by CSDN or by the linked page itself
 replace a placeholder. Failed lookups remain explicitly marked for review.
 """
-import base64
-import gzip
 import html
 import json
 import re
@@ -15,7 +13,7 @@ from collections import Counter
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
-DATA = "data/articles.json.gz.b64"
+DATA = "data/articles.json"
 API = "https://blog.csdn.net/community/home-api/v1/get-business-list"
 UA = "Mozilla/5.0 (compatible; ArticleIndexBot/1.0; +https://github.com/alanchanchn/articles)"
 
@@ -174,10 +172,21 @@ def fetch_page_title(url):
 
 
 def main():
-    with open(DATA, "rb") as source:
-        packed = source.read().strip()
-    document = json.loads(gzip.decompress(base64.b64decode(packed)).decode("utf-8"))
-    rows = document["articles"]
+    with open(DATA, "r", encoding="utf-8") as source:
+        document = json.load(source)
+    # Work with the legacy positional row shape internally; the maintained
+    # JSON file itself remains a readable list of named fields.
+    rows = [
+        [
+            item["url"],
+            item["title"],
+            item["category"],
+            item["type"],
+            item.get("title_status", ""),
+            item.get("published_at", ""),
+        ]
+        for item in document["articles"]
+    ]
 
     accounts = sorted({account_for(row[0]) for row in rows if row[3] == "article"})
     title_maps = {username: fetch_account_titles(username) for username in accounts}
@@ -262,7 +271,8 @@ def main():
 
         if row[4] == "needs_verification":
             unresolved.append({"url": url, "title": row[1], "type": kind})
-        del row[5:]
+        if len(row) > 6:
+            del row[6:]
 
     counts = Counter(row[3] for row in rows)
     document["counts"] = {
@@ -272,12 +282,20 @@ def main():
         "external": counts["external"],
     }
 
-    compressed = gzip.compress(
-        json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8"),
-        mtime=0,
-    )
-    with open(DATA, "wb") as output:
-        output.write(base64.b64encode(compressed) + b"\n")
+    document["articles"] = [
+        {
+            "url": row[0],
+            "title": row[1],
+            "category": row[2],
+            "type": row[3],
+            "title_status": row[4],
+            **({"published_at": row[5]} if len(row) > 5 and row[5] else {}),
+        }
+        for row in rows
+    ]
+    with open(DATA, "w", encoding="utf-8") as output:
+        json.dump(document, output, ensure_ascii=False, indent=2)
+        output.write("\n")
 
     report = {
         "updated_from_owner_confirmation": updated_manual,
