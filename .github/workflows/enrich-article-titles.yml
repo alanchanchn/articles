@@ -29,5 +29,6 @@ jobs:
           git add data/articles.json.gz.b64 data/title_enrichment_report.json
           if ! git diff --cached --quiet; then
             git commit -m "Enrich article titles from public metadata"
+            git pull --rebase origin main
             git push
           fi
