@@ -19,7 +19,8 @@ DATA = "data/articles.json.gz.b64"
 API = "https://blog.csdn.net/community/home-api/v1/get-business-list"
 UA = "Mozilla/5.0 (compatible; ArticleIndexBot/1.0; +https://github.com/alanchanchn/articles)"
 
-# Titles explicitly confirmed by the site owner.\nMANUAL_TITLES = {
+# Titles explicitly confirmed by the site owner.
+MANUAL_TITLES = {
     "87813728": "1、Druid（Imply-3.0.4）介绍及部署（centos6.10）、验证",
     "87813732": "2、Druid的入门示例（使用三种不同的方式摄入数据和提交任务）",
     "87813733": "3、Druid的load data 示例（实时kafka数据和离线-本地或hdfs数据）",
@@ -90,7 +91,8 @@ UA = "Mozilla/5.0 (compatible; ArticleIndexBot/1.0; +https://github.com/alanchan
     "87839260": "22、MapReduce使用Gzip压缩、Snappy压缩和Lzo压缩算法写文件和读取相应的文件",
     "87839263": "23、hadoop集群中yarn运行mapreduce的内存、CPU分配调度计算与优化",
     "133433144": "29、Flink SQL之UPDATE、DELETE（3）"
-}\n
+}
+
 
 def get(url, referer="https://blog.csdn.net/"):
     request = Request(url, headers={
@@ -275,7 +277,8 @@ def main():
         mtime=0,
     )
     with open(DATA, "wb") as output:
-        output.write(base64.b64encode(compressed) + b"\n")
+        output.write(base64.b64encode(compressed) + b"
+")
 
     report = {
         "updated_from_owner_confirmation": updated_manual,
