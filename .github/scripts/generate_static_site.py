@@ -26,14 +26,29 @@ def shell(title, desc, canonical, body):
 <meta property="og:type" content="website"><meta property="og:site_name" content="技术知识库｜一瓢一瓢的饮"><meta property="og:title" content="{e(title)}｜技术知识库"><meta property="og:description" content="{e(desc[:200])}"><meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="技术知识库 RSS" href="/articles/rss.xml">
 <style>body{{margin:0;background:#f5f7fb;color:#18263b;font:15px/1.7 system-ui,'Microsoft YaHei',sans-serif}}a{{color:#315b89;text-decoration:none}}a:hover{{text-decoration:underline}}.wrap{{width:min(1100px,calc(100% - 32px));margin:auto}}header{{background:#14243b;padding:15px 0}}header a{{color:#fff;margin-right:18px}}main{{padding:28px 0 55px}}h1{{font-size:clamp(27px,4vw,36px);line-height:1.3}}h2{{font-size:18px;margin:0 0 8px}}.intro,.meta,.note{{color:#718096}}.card,.section,.topic-card{{background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:16px;margin:12px 0}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}}.section ul{{padding-left:28px}}.article{{padding:7px 0;border-bottom:1px solid #edf1f6}}.article a{{color:#18263b;font-weight:600}}.meta{{font-size:12px}}footer{{padding:20px 0;color:#718096;font-size:12px}}.back-to-top{{position:fixed;right:22px;bottom:22px;z-index:50;width:48px;height:48px;border:1px solid #cbd7e5;border-radius:50%;background:#fff;color:#315b89;box-shadow:0 5px 18px #172b4526;cursor:pointer;font-size:13px;font-weight:700}}.back-to-top[hidden]{{display:none}}@media(max-width:520px){{.back-to-top{{right:14px;bottom:16px;width:42px;height:42px}}}}.map-shell{{background:#fff;border:1px solid #e3e9f1;border-radius:12px;padding:12px;overflow:hidden}}.map-toolbar{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}}.map-toolbar button{{border:1px solid #d8e0eb;background:#fff;border-radius:7px;padding:7px 11px;color:#315b89;cursor:pointer}}.map-stage{{height:min(72vh,780px);min-height:460px;overflow:auto;background:#f8fafc;border:1px solid #edf1f6;border-radius:9px;touch-action:pan-x pan-y}}#knowledgeGraph{{width:1060px;height:auto;max-width:none;display:block;cursor:grab}}#knowledgeGraph.dragging{{cursor:grabbing}}.map-edge{{fill:none;stroke:#c5d2e0;stroke-width:1.6}}.map-category rect{{fill:#e8f0f8;stroke:#7d9cbd;stroke-width:1.5}}.map-section rect{{fill:#fff;stroke:#b8c8d9;stroke-width:1.3}}.map-node{{cursor:pointer}}.map-node text{{font:13px system-ui,'Microsoft YaHei',sans-serif;fill:#263f5d;pointer-events:none}}.map-node .count{{font-size:11px;fill:#718096}}.map-node.selected rect{{stroke:#315b89;stroke-width:3;fill:#edf3fa}}.map-details{{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}}.map-details ul{{margin:8px 0;padding-left:24px;max-height:420px;overflow:auto}}.map-details li{{padding:6px 0;border-bottom:1px solid #edf1f6}}@media(max-width:600px){{.map-stage{{height:58vh;min-height:380px}}}}</style></head><body><header><div class="wrap"><a href="/articles/">首页</a><a href="/articles/topics/">全部专题</a><a href="/articles/learning/">系列阅读路线</a><a href="/articles/knowledge-map/">知识地图</a><a href="/articles/rss.xml">RSS</a></div></header><main class="wrap">{body}</main><button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部" title="返回顶部" hidden>↑ 顶部</button><footer class="wrap">技术文章与实践笔记导航 · 正文保留在原发布平台。</footer><script>(function(){{var b=document.getElementById('backToTop');function u(){{b.hidden=window.scrollY<360}}b.addEventListener('click',function(){{window.scrollTo({{top:0,behavior:'smooth'}})}});window.addEventListener('scroll',u,{{passive:true}});u()}})();</script></body></html>"""
 def article_number(a):
-    match = re.match(r"^\s*(\d+(?:\.\d+)*)\s*[、.．:：)）]", a.get("title", ""))
-    return tuple(int(part) for part in match.group(1).split(".")) if match else None
+    title = a.get("title", "")
+    match = re.match(r"^\s*(\d+(?:\.\d+)*)\s*[、.．:：)）]", title)
+    if match:
+        return tuple(int(part) for part in match.group(1).split("."))
+    match = re.search(r"——第(\d+)篇", title)
+    if match:
+        return (int(match.group(1)),)
+    if title.startswith("专题导读"):
+        return (0,)
+    return None
 
 def order_numbered(rows):
-    numbers = [article_number(a) for a in rows]
-    if len(rows) > 1 and all(number is not None for number in numbers):
-        return [row for _, row in sorted(zip(numbers, rows), key=lambda item: item[0])]
-    return rows
+    # Match the interactive topic view: numbered entries first, then unnumbered;
+    # keep the original relative order when serial numbers are equal.
+    indexed = list(enumerate(rows))
+    indexed.sort(
+        key=lambda item: (
+            article_number(item[1]) is None,
+            article_number(item[1]) or (),
+            item[0],
+        )
+    )
+    return [row for _, row in indexed]
 
 def article_item(a):
     kind = {"download":"下载资源","external":"外部文章"}.get(a.get("type"), "文章")
@@ -55,13 +70,13 @@ for category in categories:
             url = article["url"]
             for item in catalog:
                 if item.get("before_url") == url:
-                    entries.append('<li class="article">'+e(item.get("title"))+' <span class="meta">（无链接目录项）</span></li>')
+                    entries.append('<li class="article"><a href="#">'+e(item.get("title"))+'</a><div class="meta">'+e(category)+' · 系列目录条目 · 暂无文章链接</div></li>')
             entries.append(article_item(article)); used.add(url)
             for item in catalog:
                 if item.get("after_url") == url:
-                    entries.append('<li class="article">'+e(item.get("title"))+' <span class="meta">（无链接目录项）</span></li>')
+                    entries.append('<li class="article"><a href="#">'+e(item.get("title"))+'</a><div class="meta">'+e(category)+' · 系列目录条目 · 暂无文章链接</div></li>')
         if not entries:
-            entries = ['<li class="article">'+e(x.get("title"))+' <span class="meta">（无链接目录项）</span></li>' for x in catalog]
+            entries = ['<li class="article"><a href="#">'+e(x.get("title"))+'</a><div class="meta">'+e(category)+' · 系列目录条目 · 暂无文章链接</div></li>' for x in catalog]
         sections.append('<section class="section"><h2>'+e(section.get("title"))+'</h2><p class="intro">'+e(section.get("description"))+'</p><ul>'+''.join(entries)+'</ul></section>')
     guides = ' '.join('<a href="'+e(g.get("url"))+'" target="_blank" rel="noopener">'+e(g.get("title","作者索引"))+' ↗</a>' for g in conf.get("source_guides",[]) if g.get("url"))
     guide_urls = {u for g in conf.get("source_guides",[]) for u in (g.get("url"),g.get("catalogued_url")) if u}
