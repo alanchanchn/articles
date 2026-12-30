@@ -979,8 +979,8 @@
     "CDH": {
       "title": "CDH",
       "organization_type": "技术参考型",
-      "description": "以独立参考文章为主，按具体技术主题查阅；目前没有足以确认统一系列顺序的目录，因此不设置前置、后续或学习顺序。",
-      "ordering_note": "文章按主题收录，不强行指定前置、后续或学习顺序。",
+      "description": "以独立参考文章为主，按具体技术主题查阅。",
+      "ordering_note": "文章按主题分类。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1060,8 +1060,8 @@
     "Spark": {
       "title": "Spark",
       "organization_type": "技术参考型",
-      "description": "以独立参考文章为主，按具体技术主题查阅；目前没有足以确认统一系列顺序的目录，因此不设置前置、后续或学习顺序。",
-      "ordering_note": "文章按主题收录，不强行指定前置、后续或学习顺序。",
+      "description": "以独立参考文章为主，按具体技术主题查阅。",
+      "ordering_note": "文章按主题分类。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1400,8 +1400,8 @@
     "Spring AI": {
       "title": "Spring AI",
       "organization_type": "技术参考型",
-      "description": "以独立参考文章为主，按具体技术主题查阅；目前没有足以确认统一系列顺序的目录，因此不设置前置、后续或学习顺序。",
-      "ordering_note": "文章按主题收录，不强行指定前置、后续或学习顺序。",
+      "description": "以独立参考文章为主，按具体技术主题查阅。",
+      "ordering_note": "文章按主题分类。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
@@ -1424,8 +1424,8 @@
     "Spring": {
       "title": "Spring",
       "organization_type": "技术参考型",
-      "description": "以独立参考文章为主，按具体技术主题查阅；目前没有足以确认统一系列顺序的目录，因此不设置前置、后续或学习顺序。",
-      "ordering_note": "文章按主题收录，不强行指定前置、后续或学习顺序。",
+      "description": "以独立参考文章为主，按具体技术主题查阅。",
+      "ordering_note": "文章按主题分类。",
       "verification_status": "title_based_organization",
       "source_guides": [],
       "sections": [
