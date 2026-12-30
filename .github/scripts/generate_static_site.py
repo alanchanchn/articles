@@ -79,6 +79,33 @@ map_body = '<h1>技术知识地图</h1><p class="intro">以现有技术分类和
 (ROOT/"knowledge-map").mkdir(exist_ok=True)
 (ROOT/"knowledge-map"/"index.html").write_text(shell("技术知识地图","以现有技术专题为基础的知识领域索引。",BASE+"knowledge-map/",map_body),encoding="utf-8")
 
+
+# Cross-topic tags are literal title-keyword matches, not inferred dependencies.
+TAG_TERMS = [
+ ("Flink SQL", ["flink sql"]), ("Text2SQL", ["text2sql"]), ("CDC", ["cdc"]),
+ ("SQL", ["sql"]), ("ChatBI", ["chatbi"]), ("LLM", ["llm"]),
+ ("元数据", ["元数据"]), ("向量检索", ["向量检索"]), ("Hadoop", ["hadoop"]),
+ ("HDFS", ["hdfs"]), ("MapReduce", ["mapreduce"]), ("Hive", ["hive"]),
+ ("Impala", ["impala"]), ("HBase", ["hbase"]), ("ZooKeeper", ["zookeeper"]),
+ ("Kafka", ["kafka"]), ("Java", ["java"]), ("Spring", ["spring"]),
+ ("Prometheus", ["prometheus"]), ("Grafana", ["grafana"]), ("InfluxDB", ["influxdb"]),
+ ("Elasticsearch", ["elasticsearch"]), ("ClickHouse", ["clickhouse"]),
+ ("DataX", ["datax"]), ("Sqoop", ["sqoop"]), ("NiFi", ["nifi"]),
+ ("Spark", ["spark"]), ("Kylin", ["kylin"]), ("Druid", ["druid"]),
+ ("Superset", ["superset"])
+]
+tag_sections, tag_links = [], []
+for label, needles in TAG_TERMS:
+    matched = [a for a in ARTICLES if any(term in a.get("title","").casefold() for term in needles)]
+    if not matched: continue
+    anchor = "tag-" + hashlib.sha1(label.encode()).hexdigest()[:10]
+    tag_links.append('<a class="topic-card" href="#'+anchor+'"><h2>'+e(label)+'</h2><p>'+str(len(matched))+' 条标题命中</p></a>')
+    tag_sections.append('<details class="section" id="'+anchor+'"><summary><b>'+e(label)+'</b> · '+str(len(matched))+' 条标题命中</summary><ol>'+''.join(article_item(a) for a in matched)+'</ol></details>')
+tag_body = '<h1>技术主题标签</h1><p class="intro">标签按文章标题中的明确关键词匹配，便于跨专题发现内容；命中不代表文章之间存在前置依赖或完整知识关系。</p><div class="grid">'+''.join(tag_links)+'</div>'+''.join(tag_sections)
+(ROOT/"tags").mkdir(exist_ok=True)
+(ROOT/"tags"/"index.html").write_text(shell("技术主题标签","按文章标题关键词检索跨专题技术内容。",BASE+"tags/",tag_body),encoding="utf-8")
+sitemap.append(BASE+"tags/")
+
 dated = [a for a in ARTICLES if a.get("published_at")]
 dated.sort(key=lambda a:a["published_at"], reverse=True)
 items = []
