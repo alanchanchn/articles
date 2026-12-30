@@ -95,7 +95,7 @@ def fetch_account_titles(username):
 
         if total is not None and len(found) >= total:
             break
-        if data.get("noMore") is True:
+        if total is None and data.get("noMore") is True:
             break
 
         # Keep requests deliberately spaced to avoid stressing the public API.
