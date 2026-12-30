@@ -24,7 +24,7 @@ def shell(title, desc, canonical, body):
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}｜技术知识库</title><meta name="description" content="{e(desc[:155])}"><link rel="canonical" href="{canonical}"><meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="技术知识库｜一瓢一瓢的饮"><meta property="og:title" content="{e(title)}｜技术知识库"><meta property="og:description" content="{e(desc[:200])}"><meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary"><link rel="alternate" type="application/rss+xml" title="技术知识库 RSS" href="/articles/rss.xml">
-<style>body{{margin:0;background:#f5f7fb;color:#18263b;font:15px/1.7 system-ui,'Microsoft YaHei',sans-serif}}a{{color:#315b89;text-decoration:none}}a:hover{{text-decoration:underline}}.wrap{{width:min(1100px,calc(100% - 32px));margin:auto}}header{{background:#14243b;padding:15px 0}}header a{{color:#fff;margin-right:18px}}main{{padding:28px 0 55px}}h1{{font-size:clamp(27px,4vw,36px);line-height:1.3}}h2{{font-size:18px;margin:0 0 8px}}.intro,.meta,.note{{color:#718096}}.card,.section,.topic-card{{background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:16px;margin:12px 0}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}}.section ul{{padding-left:28px}}.article{{padding:7px 0;border-bottom:1px solid #edf1f6}}.article a{{color:#18263b;font-weight:600}}.meta{{font-size:12px}}footer{{padding:20px 0;color:#718096;font-size:12px}}.back-to-top{{position:fixed;right:22px;bottom:22px;z-index:50;width:48px;height:48px;border:1px solid #cbd7e5;border-radius:50%;background:#fff;color:#315b89;box-shadow:0 5px 18px #172b4526;cursor:pointer;font-size:13px;font-weight:700}}.back-to-top[hidden]{{display:none}}@media(max-width:520px){{.back-to-top{{right:14px;bottom:16px;width:42px;height:42px}}}}.map-shell{{background:#fff;border:1px solid #e3e9f1;border-radius:12px;padding:12px;overflow:hidden}}.map-toolbar{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}}.map-toolbar button{{border:1px solid #d8e0eb;background:#fff;border-radius:7px;padding:7px 11px;color:#315b89;cursor:pointer}}.map-stage{{height:min(72vh,780px);min-height:460px;overflow:auto;background:#f8fafc;border:1px solid #edf1f6;border-radius:9px;touch-action:pan-x pan-y}}#knowledgeGraph{{width:1060px;height:auto;max-width:none;display:block;cursor:grab}}#knowledgeGraph.dragging{{cursor:grabbing}}.map-edge{{fill:none;stroke:#c5d2e0;stroke-width:1.6}}.map-category rect{{fill:#e8f0f8;stroke:#7d9cbd;stroke-width:1.5}}.map-section rect{{fill:#fff;stroke:#b8c8d9;stroke-width:1.3}}.map-node{{cursor:pointer}}.map-node text{{font:13px system-ui,'Microsoft YaHei',sans-serif;fill:#263f5d;pointer-events:none}}.map-node .count{{font-size:11px;fill:#718096}}.map-node.selected rect{{stroke:#315b89;stroke-width:3;fill:#edf3fa}}.map-details{{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}}.map-details ul{{margin:8px 0;padding-left:24px;max-height:420px;overflow:auto}}.map-details li{{padding:6px 0;border-bottom:1px solid #edf1f6}}@media(max-width:600px){{.map-stage{{height:58vh;min-height:380px}}}}</style></head><body><header><div class="wrap"><a href="/articles/">首页</a><a href="/articles/topics/">全部专题</a><a href="/articles/learning/">系列阅读路线</a><a href="/articles/knowledge-map/">知识地图</a><a href="/articles/rss.xml">RSS</a></div></header><main class="wrap">{body}</main><button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部" title="返回顶部" hidden>↑ 顶部</button><footer class="wrap">技术文章与实践笔记导航 · 正文保留在原发布平台。</footer><script>(function(){{var b=document.getElementById('backToTop');function u(){{b.hidden=window.scrollY<360}}b.addEventListener('click',function(){{window.scrollTo({{top:0,behavior:'smooth'}})}});window.addEventListener('scroll',u,{{passive:true}});u()}})();</script></body></html>"""
+<style>body{{margin:0;background:#f5f7fb;color:#18263b;font:15px/1.7 system-ui,'Microsoft YaHei',sans-serif}}a{{color:#315b89;text-decoration:none}}a:hover{{text-decoration:underline}}.wrap{{width:min(1100px,calc(100% - 32px));margin:auto}}header{{background:#14243b;padding:15px 0}}header a{{color:#fff;margin-right:18px}}main{{padding:28px 0 55px}}h1{{font-size:clamp(27px,4vw,36px);line-height:1.3}}h2{{font-size:18px;margin:0 0 8px}}.intro,.meta,.note{{color:#718096}}.card,.section,.topic-card{{background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:16px;margin:12px 0}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}}.section ul{{padding-left:28px}}.article{{padding:7px 0;border-bottom:1px solid #edf1f6}}.article a{{color:#18263b;font-weight:600}}.meta{{font-size:12px}}footer{{padding:20px 0;color:#718096;font-size:12px}}.back-to-top{{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:48px;height:48px;border:1px solid #cbd7e5;border-radius:50%;background:#fff;color:#315b89;box-shadow:0 5px 18px #172b4526;cursor:pointer;font-size:20px;line-height:1}}.back-to-top span{{font-size:10px;line-height:1.2}}.back-to-top:hover{{background:#edf3fa;border-color:#9db5d0}}.back-to-top[hidden]{{display:none!important}}@media(max-width:520px){{.back-to-top{{right:14px;bottom:16px;width:42px;height:42px}}}}.map-shell{{background:#fff;border:1px solid #e3e9f1;border-radius:12px;padding:12px;overflow:hidden}}.map-toolbar{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}}.map-toolbar button{{border:1px solid #d8e0eb;background:#fff;border-radius:7px;padding:7px 11px;color:#315b89;cursor:pointer}}.map-stage{{height:min(72vh,780px);min-height:460px;overflow:auto;background:#f8fafc;border:1px solid #edf1f6;border-radius:9px;touch-action:pan-x pan-y}}#knowledgeGraph{{width:1060px;height:auto;max-width:none;display:block;cursor:grab}}#knowledgeGraph.dragging{{cursor:grabbing}}.map-edge{{fill:none;stroke:#c5d2e0;stroke-width:1.6}}.map-category rect{{fill:#e8f0f8;stroke:#7d9cbd;stroke-width:1.5}}.map-section rect{{fill:#fff;stroke:#b8c8d9;stroke-width:1.3}}.map-node{{cursor:pointer}}.map-node text{{font:13px system-ui,'Microsoft YaHei',sans-serif;fill:#263f5d;pointer-events:none}}.map-node .count{{font-size:11px;fill:#718096}}.map-node.selected rect{{stroke:#315b89;stroke-width:3;fill:#edf3fa}}.map-details{{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}}.map-details ul{{margin:8px 0;padding-left:24px;max-height:420px;overflow:auto}}.map-details li{{padding:6px 0;border-bottom:1px solid #edf1f6}}@media(max-width:600px){{.map-stage{{height:58vh;min-height:380px}}}}</style></head><body><header><div class="wrap"><a href="/articles/">首页</a><a href="/articles/topics/">全部专题</a><a href="/articles/learning/">系列阅读路线</a><a href="/articles/knowledge-map/">知识地图</a><a href="/articles/rss.xml">RSS</a></div></header><main class="wrap">{body}</main><button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部" title="返回顶部" hidden>↑<span>顶部</span></button><footer class="wrap">技术文章与实践笔记导航 · 正文保留在原发布平台。</footer><script>(function(){{var b=document.getElementById('backToTop');function u(){{b.hidden=window.scrollY<360}}b.addEventListener('click',function(){{window.scrollTo({{top:0,behavior:'smooth'}})}});window.addEventListener('scroll',u,{{passive:true}});u()}})();</script></body></html>"""
 def article_number(a):
     title = a.get("title", "")
     match = re.match(r"^\s*(\d+(?:\.\d+)*)\s*[、.．:：)）]", title)
@@ -165,18 +165,16 @@ learning_body = (
     encoding="utf-8"
 )
 
-# Draw a navigable hierarchy from the verified category/section/article structure.
-# Article links remain in the detail panel so the graph stays readable at this scale.
-map_nodes, map_edges, graph_categories = [], [], []
-map_y = 70
-for category in categories:
+# Build three distinct content views: technology, ChatBI project practice, and downloads.
+# The relationships below follow explicit category/section membership only.
+def category_group(category):
     conf = TOPICS.get(category, {})
     rows = [a for a in ARTICLES if a["category"] == category]
-    sections = conf.get("sections", [])
     group_sections = []
+    sections = conf.get("sections", [])
     if sections:
         for section in sections:
-            section_articles = [by_url[u] for u in section.get("article_urls", []) if u in by_url]
+            section_articles = order_numbered([by_url[u] for u in section.get("article_urls", []) if u in by_url])
             group_sections.append({
                 "id": category + "::" + section.get("id", section.get("title", "")),
                 "title": section.get("title", "专题板块"),
@@ -196,41 +194,173 @@ for category in categories:
                 "count": len(supplemental_rows)
             })
     else:
+        ordered_rows = order_numbered(rows)
         group_sections.append({
             "id": category + "::all",
             "title": "专题文章",
             "description": "该专题未细分目录，展示分类下全部文章。",
-            "articles": [{"title": a["title"], "url": a["url"], "type": a.get("type", "article")} for a in rows],
-            "count": len(rows)
+            "articles": [{"title": a["title"], "url": a["url"], "type": a.get("type", "article")} for a in ordered_rows],
+            "count": len(ordered_rows)
         })
-    group_height = max(1, len(group_sections)) * 76
-    cat_y = map_y + group_height / 2
-    cat_index = len(graph_categories)
-    graph_categories.append({
-        "name": category, "count": len(rows),
-        "description": conf.get("description", ""),
+    return {
+        "name": conf.get("title", category),
+        "count": len(rows),
+        "description": conf.get("description", category + " 专题内容。"),
         "url": "/articles/topics/" + slug(category) + "/",
         "sections": group_sections
-    })
-    map_nodes.append('<g class="map-node map-category" data-category="' + str(cat_index) + '" tabindex="0" role="button" aria-label="' + e(category) + '专题，' + str(len(rows)) + '篇"><rect x="70" y="' + str(cat_y-23) + '" width="245" height="46" rx="9"/><text x="86" y="' + str(cat_y-2) + '">' + e(category) + '</text><text class="count" x="86" y="' + str(cat_y+14) + '">' + str(len(rows)) + ' 篇</text></g>')
-    for si, section in enumerate(group_sections):
-        sy = map_y + si * 76 + 38
-        map_edges.append('<path class="map-edge" d="M315 ' + str(cat_y) + ' C390 ' + str(cat_y) + ',390 ' + str(sy) + ',470 ' + str(sy) + '"/>')
-        map_nodes.append('<g class="map-node map-section" data-category="' + str(cat_index) + '" data-section="' + str(si) + '" tabindex="0" role="button" aria-label="' + e(section["title"]) + '，' + str(section["count"]) + '篇"><rect x="470" y="' + str(sy-23) + '" width="520" height="46" rx="8"/><text x="486" y="' + str(sy-2) + '">' + e(section["title"][:48]) + '</text><text class="count" x="486" y="' + str(sy+14) + '">' + str(section["count"]) + ' 篇</text></g>')
-    map_y += group_height + 28
+    }
 
-graph_height = map_y + 20
-graph_data = json.dumps(graph_categories, ensure_ascii=False).replace("</", "<\\/")
+def render_graph(groups, prefix, aria_label):
+    nodes, edges, data = [], [], []
+    y = 70
+    for group in groups:
+        sections = group["sections"]
+        group_height = max(1, len(sections)) * 76
+        center_y = y + group_height / 2
+        category_index = len(data)
+        data.append(group)
+        nodes.append(
+            '<g class="map-node map-category" data-category="' + str(category_index) +
+            '" tabindex="0" role="button" aria-label="' + e(group["name"]) + '，' +
+            str(group["count"]) + ' 条"><rect x="70" y="' + str(center_y-23) +
+            '" width="245" height="46" rx="9"/><text x="86" y="' + str(center_y-2) +
+            '">' + e(group["name"]) + '</text><text class="count" x="86" y="' +
+            str(center_y+14) + '">' + str(group["count"]) + ' 条</text></g>'
+        )
+        for section_index, section in enumerate(sections):
+            section_y = y + section_index * 76 + 38
+            edges.append('<path class="map-edge" d="M315 ' + str(center_y) +
+                ' C390 ' + str(center_y) + ',390 ' + str(section_y) +
+                ',470 ' + str(section_y) + '"/>')
+            nodes.append(
+                '<g class="map-node map-section" data-category="' + str(category_index) +
+                '" data-section="' + str(section_index) +
+                '" tabindex="0" role="button" aria-label="' + e(section["title"]) +
+                '，' + str(section["count"]) + ' 条"><rect x="470" y="' +
+                str(section_y-23) + '" width="520" height="46" rx="8"/><text x="486" y="' +
+                str(section_y-2) + '">' + e(section["title"][:48]) +
+                '</text><text class="count" x="486" y="' + str(section_y+14) +
+                '">' + str(section["count"]) + ' 条</text></g>'
+            )
+        y += group_height + 28
+    height = y + 20
+    data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return (
+        '<div class="map-stage" id="' + prefix + 'Stage"><svg id="' + prefix +
+        'Graph" viewBox="0 0 1060 ' + str(height) +
+        '" role="img" aria-label="' + e(aria_label) + '"><g id="' + prefix +
+        'Viewport">' + ''.join(edges) + ''.join(nodes) + '</g></svg></div>' +
+        '<div class="map-details card" id="' + prefix +
+        'Details" aria-live="polite"><h2>选择一个分类或目录板块</h2><p class="intro">点击左侧节点查看目录，点击右侧节点查看对应内容。</p></div>' +
+        '<script>const ' + prefix + 'GraphData=' + data_json + ';</script>'
+    )
+
+technology_groups = [
+    category_group(category) for category in categories
+    if category not in ("ChatBI", "下载资源", "外部文章")
+]
+project_group = category_group("ChatBI")
+resource_conf = TOPICS.get("下载资源", {})
+resource_sections = []
+resource_urls = set()
+for section in resource_conf.get("sections", []):
+    entries = order_numbered([by_url[u] for u in section.get("article_urls", []) if u in by_url])
+    resource_urls.update(a["url"] for a in entries)
+    resource_sections.append({
+        "title": section.get("title", "资源"),
+        "description": section.get("description", ""),
+        "articles": entries,
+        "count": len(entries)
+    })
+remaining_resources = order_numbered([
+    a for a in ARTICLES if a.get("type") == "download" and a["url"] not in resource_urls
+])
+if remaining_resources:
+    resource_sections.append({
+        "title": "其他资源",
+        "description": "未归入上述资源分组的下载入口。",
+        "articles": remaining_resources,
+        "count": len(remaining_resources)
+    })
+resource_total = sum(section["count"] for section in resource_sections)
+
+tech_graph = render_graph(technology_groups, "tech", "技术专题与目录板块关系图")
+project_graph = render_graph([project_group], "project", "ChatBI 项目实践篇章关系图")
 map_body = (
-    '<h1>技术知识地图</h1><p class="intro">从技术分类进入专题板块，再查看板块内的文章。点击节点可展开内容。</p>' +
-    '<div class="map-shell"><div class="map-toolbar"><button type="button" id="mapZoomIn">放大 +</button><button type="button" id="mapZoomOut">缩小 −</button><button type="button" id="mapReset">重置视图</button><span class="meta">分类 → 专题板块 → 文章</span></div>' +
-    '<div class="map-stage" id="mapStage"><svg id="knowledgeGraph" viewBox="0 0 1060 ' + str(graph_height) + '" role="img" aria-label="技术分类与专题板块关系图"><g id="mapViewport">' + ''.join(map_edges) + ''.join(map_nodes) + '</g></svg></div>' +
-    '<div class="map-details card" id="mapDetails" aria-live="polite"><h2>选择一个技术分类或专题板块</h2><p class="intro">左侧节点代表技术分类，右侧节点代表已配置专题板块。</p></div></div>' +
-    '<script>const graphData = ' + graph_data + ';(function(){const svg=document.getElementById("knowledgeGraph"),stage=document.getElementById("mapStage"),view=document.getElementById("mapViewport"),details=document.getElementById("mapDetails");let scale=1,tx=0,ty=0,drag=null;function apply(){view.setAttribute("transform","translate("+tx+" "+ty+") scale("+scale+")")}function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]))}function show(ci,si){const cat=graphData[ci];if(!cat)return;document.querySelectorAll(".map-node").forEach(n=>n.classList.remove("selected"));const selector=si===null?".map-category[data-category=\\""+ci+"\\"]":".map-section[data-category=\\""+ci+"\\"][data-section=\\""+si+"\\"]";const node=document.querySelector(selector);if(node)node.classList.add("selected");const sections=si===null?cat.sections:[cat.sections[si]];let html="<h2>"+esc(cat.name)+" · "+cat.count+" 篇</h2><p>"+esc(cat.description)+"</p><p><a href=\\""+cat.url+"\\">打开专题目录 →</a></p>";sections.forEach(s=>{html+="<section><h3>"+esc(s.title)+" · "+s.count+" 篇</h3><p class=\\"intro\\">"+esc(s.description)+"</p><ul>";s.articles.forEach(a=>{html+="<li><a href=\\""+a.url+"\\" target=\\"_blank\\" rel=\\"noopener\\">"+esc(a.title)+"</a></li>"});html+="</ul></section>"});details.innerHTML=html}function zoom(f){scale=Math.max(.45,Math.min(2.5,scale*f));apply()}document.getElementById("mapZoomIn").addEventListener("click",()=>zoom(1.2));document.getElementById("mapZoomOut").addEventListener("click",()=>zoom(.8333));document.getElementById("mapReset").addEventListener("click",()=>{scale=1;tx=0;ty=0;apply()});svg.addEventListener("click",e=>{const n=e.target.closest(".map-node");if(n)show(+n.dataset.category,n.dataset.section===undefined?null:+n.dataset.section)});svg.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("map-node")){e.preventDefault();show(+e.target.dataset.category,e.target.dataset.section===undefined?null:+e.target.dataset.section)}});stage.addEventListener("pointerdown",e=>{if(e.target.closest(".map-node"))return;drag={x:e.clientX-tx*scale,y:e.clientY-ty*scale};stage.setPointerCapture(e.pointerId);svg.classList.add("dragging")});stage.addEventListener("pointermove",e=>{if(!drag)return;tx=(e.clientX-drag.x)/scale;ty=(e.clientY-drag.y)/scale;apply()});stage.addEventListener("pointerup",()=>{drag=null;svg.classList.remove("dragging")});stage.addEventListener("pointercancel",()=>{drag=null;svg.classList.remove("dragging")});})();</script>'
+    '<h1>知识地图</h1><p class="intro">按内容性质分别浏览技术专题、ChatBI 项目实践和下载资源。三类内容各自组织，不混用同一层级。</p>' +
+    '<div class="map-tabs" role="tablist" aria-label="内容视图">' +
+    '<button type="button" class="map-tab active" data-map-tab="technology" role="tab" aria-selected="true">技术知识地图</button>' +
+    '<button type="button" class="map-tab" data-map-tab="project" role="tab" aria-selected="false">ChatBI 项目实践</button>' +
+    '<button type="button" class="map-tab" data-map-tab="resources" role="tab" aria-selected="false">文档与下载资源</button></div>' +
+    '<section class="map-pane active" id="pane-technology" role="tabpanel"><div class="map-intro"><b>技术专题</b><span>' + str(len(technology_groups)) +
+    ' 个技术领域 · ' + str(sum(g["count"] for g in technology_groups)) +
+    ' 篇文章</span><p>按技术领域进入专题目录，再查看已整理的系列板块和文章。ChatBI 与下载资源不放入此图。</p></div>' +
+    '<div class="map-shell"><div class="map-toolbar"><button type="button" data-zoom="in" data-graph="tech">放大 +</button><button type="button" data-zoom="out" data-graph="tech">缩小 −</button><button type="button" data-zoom="reset" data-graph="tech">重置视图</button><span class="meta">技术领域 → 专题板块 → 文章</span></div>' +
+    tech_graph + '</div></section>' +
+    '<section class="map-pane" id="pane-project" role="tabpanel" hidden><div class="map-intro"><b>ChatBI 项目实践</b><span>' + str(project_group["count"]) +
+    ' 篇文章 · ' + str(len(project_group["sections"])) + ' 个篇章/目录</span><p>以项目开发过程为主线，保留专题导读、第 1 篇至第 11 篇及其分段文章。此图描述系列组织，不代表技术依赖关系。</p></div>' +
+    '<div class="map-shell"><div class="map-toolbar"><button type="button" data-zoom="in" data-graph="project">放大 +</button><button type="button" data-zoom="out" data-graph="project">缩小 −</button><button type="button" data-zoom="reset" data-graph="project">重置视图</button><span class="meta">项目系列 → 篇章 → 文章</span></div>' +
+    project_graph + '<p class="map-source"><a href="/articles/topics/chatbi/">打开 ChatBI 完整系列目录 →</a></p></div></section>' +
+    '<section class="map-pane" id="pane-resources" role="tabpanel" hidden><div class="map-intro"><b>文档与下载资源</b><span>' + str(resource_total) +
+    ' 项资源 · ' + str(len(resource_sections)) + ' 个技术分组</span><p>这里收录的是外部平台的下载资源入口，不作为网页文章或技术知识节点。点击资源标题会打开原下载页面。</p></div>' +
+    '<div class="resource-grid">' + ''.join(
+        '<details class="resource-card"><summary><span class="resource-icon" aria-hidden="true">▤</span><span class="resource-title"><b>' +
+        e(section["title"]) + '</b><small>' + str(section["count"]) + ' 项资源</small></span><span class="resource-toggle">＋</span></summary>' +
+        '<p class="intro">' + e(section["description"]) + '</p><ul>' +
+        ''.join(article_item(a) for a in section["articles"]) + '</ul></details>'
+        for section in resource_sections
+    ) + '</div><p class="map-source"><a href="/articles/topics/downloads/">打开全部下载资源目录 →</a></p></section>'
 )
+map_script = r"""<script>
+(function(){
+  const tabs=[...document.querySelectorAll("[data-map-tab]")];
+  tabs.forEach(tab=>tab.addEventListener("click",()=>{
+    const name=tab.dataset.mapTab;
+    tabs.forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-selected",String(active));});
+    document.querySelectorAll(".map-pane").forEach(pane=>{const active=pane.id==="pane-"+name;pane.hidden=!active;pane.classList.toggle("active",active);});
+  }));
+  function bindGraph(prefix,data){
+    const svg=document.getElementById(prefix+"Graph"),stage=document.getElementById(prefix+"Stage"),view=document.getElementById(prefix+"Viewport"),details=document.getElementById(prefix+"Details");
+    if(!svg||!stage||!view||!details)return;
+    let scale=1,tx=0,ty=0,drag=null;
+    function apply(){view.setAttribute("transform","translate("+tx+" "+ty+") scale("+scale+")");}
+    function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]));}
+    function show(ci,si){
+      const group=data[ci];if(!group)return;
+      svg.querySelectorAll(".map-node").forEach(n=>n.classList.remove("selected"));
+      const selector=si===null?".map-category[data-category='"+ci+"']":".map-section[data-category='"+ci+"'][data-section='"+si+"']";
+      const node=svg.querySelector(selector);if(node)node.classList.add("selected");
+      const sections=si===null?group.sections:[group.sections[si]];
+      let html="<h2>"+esc(group.name)+" · "+group.count+" 条</h2><p>"+esc(group.description)+"</p><p><a href='"+group.url+"'>打开专题目录 →</a></p>";
+      sections.forEach(section=>{
+        html+="<section><h3>"+esc(section.title)+" · "+section.count+" 条</h3><p class='intro'>"+esc(section.description)+"</p><ul>";
+        section.articles.forEach(article=>{
+          const kind=article.type==="download"?"<span class='resource-kind'>下载资源</span>":"";
+          html+="<li>"+kind+"<a href='"+article.url+"' target='_blank' rel='noopener'>"+esc(article.title)+"</a></li>";
+        });
+        html+="</ul></section>";
+      });
+      details.innerHTML=html;
+    }
+    function zoom(f){scale=Math.max(.45,Math.min(2.5,scale*f));apply();}
+    svg.addEventListener("click",event=>{const node=event.target.closest(".map-node");if(node)show(+node.dataset.category,node.dataset.section===undefined?null:+node.dataset.section);});
+    svg.addEventListener("keydown",event=>{if((event.key==="Enter"||event.key===" ")&&event.target.classList.contains("map-node")){event.preventDefault();show(+event.target.dataset.category,event.target.dataset.section===undefined?null:+event.target.dataset.section);}});
+    stage.addEventListener("pointerdown",event=>{if(event.target.closest(".map-node"))return;drag={x:event.clientX-tx*scale,y:event.clientY-ty*scale};stage.setPointerCapture(event.pointerId);svg.classList.add("dragging");});
+    stage.addEventListener("pointermove",event=>{if(!drag)return;tx=(event.clientX-drag.x)/scale;ty=(event.clientY-drag.y)/scale;apply();});
+    stage.addEventListener("pointerup",()=>{drag=null;svg.classList.remove("dragging");});
+    stage.addEventListener("pointercancel",()=>{drag=null;svg.classList.remove("dragging");});
+    document.querySelectorAll("[data-zoom][data-graph='"+prefix+"']").forEach(button=>button.addEventListener("click",()=>{
+      const action=button.dataset.zoom;if(action==="in")zoom(1.2);else if(action==="out")zoom(.8333);else{scale=1;tx=0;ty=0;apply();}
+    }));
+  }
+  bindGraph("tech",techGraphData);
+  bindGraph("project",projectGraphData);
+})();
+</script>"""
+map_body += map_script
 (ROOT/"knowledge-map").mkdir(exist_ok=True)
 (ROOT/"knowledge-map"/"index.html").write_text(
-    shell("技术知识地图","按技术分类、专题板块和文章归属展示的可交互知识地图。",BASE+"knowledge-map/",map_body),
+    shell("知识地图","分别展示技术专题、ChatBI 项目实践和文档下载资源的内容地图。",BASE+"knowledge-map/",map_body),
     encoding="utf-8"
 )
 
