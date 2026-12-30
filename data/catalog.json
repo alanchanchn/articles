@@ -5084,8 +5084,8 @@
       "category": "ChatBI",
       "type": "article",
       "title_status": "from_script",
-      "published_at": null,
-      "date_status": "legacy_unknown"
+      "published_at": "2026-12-30T15:45:00+08:00",
+      "date_status": "from_csdn_api"
     }
   ],
   "counts": {
