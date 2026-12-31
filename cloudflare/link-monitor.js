@@ -14,7 +14,6 @@ const DEFAULT_TASK_CONFIG = Object.freeze({
   request_timeout_seconds: 10
 });
 const LOCK_LEASE_MS = 58000;
-const MAX_DAILY_REQUESTS = (24 * 60 / CRON_INTERVAL_MINUTES) * DEFAULT_TASK_CONFIG.requests_per_invocation;
 const USER_AGENT = "ArticlesLinkMonitor/1.0 (+https://alanchanchn.github.io/articles/)";
 
 function utcDay(value) {
@@ -193,7 +192,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
   await db.prepare(
     "INSERT INTO link_monitor_meta (key, value) VALUES (?, ?) " +
     "ON CONFLICT(key) DO UPDATE SET value = excluded.value"
-  ).bind("catalog_sync_day_all_links_v2", day).run();
+  ).bind("catalog_sync_day_all_links_v3", day).run();
 
   await db.prepare(
     "DELETE FROM link_monitor_daily WHERE day_utc < ?"
