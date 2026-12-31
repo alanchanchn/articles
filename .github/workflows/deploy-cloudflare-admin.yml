@@ -8,6 +8,7 @@ on:
     paths:
       - 'cloudflare/worker.js'
       - 'cloudflare/link-monitor.js'
+      - 'admin/index.html'
       - 'wrangler.toml'
       - '.github/workflows/deploy-cloudflare-admin.yml'
 
