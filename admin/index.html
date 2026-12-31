@@ -73,7 +73,7 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 </div>
 <section class="panel">
   <strong>按发布日期统计检查频率</strong>
-  <div class="hint">发布日期越早，每日成功检查目标按每满 6 个日历月递减 1 次，最低 1 次；无有效发布日期按 1 次计算。</div>
+  <div class="hint">发布后 30 天内每天成功检查 8 次；第 31 天至未满 6 个月每天 7 次，此后每满 6 个月减少 1 次，降至 0 次后停止检查；无有效发布日期不检查。</div>
   <div class="monitor-summary" id="monitorBuckets"><span class="hint">加载报告后显示各频率层级。</span></div>
 </section>
 <section class="panel">
@@ -184,7 +184,7 @@ function renderMonitorSummary(report){
   const buckets=new Map();
   report.urls.forEach(row=>{
     const key=row.daily_success_target+"|"+(row.published_at?"dated":"unknown");
-    const label=row.published_at?(row.daily_success_target+" 次/日"):"无发布日期 · 1 次/日";
+    const label=row.published_at?(row.daily_success_target+" 次/日"):"无发布日期 · 不检查";
     if(!buckets.has(key))buckets.set(key,{label,count:0,required:0});
     const b=buckets.get(key);b.count++;b.required+=Number(row.daily_success_target||0);
   });
