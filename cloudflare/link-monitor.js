@@ -157,7 +157,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
   const db = env.DB;
   const meta = await db.prepare(
     "SELECT value FROM link_monitor_meta WHERE key = ?"
-  ).bind("catalog_sync_day_all_links_v3").first();
+  ).bind("catalog_sync_day_all_links_v4").first();
 
   if (meta && meta.value === day) return;
 
@@ -196,7 +196,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
   await db.prepare(
     "INSERT INTO link_monitor_meta (key, value) VALUES (?, ?) " +
     "ON CONFLICT(key) DO UPDATE SET value = excluded.value"
-  ).bind("catalog_sync_day_all_links_v3", day).run();
+  ).bind("catalog_sync_day_all_links_v4", day).run();
 
   await db.prepare(
     "DELETE FROM link_monitor_daily WHERE day_utc < ?"
@@ -496,7 +496,7 @@ export async function getLinkMonitorReport(env, requestedDay) {
     "COALESCE(d.attempt_count, 0) AS attempt_count, d.last_checked_at, d.last_success_at, " +
     "d.last_status, d.classification, d.last_error, d.next_check_at " +
     "FROM link_monitor_urls u LEFT JOIN link_monitor_daily d ON d.url = u.url AND d.day_utc = ? " +
-    "WHERE u.active = 1 ORDER BY CASE WHEN u.published_at IS NULL OR TRIM(u.published_at) = '' THEN 1 ELSE 0 END, u.published_at DESC, u.title, u.url"
+    "WHERE u.active = 1 ORDER BY CASE WHEN datetime(u.published_at) IS NULL THEN 1 ELSE 0 END, datetime(u.published_at) DESC, u.title, u.url"
   ).bind(day).all();
 
   const rows = (rowsResult.results || []).map(row => {
