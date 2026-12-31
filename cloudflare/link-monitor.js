@@ -430,7 +430,8 @@ export async function runLinkMonitor(env, loadCatalog, controller) {
     await syncUrlsOncePerDay(env, loadCatalog, day);
 
     const checked = [];
-    for (let index = 0; index < config.requests_per_invocation; index++) {
+    const maxRequestsThisRun = controller && controller.manual ? 1 : config.requests_per_invocation;
+    for (let index = 0; index < maxRequestsThisRun; index++) {
       const now = iso(Date.now());
       const item = await selectNextUrl(db, day, now);
       if (!item) break;
@@ -447,7 +448,7 @@ export async function runLinkMonitor(env, loadCatalog, controller) {
       });
 
       if (result.hostBlockedUntil) break;
-      if (index + 1 < config.requests_per_invocation) {
+      if (index + 1 < maxRequestsThisRun) {
         await new Promise(resolve => setTimeout(resolve, config.gap_between_requests_seconds * 1000));
       }
     }
@@ -458,7 +459,7 @@ export async function runLinkMonitor(env, loadCatalog, controller) {
       monitor: "article-url",
       day: day,
       checked_this_tick: checked.length,
-      max_per_tick: config.requests_per_invocation,
+      max_per_tick: maxRequestsThisRun,
       gap_between_requests_seconds: config.gap_between_requests_seconds,
       results: checked
     }));
