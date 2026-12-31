@@ -396,6 +396,7 @@ $("catalogTab").addEventListener("click",()=>switchAdminTab("catalog"));
 $("monitorTab").addEventListener("click",()=>switchAdminTab("monitor"));
 $("tasksTab").addEventListener("click",()=>switchAdminTab("tasks"));
 $("linksTab").addEventListener("click",()=>switchAdminTab("links"));
+switchAdminTab("catalog");
 $("tasksRefresh").addEventListener("click",()=>loadTaskManagement().catch(error=>notify("任务管理刷新失败："+error.message,"error")));
 $("taskSave").addEventListener("click",saveTaskManagement);
 $("taskRun").addEventListener("click",runTaskNow);
