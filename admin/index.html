@@ -17,7 +17,7 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 
 .nav-tabs{display:flex;gap:8px;margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}.nav-tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:9px 16px}.nav-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
 .monitor-toolbar{display:grid;grid-template-columns:160px minmax(220px,1fr) 180px 170px auto;gap:9px;align-items:center}.monitor-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0}.monitor-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.monitor-stat span{display:block;color:var(--muted);font-size:12px}.monitor-stat strong{display:block;font-size:21px;margin-top:3px;font-variant-numeric:tabular-nums}.monitor-status{display:inline-block;border-radius:12px;padding:2px 8px;font-size:11px;white-space:nowrap;background:#edf3fa;color:#49627f}.monitor-status.ok{background:#edf7f1;color:#28734a}.monitor-status.bad{background:#fff0f0;color:#a33b3b}.monitor-status.wait{background:#fff7e8;color:#8a641f}.monitor-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.monitor-summary .tag{font-size:12px;padding:5px 9px}.monitor-bucket{cursor:pointer;border:1px solid transparent;font:inherit}.monitor-bucket:hover{border-color:#8eaccd}.monitor-bucket.active{background:#315b89;color:#fff;border-color:#315b89}.monitor-table{min-width:1500px}.monitor-table td:first-child{min-width:260px;max-width:340px}.monitor-table a{overflow-wrap:anywhere}.monitor-error{color:var(--red);font-size:11px;max-width:280px;overflow-wrap:anywhere}.monitor-pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 0 0;color:var(--muted);font-size:12px}
-.task-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.task-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}.task-stat span{display:block;color:var(--muted);font-size:12px}.task-stat strong{display:block;font-size:19px;margin-top:4px}.task-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.task-form .form-item label{display:block;font-size:12px;color:#52647a;margin-bottom:5px}.task-toggle{display:flex;align-items:center;gap:9px;padding:10px 0}.task-toggle input{width:18px;height:18px}.task-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:15px}.task-table{min-width:900px}.task-table td{font-size:12px}.task-state{display:inline-block;border-radius:12px;padding:2px 8px;background:#edf3fa;color:#49627f;white-space:nowrap}.task-state.success{background:#edf7f1;color:#28734a}.task-state.failed{background:#fff0f0;color:#a33b3b}.task-state.paused{background:#fff7e8;color:#8a641f}
+.task-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.task-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}.task-stat span{display:block;color:var(--muted);font-size:12px}.task-stat strong{display:block;font-size:19px;margin-top:4px}.task-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.task-form .form-item label{display:block;font-size:12px;color:#52647a;margin-bottom:5px}.task-toggle{display:flex;align-items:center;gap:9px;padding:10px 0}.task-toggle input{width:18px;height:18px}.task-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:15px}.task-table{min-width:900px}.task-table td{font-size:12px}.task-state{display:inline-block;border-radius:12px;padding:2px 8px;background:#edf3fa;color:#49627f;white-space:nowrap}.task-state.success{background:#edf7f1;color:#28734a}.task-state.failed{background:#fff0f0;color:#a33b3b}.task-state.paused{background:#fff7e8;color:#8a641f}.task-state.wait{background:#fff7e8;color:#8a641f}
 @media(max-width:1000px){.task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.task-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.task-form{grid-template-columns:1fr}.task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.monitor-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.monitor-toolbar{grid-template-columns:1fr 1fr}.monitor-toolbar .monitor-search{grid-column:1/-1}}
@@ -76,7 +76,13 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
   <div class="monitor-stat"><span>检查请求次数</span><strong id="mAttempts">—</strong></div>
   <div class="monitor-stat"><span>每日调度容量</span><strong id="mCapacity">—</strong></div>
   <div class="monitor-stat"><span>目标容量评估</span><strong id="mFeasible">—</strong></div>
+  <div class="monitor-stat"><span>暂停域名数</span><strong id="mBlockedHosts">—</strong></div>
+  <div class="monitor-stat"><span>受暂停影响链接</span><strong id="mBlockedUrls">—</strong></div>
 </div>
+<section class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>域名冷却状态</strong><span class="hint">暂停到期后自动重新参与调度，不会清除历史检查记录。</span></div>
+  <div id="monitorHostState" class="monitor-summary"><span class="hint">加载报告后显示域名状态。</span></div>
+</section>
 <section class="panel">
   <strong>按发布日期统计检查频率</strong>
   <div class="hint">发布后 30 天内每天成功检查 8 次；第 31 天至未满 6 个月每天 7 次，此后每满 6 个月减少 1 次，降至 0 次后停止检查；无有效发布日期不检查。</div>
@@ -229,6 +235,14 @@ function renderMonitorSummary(report){
   $("mAttempts").textContent=Number(report.total_attempts||0).toLocaleString();
   $("mCapacity").textContent=Number(report.maximum_scheduled_requests_per_day||0).toLocaleString();
   $("mFeasible").innerHTML=report.capacity_feasible?'<span class="monitor-status ok">可满足</span>':'<span class="monitor-status bad">超出容量</span>';
+  const hostStates=Array.isArray(report.host_states)?report.host_states:[];
+  const blockedHosts=hostStates.filter(item=>item.is_blocked);
+  $("mBlockedHosts").textContent=Number(report.blocked_host_count||0).toLocaleString();
+  $("mBlockedUrls").textContent=Number(report.blocked_url_count||0).toLocaleString();
+  $("monitorHostState").innerHTML=hostStates.map(item=>{
+    const blocked=!!item.is_blocked;
+    return '<span class="tag">'+esc(item.host)+' · '+(blocked?'<span class="monitor-status wait">暂停中</span>':'<span class="monitor-status ok">已恢复</span>')+' · '+esc(item.affected_urls||0)+' 条受影响 · '+(blocked?'恢复时间：'+esc(taskTime(item.blocked_until)):'上次状态：'+esc(item.block_reason||"正常"))+'</span>';
+  }).join("")||'<span class="hint">当前没有域名处于冷却状态。</span>';
   const buckets=new Map();
   report.urls.forEach(row=>{
     const key=row.daily_success_target+"|"+(row.published_at?"dated":"unknown");
@@ -254,8 +268,24 @@ async function loadMonitorReport(){
 }
 let taskManagement=null;
 function taskStateLabel(status){
-  const labels={success:"成功",failed:"失败",running:"执行中",skipped:"跳过（执行锁占用）",paused:"已暂停"};
+  const labels={success:"已检查",waiting:"等待可检查链接",failed:"失败",running:"执行中",skipped:"跳过（执行锁占用）",paused:"已暂停"};
   return labels[status]||status||"—";
+}
+function taskRunReason(value){
+  if(!value)return "—";
+  try{
+    const reason=JSON.parse(value);
+    const labels={
+      all_hosts_blocked:"所有未达标链接均因域名冷却而暂不可检查",
+      all_targets_met:"所有有效链接均已达到当日目标",
+      waiting_next_check:"未达标链接均未到下次检查时间",
+      no_eligible_urls:"当前没有符合检查条件的链接"
+    };
+    let text=labels[reason.code]||reason.message||reason.code||value;
+    if(reason.blocked_url_count!==undefined)text+="；受影响链接 "+reason.blocked_url_count+" 条";
+    if(reason.next_retry_at)text+="；最早恢复 "+taskTime(reason.next_retry_at);
+    return text;
+  }catch{return value}
 }
 function taskTime(value){if(!value)return "—";return String(value).replace("T"," ").replace(/\.\d{3}Z$/,"").replace(/Z$/," UTC")}
 function renderTaskManagement(data){
@@ -272,8 +302,8 @@ function renderTaskManagement(data){
   const runs=Array.isArray(data.runs)?data.runs:[];
   $("taskHistoryCount").textContent="最近 "+runs.length+" 次执行记录（最多保留 100 次）";
   $("taskRuns").innerHTML=runs.map(run=>{
-    const state=run.status==="success"?"success":run.status==="failed"?"failed":run.status==="paused"?"paused":"";
-    return '<tr><td>#'+esc(run.id)+'</td><td>'+(run.trigger_type==="manual"?"手动":"定时")+'</td><td>'+esc(taskTime(run.started_at))+'</td><td>'+esc(taskTime(run.finished_at))+'</td><td><span class="task-state '+state+'">'+esc(taskStateLabel(run.status))+'</span></td><td>'+esc(run.checked_count||0)+'</td><td>'+esc(run.success_count||0)+'</td><td><div class="monitor-error">'+esc(run.error||"—")+'</div></td></tr>';
+    const state=run.status==="success"?"success":run.status==="failed"?"failed":run.status==="paused"?"paused":run.status==="waiting"?"wait":"";
+    return '<tr><td>#'+esc(run.id)+'</td><td>'+(run.trigger_type==="manual"?"手动":"定时")+'</td><td>'+esc(taskTime(run.started_at))+'</td><td>'+esc(taskTime(run.finished_at))+'</td><td><span class="task-state '+state+'">'+esc(taskStateLabel(run.status))+'</span></td><td>'+esc(run.checked_count||0)+'</td><td>'+esc(run.success_count||0)+'</td><td><div class="monitor-error">'+esc(taskRunReason(run.error))+'</div></td></tr>';
   }).join("")||'<tr><td colspan="8" style="text-align:center;color:#718096;padding:24px">暂无执行记录</td></tr>';
 }
 async function loadTaskManagement(){
