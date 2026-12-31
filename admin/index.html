@@ -302,7 +302,7 @@ function renderTaskManagement(data){
   $("taskConfigHint").textContent="当前配置："+(task.enabled?"已启用":"已暂停")+"；每 3 分钟最多 "+task.requests_per_invocation+" 个链接；请求间隔 "+task.gap_between_requests_seconds+" 秒；单次超时 "+task.request_timeout_seconds+" 秒。";
   const runs=Array.isArray(data.runs)?data.runs:[];
   $("taskHistoryCount").textContent="最近 "+runs.length+" 次执行记录（最多保留 100 次）";
-  const latestManual=runs.find(run=>run.trigger_type==="manual");
+  const latestManual=data.latest_manual_run||runs.find(run=>run.trigger_type==="manual");
   if(latestManual){
     const status=taskStateLabel(latestManual.status);
     const counts="；检查 "+Number(latestManual.checked_count||0)+" 个链接，成功 "+Number(latestManual.success_count||0)+" 个";
