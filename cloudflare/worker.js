@@ -95,13 +95,18 @@ function canonicalCatalogUrl(value) {
 }
 function validateCatalog(catalog) {
   if (!catalog || typeof catalog !== "object" || catalog.schema_version !== 1 ||
-      !Array.isArray(catalog.articles)) return "数据结构不正确：需要 schema_version=1 和 articles 数组。";
+      !Array.isArray(catalog.articles) || !catalog.topics || typeof catalog.topics !== "object" ||
+      Array.isArray(catalog.topics)) return "数据结构不正确：需要 schema_version=1、articles 数组和 topics 对象。";
   if (catalog.articles.length > 10000) return "文章数量超过上限。";
   const seen = new Set();
+  const byUrl = new Map();
+  const categories = new Set();
   for (let i = 0; i < catalog.articles.length; i++) {
-    const item = catalog.articles[i];
-    const n = i + 1;
-    if (!item || typeof item !== "object") return "第 " + n + " 条记录不是对象。";
+    const item = catalog.articles[i], n = i + 1;
+    if (!item || typeof item !== "object" || Array.isArray(item)) return "第 " + n + " 条记录不是对象。";
+    for (const field of ["url", "title", "category", "type", "published_at"]) {
+      if (!Object.prototype.hasOwnProperty.call(item, field)) return "第 " + n + " 条记录缺少字段：" + field;
+    }
     if (typeof item.title !== "string" || !item.title.trim() || item.title.length > 500)
       return "第 " + n + " 条记录的标题为空或过长。";
     if (typeof item.category !== "string" || !item.category.trim() || item.category.length > 80)
@@ -109,12 +114,70 @@ function validateCatalog(catalog) {
     if (!["article", "download", "external"].includes(item.type))
       return "第 " + n + " 条记录的类型无效。";
     const normalized = canonicalCatalogUrl(item.url);
-    if (!normalized) return "第 " + n + " 条记录的 URL 无效或不在允许的来源域名内。";
-    if (seen.has(normalized)) return "发现重复 URL：" + normalized;
-    seen.add(normalized);
-    if (item.published_at !== null && item.published_at !== undefined &&
-        (typeof item.published_at !== "string" || Number.isNaN(Date.parse(item.published_at))))
-      return "第 " + n + " 条记录的发布时间格式无效。";
+    if (!normalized) return "第 " + n + " 条记录的 URL 必须是有效的 HTTPS 地址。";
+    if (seen.has(item.url)) return "发现重复 URL：" + item.url;
+    seen.add(item.url);
+    byUrl.set(item.url, item);
+    categories.add(item.category);
+    if (item.date_status === "legacy_unknown") {
+      if (item.published_at !== null) return "第 " + n + " 条记录的 legacy_unknown 日期必须保持 null。";
+    } else if (typeof item.published_at !== "string" || !item.published_at.trim() ||
+        Number.isNaN(Date.parse(item.published_at))) {
+      return "第 " + n + " 条记录的发布时间必须是有效 ISO 8601 日期，未知日期请使用 legacy_unknown。";
+    }
+  }
+  const topicNames = new Set(Object.keys(catalog.topics));
+  for (const category of categories) if (!topicNames.has(category))
+    return "分类缺少对应专题配置：" + category;
+  for (const topicName of topicNames) if (!categories.has(topicName))
+    return "专题配置没有对应文章分类：" + topicName;
+
+  for (const [topicName, config] of Object.entries(catalog.topics)) {
+    if (!config || typeof config !== "object" || Array.isArray(config))
+      return "专题 " + topicName + " 的配置必须是对象。";
+    const sections = config.sections === undefined ? [] : config.sections;
+    if (!Array.isArray(sections)) return "专题 " + topicName + " 的 sections 必须是数组。";
+    const allowedCross = new Set(Array.isArray(config.cross_category_urls) ? config.cross_category_urls : []);
+    const used = new Set(), sectionIds = new Set();
+    for (let si = 0; si < sections.length; si++) {
+      const section = sections[si], sn = si + 1;
+      if (!section || typeof section !== "object" || Array.isArray(section))
+        return "专题 " + topicName + " 第 " + sn + " 个板块必须是对象。";
+      if (section.id) {
+        if (sectionIds.has(section.id)) return "专题 " + topicName + " 存在重复板块 ID：" + section.id;
+        sectionIds.add(section.id);
+      }
+      const urls = section.article_urls === undefined ? [] : section.article_urls;
+      if (!Array.isArray(urls)) return "专题 " + topicName + " 第 " + sn + " 个板块的 article_urls 必须是数组。";
+      const sectionUrls = new Set();
+      for (const articleUrl of urls) {
+        if (!byUrl.has(articleUrl)) return "专题 " + topicName + " 引用了不存在的文章：" + articleUrl;
+        if (sectionUrls.has(articleUrl)) return "专题 " + topicName + " 的板块中存在重复文章：" + articleUrl;
+        sectionUrls.add(articleUrl);
+        if (byUrl.get(articleUrl).category !== topicName && !allowedCross.has(articleUrl))
+          return "专题 " + topicName + " 的跨分类文章未登记在 cross_category_urls：" + articleUrl;
+        if (used.has(articleUrl)) return "专题 " + topicName + " 的文章重复出现在多个板块：" + articleUrl;
+        used.add(articleUrl);
+      }
+      const entries = section.catalog_entries === undefined ? [] : section.catalog_entries;
+      if (!Array.isArray(entries)) return "专题 " + topicName + " 的 catalog_entries 必须是数组。";
+      for (const entry of entries) {
+        if (!entry || typeof entry !== "object" || !String(entry.title || "").trim())
+          return "专题 " + topicName + " 的目录补充条目必须有标题。";
+        for (const anchor of ["before_url", "after_url"]) {
+          if (entry[anchor] && !sectionUrls.has(entry[anchor]))
+            return "专题 " + topicName + " 的目录补充条目锚点不属于当前板块：" + entry[anchor];
+        }
+      }
+    }
+    for (const crossUrl of allowedCross) {
+      if (!byUrl.has(crossUrl)) return "专题 " + topicName + " 的 cross_category_urls 包含不存在的 URL：" + crossUrl;
+      if (!used.has(crossUrl)) return "专题 " + topicName + " 的 cross_category_urls 存在未使用的 URL：" + crossUrl;
+    }
+    const guides = config.source_guides === undefined ? [] : config.source_guides;
+    if (!Array.isArray(guides)) return "专题 " + topicName + " 的 source_guides 必须是数组。";
+    for (const guide of guides) if (!guide || typeof guide !== "object" || !guide.url)
+      return "专题 " + topicName + " 的 source_guides 中存在缺少 URL 的记录。";
   }
   return null;
 }
