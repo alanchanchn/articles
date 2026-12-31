@@ -16,7 +16,7 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 @media(max-width:760px){.wrap{width:calc(100% - 24px)}header .wrap,.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.form-grid{grid-template-columns:1fr}.form-item.full{grid-column:auto}.top h1{font-size:22px}}
 
 .nav-tabs{display:flex;gap:8px;margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}.nav-tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:9px 16px}.nav-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.monitor-toolbar{display:grid;grid-template-columns:160px minmax(220px,1fr) 180px 170px auto;gap:9px;align-items:center}.monitor-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0}.monitor-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.monitor-stat span{display:block;color:var(--muted);font-size:12px}.monitor-stat strong{display:block;font-size:21px;margin-top:3px;font-variant-numeric:tabular-nums}.monitor-status{display:inline-block;border-radius:12px;padding:2px 8px;font-size:11px;white-space:nowrap;background:#edf3fa;color:#49627f}.monitor-status.ok{background:#edf7f1;color:#28734a}.monitor-status.bad{background:#fff0f0;color:#a33b3b}.monitor-status.wait{background:#fff7e8;color:#8a641f}.monitor-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.monitor-summary .tag{font-size:12px;padding:5px 9px}.monitor-table{min-width:1500px}.monitor-table td:first-child{min-width:260px;max-width:340px}.monitor-table a{overflow-wrap:anywhere}.monitor-error{color:var(--red);font-size:11px;max-width:280px;overflow-wrap:anywhere}.monitor-pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 0 0;color:var(--muted);font-size:12px}
+.monitor-toolbar{display:grid;grid-template-columns:160px minmax(220px,1fr) 180px 170px auto;gap:9px;align-items:center}.monitor-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0}.monitor-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.monitor-stat span{display:block;color:var(--muted);font-size:12px}.monitor-stat strong{display:block;font-size:21px;margin-top:3px;font-variant-numeric:tabular-nums}.monitor-status{display:inline-block;border-radius:12px;padding:2px 8px;font-size:11px;white-space:nowrap;background:#edf3fa;color:#49627f}.monitor-status.ok{background:#edf7f1;color:#28734a}.monitor-status.bad{background:#fff0f0;color:#a33b3b}.monitor-status.wait{background:#fff7e8;color:#8a641f}.monitor-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.monitor-summary .tag{font-size:12px;padding:5px 9px}.monitor-bucket{cursor:pointer;border:1px solid transparent;font:inherit}.monitor-bucket:hover{border-color:#8eaccd}.monitor-bucket.active{background:#315b89;color:#fff;border-color:#315b89}.monitor-table{min-width:1500px}.monitor-table td:first-child{min-width:260px;max-width:340px}.monitor-table a{overflow-wrap:anywhere}.monitor-error{color:var(--red);font-size:11px;max-width:280px;overflow-wrap:anywhere}.monitor-pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 0 0;color:var(--muted);font-size:12px}
 .task-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.task-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}.task-stat span{display:block;color:var(--muted);font-size:12px}.task-stat strong{display:block;font-size:19px;margin-top:4px}.task-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.task-form .form-item label{display:block;font-size:12px;color:#52647a;margin-bottom:5px}.task-toggle{display:flex;align-items:center;gap:9px;padding:10px 0}.task-toggle input{width:18px;height:18px}.task-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:15px}.task-table{min-width:900px}.task-table td{font-size:12px}.task-state{display:inline-block;border-radius:12px;padding:2px 8px;background:#edf3fa;color:#49627f;white-space:nowrap}.task-state.success{background:#edf7f1;color:#28734a}.task-state.failed{background:#fff0f0;color:#a33b3b}.task-state.paused{background:#fff7e8;color:#8a641f}
 @media(max-width:1000px){.task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.task-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.task-form{grid-template-columns:1fr}.task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -182,7 +182,7 @@ $("rows").innerHTML=filtered.slice(start,start+PAGE_SIZE).map(({item,index})=>'<
 $("pageInfo").textContent="第 "+page+" / "+pages+" 页 · 共 "+filtered.length+" 条";$("prevBtn").disabled=page<=1;$("nextBtn").disabled=page>=pages;
 }
 
-let monitorReport=null,monitorPage=1,monitorFiltered=[];
+let monitorReport=null,monitorPage=1,monitorFiltered=[],monitorFrequencyFilter=null;
 const MONITOR_PAGE_SIZE=30;
 function formatMonitorTime(value){
   if(!value)return "—";
@@ -204,7 +204,7 @@ function renderMonitor(){
   monitorFiltered=monitorReport.urls.filter(row=>{
     const matched=(!q||String(row.title||"").toLowerCase().includes(q)||String(row.url||"").toLowerCase().includes(q))&&(!category||String(row.category||"")===category);
     const status=Number(row.last_status||0),failed=(status>=400)||(row.classification&& !["success","ok"].includes(row.classification));
-    return matched&&(filter==="all"||(filter==="incomplete"&&!row.target_met)||(filter==="failed"&&failed)||(filter==="met"&&row.target_met));
+    return matched&&(monitorFrequencyFilter===null||Number(row.daily_success_target||0)===monitorFrequencyFilter)&&(filter==="all"||(filter==="incomplete"&&!row.target_met)||(filter==="failed"&&failed)||(filter==="met"&&row.target_met));
   }).sort((a,b)=>Number(b.daily_success_target||0)-Number(a.daily_success_target||0)||String(b.published_at||"").localeCompare(String(a.published_at||"")));
   const pages=Math.max(1,Math.ceil(monitorFiltered.length/MONITOR_PAGE_SIZE));monitorPage=Math.min(monitorPage,pages);
   const start=(monitorPage-1)*MONITOR_PAGE_SIZE;
@@ -236,7 +236,9 @@ function renderMonitorSummary(report){
     if(!buckets.has(key))buckets.set(key,{label,count:0,required:0});
     const b=buckets.get(key);b.count++;b.required+=Number(row.daily_success_target||0);
   });
-  $("monitorBuckets").innerHTML=[...buckets.values()].sort((a,b)=>Number(b.label.split(" ")[0]||0)-Number(a.label.split(" ")[0]||0)||b.count-a.count).map(b=>'<span class="tag">'+esc(b.label)+'：'+b.count+' 条 · '+b.required+' 次/日</span>').join("")||'<span class="hint">暂无数据</span>';
+  const sorted=[...buckets.entries()].sort((a,b)=>Number(b[0].split("|")[0])-Number(a[0].split("|")[0])||b[1].count-a[1].count);
+  if(monitorFrequencyFilter!==null&&!sorted.some(([key])=>Number(key.split("|")[0])===monitorFrequencyFilter))monitorFrequencyFilter=null;
+  $("monitorBuckets").innerHTML=sorted.map(([key,b])=>'<button type="button" class="tag monitor-bucket'+(monitorFrequencyFilter===Number(key.split("|")[0])?' active':'')+'" data-frequency="'+esc(key.split("|")[0])+'" aria-pressed="'+(monitorFrequencyFilter===Number(key.split("|")[0])?'true':'false')+'">'+esc(b.label)+'：'+b.count+' 条 · '+b.required+' 次/日</button>').join("")||'<span class="hint">暂无数据</span>';
 }
 async function loadMonitorReport(){
   const day=$("monitorDay").value||new Date().toISOString().slice(0,10);
@@ -402,6 +404,7 @@ $("taskSave").addEventListener("click",saveTaskManagement);
 $("taskRun").addEventListener("click",runTaskNow);
 $("monitorQuery").addEventListener("click",()=>loadMonitorReport().catch(error=>notify("链接监控报告加载失败："+error.message,"error")));
 $("monitorRefresh").addEventListener("click",()=>loadMonitorReport().catch(error=>notify("链接监控报告刷新失败："+error.message,"error")));
+$("monitorBuckets").addEventListener("click",event=>{const button=event.target.closest("button[data-frequency]");if(!button)return;const frequency=Number(button.dataset.frequency);monitorFrequencyFilter=monitorFrequencyFilter===frequency?null:frequency;monitorPage=1;renderMonitorSummary(monitorReport);renderMonitor()});
 $("monitorSearch").addEventListener("input",()=>{monitorPage=1;renderMonitor()});
 $("monitorFilter").addEventListener("change",()=>{monitorPage=1;renderMonitor()});
 $("monitorCategory").addEventListener("change",()=>{monitorPage=1;renderMonitor()});
