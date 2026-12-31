@@ -205,14 +205,14 @@ function renderMonitor(){
     const matched=(!q||String(row.title||"").toLowerCase().includes(q)||String(row.url||"").toLowerCase().includes(q))&&(!category||String(row.category||"")===category);
     const status=Number(row.last_status||0),failed=(status>=400)||(row.classification&& !["success","ok"].includes(row.classification));
     return matched&&(filter==="all"||(filter==="incomplete"&&!row.target_met)||(filter==="failed"&&failed)||(filter==="met"&&row.target_met));
-  });
+  }).sort((a,b)=>Number(b.daily_success_target||0)-Number(a.daily_success_target||0)||String(b.published_at||"").localeCompare(String(a.published_at||"")));
   const pages=Math.max(1,Math.ceil(monitorFiltered.length/MONITOR_PAGE_SIZE));monitorPage=Math.min(monitorPage,pages);
   const start=(monitorPage-1)*MONITOR_PAGE_SIZE;
   $("monitorRows").innerHTML=monitorFiltered.slice(start,start+MONITOR_PAGE_SIZE).map(row=>{
     const target=row.target_met?'<span class="monitor-status ok">达标</span>':'<span class="monitor-status wait">未达标</span>';
     return '<tr><td><a href="'+esc(row.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(row.title||"未命名链接")+'</strong></a></td>'+
       '<td>'+esc(row.category||"—")+'</td><td>'+esc(formatMonitorTime(row.published_at)||"未知")+'</td><td>'+(row.age_months==null?"未知":esc(row.age_months)+" 个月")+'</td>'+
-      '<td>'+esc(row.daily_success_target)+'</td><td>'+esc(row.success_count)+'</td><td>'+esc(row.remaining_successes)+'</td>'+
+      '<td><strong>'+esc(row.daily_success_target)+' 次/日</strong></td><td>'+esc(row.success_count)+'</td><td>'+esc(row.remaining_successes)+'</td>'+
       '<td>'+monitorStatus(row)+'</td><td>'+esc(row.classification||"—")+'</td><td>'+esc(formatMonitorTime(row.last_checked_at))+'</td>'+
       '<td>'+esc(formatMonitorTime(row.last_success_at))+'</td><td>'+esc(formatMonitorTime(row.next_check_at))+'</td>'+
       '<td><div class="monitor-error">'+esc(row.last_error||"—")+'</div></td><td>'+target+'</td></tr>';
@@ -236,7 +236,7 @@ function renderMonitorSummary(report){
     if(!buckets.has(key))buckets.set(key,{label,count:0,required:0});
     const b=buckets.get(key);b.count++;b.required+=Number(row.daily_success_target||0);
   });
-  $("monitorBuckets").innerHTML=[...buckets.values()].sort((a,b)=>Number(b.label.match(/^(\\d+) 次\\/日/)?.[1]||0)-Number(a.label.match(/^(\\d+) 次\\/日/)?.[1]||0)||b.count-a.count).map(b=>'<span class="tag">'+esc(b.label)+'：'+b.count+' 条 · '+b.required+' 次/日</span>').join("")||'<span class="hint">暂无数据</span>';
+  $("monitorBuckets").innerHTML=[...buckets.values()].sort((a,b)=>Number(b.label.split(" ")[0]||0)-Number(a.label.split(" ")[0]||0)||b.count-a.count).map(b=>'<span class="tag">'+esc(b.label)+'：'+b.count+' 条 · '+b.required+' 次/日</span>').join("")||'<span class="hint">暂无数据</span>';
 }
 async function loadMonitorReport(){
   const day=$("monitorDay").value||new Date().toISOString().slice(0,10);
