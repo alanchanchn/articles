@@ -62,7 +62,7 @@ def shell(title, desc, canonical, body, structured_data=None):
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="{e(title)}｜技术知识库"><meta name="twitter:description" content="{e(desc[:200])}">
 <link rel="alternate" type="application/rss+xml" title="技术知识库 RSS" href="/articles/rss.xml">
 <script type="application/ld+json">{schema_json}</script>
-<style>body{{margin:0;background:#f5f7fb;color:#18263b;font:15px/1.7 system-ui,'Microsoft YaHei',sans-serif}}a{{color:#315b89;text-decoration:none}}a:hover{{text-decoration:underline}}.wrap{{width:min(1100px,calc(100% - 32px));margin:auto}}header{{background:#14243b;padding:15px 0}}header a{{color:#fff;margin-right:18px}}main{{padding:28px 0 55px}}h1{{font-size:clamp(27px,4vw,36px);line-height:1.3}}h2{{font-size:18px;margin:0 0 8px}}.intro,.meta,.note{{color:#718096}}.card,.section,.topic-card{{background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:16px;margin:12px 0}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}}.section ul{{padding-left:28px}}.article{{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf1f6}}.article-main{{min-width:0;flex:1}}.article-main>a{{color:#18263b;font-weight:600}}.article-cta{{flex:0 0 auto;padding:5px 9px;border:1px solid #d8e2ed;border-radius:7px;background:#f7f9fc;color:#315b89;font-size:12px;font-weight:650;white-space:nowrap}}.article-cta:hover{{background:#edf3fa;text-decoration:none}}.chatbi-proof{{margin:16px 0;padding:16px;background:#edf4fb;border:1px solid #d7e4f1;border-radius:10px}}.chatbi-proof p{{margin:6px 0;color:#52647a;font-size:13px}}.chatbi-metrics{{display:flex;flex-wrap:wrap;gap:10px 18px;margin:12px 0}}.chatbi-metrics span{{font-size:12px;color:#52647a}}.chatbi-metrics b{{display:block;color:#183b60;font-size:20px}}.meta{{font-size:12px}}footer{{padding:20px 0;color:#718096;font-size:12px}}.back-to-top{{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:48px;height:48px;border:1px solid #cbd7e5;border-radius:50%;background:#fff;color:#315b89;box-shadow:0 5px 18px #172b4526;cursor:pointer;font-size:20px;line-height:1}}.back-to-top span{{font-size:10px;line-height:1.2}}.back-to-top:hover{{background:#edf3fa;border-color:#9db5d0}}.back-to-top[hidden]{{display:none!important}}@media(max-width:520px){{.back-to-top{{right:14px;bottom:16px;width:42px;height:42px}}}}.map-shell{{background:#fff;border:1px solid #e3e9f1;border-radius:12px;padding:12px;overflow:hidden}}.map-tabs{{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px;padding:5px;background:#eaf0f6;border:1px solid #dce5ef;border-radius:10px}}.map-tab{{border:1px solid transparent;border-radius:7px;background:transparent;color:#52647a;padding:9px 15px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}}.map-tab:hover{{color:#315b89;background:#fff}}.map-tab.active{{background:#fff;border-color:#d7e1ec;color:#244b75;box-shadow:0 2px 7px #172b4510}}.map-pane{{min-width:0}}.map-intro{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin:18px 0 12px;padding:0 2px}}.map-intro b{{font-size:17px}}.map-intro>span{{align-self:center;color:#718096;font-size:12px}}.map-intro p{{grid-column:1/-1;margin:0;color:#718096;font-size:13px}}.map-source{{margin:12px 2px 2px;font-size:13px;font-weight:650}}.map-stage svg{{width:1060px;height:auto;max-width:none;display:block;cursor:grab}}.map-stage svg.dragging{{cursor:grabbing}}.resource-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}}.resource-card{{min-width:0;background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:0 14px}}.resource-card summary{{display:flex;align-items:center;gap:10px;min-height:66px;cursor:pointer;list-style:none}}.resource-card summary::-webkit-details-marker{{display:none}}.resource-icon{{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:#edf3fa;color:#315b89;font-size:19px}}.resource-title{{display:grid;gap:2px;min-width:0;flex:1}}.resource-title b{{font-size:14px}}.resource-title small{{color:#718096;font-size:11px}}.resource-toggle{{color:#315b89;font-size:17px}}.resource-card[open] .resource-toggle{{transform:rotate(45deg)}}.resource-card>p{{font-size:12px}}.resource-card ul{{padding-left:22px;margin:6px 0 14px}}.resource-card .article{{font-size:13px;overflow-wrap:anywhere}}.resource-kind{{display:inline-block;margin-right:6px;color:#718096;font-size:10px}}.map-details section{{padding-top:8px;border-top:1px solid #edf1f6}}.map-details section h3{{font-size:15px;margin:8px 0}}.map-details li{{overflow-wrap:anywhere}}.map-toolbar{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}}.map-toolbar button{{border:1px solid #d8e0eb;background:#fff;border-radius:7px;padding:7px 11px;color:#315b89;cursor:pointer}}.map-stage{{height:min(72vh,780px);min-height:460px;overflow:auto;background:#f8fafc;border:1px solid #edf1f6;border-radius:9px;touch-action:pan-x pan-y}}.map-edge{{fill:none;stroke:#c5d2e0;stroke-width:1.6}}.map-category rect{{fill:#e8f0f8;stroke:#7d9cbd;stroke-width:1.5}}.map-section rect{{fill:#fff;stroke:#b8c8d9;stroke-width:1.3}}.map-node{{cursor:pointer}}.map-node text{{font:13px system-ui,'Microsoft YaHei',sans-serif;fill:#263f5d;pointer-events:none}}.map-node .count{{font-size:11px;fill:#718096}}.map-node.selected rect{{stroke:#315b89;stroke-width:3;fill:#edf3fa}}.map-details{{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}}.map-details ul{{margin:8px 0;padding-left:24px;max-height:420px;overflow:auto}}.map-details li{{padding:6px 0;border-bottom:1px solid #edf1f6}}@media(max-width:600px){{.map-stage{{height:58vh;min-height:380px}}.map-tabs{{gap:4px}}.map-tab{{flex:1 1 auto;padding:8px 9px;font-size:12px}}.map-intro{{grid-template-columns:1fr}}.map-intro>span{{align-self:start}}.resource-grid{{grid-template-columns:1fr}}}}.chatbi-featured{{margin:18px 0 22px}}.chatbi-entry-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}}.chatbi-entry{{display:flex;flex-direction:column;align-items:flex-start;gap:9px;background:#fff;border:1px solid #dce5ef;border-radius:10px;padding:14px;min-width:0}}.chatbi-entry b{{font-size:14px;line-height:1.5;color:#1e3550}}.chatbi-entry p{{margin:0;color:#718096;font-size:12px;line-height:1.6;flex:1}}.chatbi-entry-actions{{display:flex;align-items:center;gap:12px;flex-wrap:wrap}}.chatbi-entry-actions a{{font-size:12px;font-weight:650}}.chatbi-entry .article-cta{{display:inline-flex}}
+<style>body{{margin:0;background:#f5f7fb;color:#18263b;font:15px/1.7 system-ui,'Microsoft YaHei',sans-serif}}a{{color:#315b89;text-decoration:none}}a:hover{{text-decoration:underline}}.wrap{{width:min(1100px,calc(100% - 32px));margin:auto}}header{{background:#14243b;padding:15px 0}}header a{{color:#fff;margin-right:18px}}main{{padding:28px 0 55px}}h1{{font-size:clamp(27px,4vw,36px);line-height:1.3}}h2{{font-size:18px;margin:0 0 8px}}.intro,.meta,.note{{color:#718096}}.card,.section,.topic-card{{background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:16px;margin:12px 0}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}}.section ul{{padding-left:28px}}.article{{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf1f6}}.article-main{{min-width:0;flex:1}}.article-main>a{{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#18263b;font-weight:600}}.article-cta{{flex:0 0 auto;padding:5px 9px;border:1px solid #d8e2ed;border-radius:7px;background:#f7f9fc;color:#315b89;font-size:12px;font-weight:650;white-space:nowrap}}.article-cta:hover{{background:#edf3fa;text-decoration:none}}.chatbi-proof{{margin:16px 0;padding:16px;background:#edf4fb;border:1px solid #d7e4f1;border-radius:10px}}.chatbi-proof p{{margin:6px 0;color:#52647a;font-size:13px}}.chatbi-metrics{{display:flex;flex-wrap:wrap;gap:10px 18px;margin:12px 0}}.chatbi-metrics span{{font-size:12px;color:#52647a}}.chatbi-metrics b{{display:block;color:#183b60;font-size:20px}}.meta{{font-size:12px}}footer{{padding:20px 0;color:#718096;font-size:12px}}.back-to-top{{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:48px;height:48px;border:1px solid #cbd7e5;border-radius:50%;background:#fff;color:#315b89;box-shadow:0 5px 18px #172b4526;cursor:pointer;font-size:20px;line-height:1}}.back-to-top span{{font-size:10px;line-height:1.2}}.back-to-top:hover{{background:#edf3fa;border-color:#9db5d0}}.back-to-top[hidden]{{display:none!important}}@media(max-width:520px){{.back-to-top{{right:14px;bottom:16px;width:42px;height:42px}}}}.map-shell{{background:#fff;border:1px solid #e3e9f1;border-radius:12px;padding:12px;overflow:hidden}}.map-tabs{{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px;padding:5px;background:#eaf0f6;border:1px solid #dce5ef;border-radius:10px}}.map-tab{{border:1px solid transparent;border-radius:7px;background:transparent;color:#52647a;padding:9px 15px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}}.map-tab:hover{{color:#315b89;background:#fff}}.map-tab.active{{background:#fff;border-color:#d7e1ec;color:#244b75;box-shadow:0 2px 7px #172b4510}}.map-pane{{min-width:0}}.map-intro{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin:18px 0 12px;padding:0 2px}}.map-intro b{{font-size:17px}}.map-intro>span{{align-self:center;color:#718096;font-size:12px}}.map-intro p{{grid-column:1/-1;margin:0;color:#718096;font-size:13px}}.map-source{{margin:12px 2px 2px;font-size:13px;font-weight:650}}.map-stage svg{{width:1060px;height:auto;max-width:none;display:block;cursor:grab}}.map-stage svg.dragging{{cursor:grabbing}}.resource-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}}.resource-card{{min-width:0;background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:0 14px}}.resource-card summary{{display:flex;align-items:center;gap:10px;min-height:66px;cursor:pointer;list-style:none}}.resource-card summary::-webkit-details-marker{{display:none}}.resource-icon{{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:#edf3fa;color:#315b89;font-size:19px}}.resource-title{{display:grid;gap:2px;min-width:0;flex:1}}.resource-title b{{font-size:14px}}.resource-title small{{color:#718096;font-size:11px}}.resource-toggle{{color:#315b89;font-size:17px}}.resource-card[open] .resource-toggle{{transform:rotate(45deg)}}.resource-card>p{{font-size:12px}}.resource-card ul{{padding-left:22px;margin:6px 0 14px}}.resource-card .article{{font-size:13px;overflow-wrap:anywhere}}.resource-kind{{display:inline-block;margin-right:6px;color:#718096;font-size:10px}}.map-details section{{padding-top:8px;border-top:1px solid #edf1f6}}.map-details section h3{{font-size:15px;margin:8px 0}}.map-details li{{overflow-wrap:anywhere}}.map-toolbar{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}}.map-toolbar button{{border:1px solid #d8e0eb;background:#fff;border-radius:7px;padding:7px 11px;color:#315b89;cursor:pointer}}.map-stage{{height:min(72vh,780px);min-height:460px;overflow:auto;background:#f8fafc;border:1px solid #edf1f6;border-radius:9px;touch-action:pan-x pan-y}}.map-edge{{fill:none;stroke:#c5d2e0;stroke-width:1.6}}.map-category rect{{fill:#e8f0f8;stroke:#7d9cbd;stroke-width:1.5}}.map-section rect{{fill:#fff;stroke:#b8c8d9;stroke-width:1.3}}.map-node{{cursor:pointer}}.map-node text{{font:13px system-ui,'Microsoft YaHei',sans-serif;fill:#263f5d;pointer-events:none}}.map-node .count{{font-size:11px;fill:#718096}}.map-node.selected rect{{stroke:#315b89;stroke-width:3;fill:#edf3fa}}.map-details{{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}}.map-details ul{{margin:8px 0;padding-left:24px;max-height:420px;overflow:auto}}.map-details li{{padding:6px 0;border-bottom:1px solid #edf1f6}}@media(max-width:600px){{.map-stage{{height:58vh;min-height:380px}}.map-tabs{{gap:4px}}.map-tab{{flex:1 1 auto;padding:8px 9px;font-size:12px}}.map-intro{{grid-template-columns:1fr}}.map-intro>span{{align-self:start}}.resource-grid{{grid-template-columns:1fr}}}}.chatbi-featured{{margin:18px 0 22px}}.chatbi-entry-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}}.chatbi-entry{{display:flex;flex-direction:column;align-items:flex-start;gap:9px;background:#fff;border:1px solid #dce5ef;border-radius:10px;padding:14px;min-width:0}}.chatbi-entry b{{font-size:14px;line-height:1.5;color:#1e3550}}.chatbi-entry p{{margin:0;color:#718096;font-size:12px;line-height:1.6;flex:1}}.chatbi-entry-actions{{display:flex;align-items:center;gap:12px;flex-wrap:wrap}}.chatbi-entry-actions a{{font-size:12px;font-weight:650}}.chatbi-entry .article-cta{{display:inline-flex}}
 /* Full-width responsive layout shared by generated pages */
 :root{{--site-gutter:clamp(16px,2vw,36px)}}
 *{{box-sizing:border-box}}
@@ -118,8 +118,7 @@ def article_number(a):
     return None
 
 def order_numbered(rows):
-    # Match the interactive topic view: numbered entries first, then unnumbered;
-    # keep the original relative order when serial numbers are equal.
+    # Numbered download resources are ordered by their article number.
     indexed = list(enumerate(rows))
     indexed.sort(
         key=lambda item: (
@@ -130,6 +129,36 @@ def order_numbered(rows):
     )
     return [row for _, row in indexed]
 
+
+def order_by_title(rows):
+    # Natural title ordering keeps numbered titles such as 2 and 10 in numeric order.
+    def title_key(row):
+        parts = re.split(r"(\d+)", str(row.get("title", "")).casefold())
+        return tuple((0, int(part)) if part.isdigit() else (1, part) for part in parts)
+
+    return sorted(rows, key=title_key)
+
+
+def order_topic_rows(rows, category):
+    return order_numbered(rows) if category == "下载资源" else order_by_title(rows)
+
+
+def latest_published_at(rows):
+    latest = datetime.min.replace(tzinfo=timezone.utc)
+    for row in rows:
+        value = row.get("published_at")
+        if not value:
+            continue
+        try:
+            parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            if parsed > latest:
+                latest = parsed
+        except (TypeError, ValueError):
+            continue
+    return latest
+
 def article_item(a):
     kind = {"download":"下载资源","external":"外部文章"}.get(a.get("type"), "文章")
     date = str(a.get("published_at") or "")[:10]
@@ -139,6 +168,12 @@ def article_item(a):
 
 by_url = {a["url"]:a for a in ARTICLES}
 categories = list(dict.fromkeys(a["category"] for a in ARTICLES))
+categories.sort(
+    key=lambda category: latest_published_at(
+        [article for article in ARTICLES if article["category"] == category]
+    ),
+    reverse=True,
+)
 sitemap = [BASE, BASE+"about/", BASE+"topics/", BASE+"learning/", BASE+"knowledge-map/"]
 topic_cards = []
 for category in categories:
@@ -147,7 +182,7 @@ for category in categories:
     used, sections = set(), []
     for section in conf.get("sections", []):
         entries, catalog = [], section.get("catalog_entries", [])
-        section_articles = order_numbered([by_url[url] for url in section.get("article_urls", []) if url in by_url])
+        section_articles = order_topic_rows([by_url[url] for url in section.get("article_urls", []) if url in by_url], category)
         for article in section_articles:
             url = article["url"]
             for item in catalog:
@@ -162,7 +197,7 @@ for category in categories:
         sections.append('<section class="section"><h2>'+e(section.get("title"))+'</h2><p class="intro">'+e(section.get("description"))+'</p><ul>'+''.join(entries)+'</ul></section>')
     guides = ' '.join('<a href="'+e(g.get("url"))+'" target="_blank" rel="noopener">'+e(g.get("title","作者索引"))+' ↗</a>' for g in conf.get("source_guides",[]) if g.get("url"))
     guide_urls = {u for g in conf.get("source_guides",[]) for u in (g.get("url"),g.get("catalogued_url")) if u}
-    supplemental = order_numbered([a for a in rows if a["url"] not in used and a["url"] not in guide_urls])
+    supplemental = order_topic_rows([a for a in rows if a["url"] not in used and a["url"] not in guide_urls], category)
     if supplemental:
         sections.append('<section class="section"><h2>'+e(conf.get("supplemental_title","其他收录内容"))+'</h2><p class="intro">'+e(conf.get("supplemental_description"))+'</p><ul>'+''.join(map(article_item,supplemental))+'</ul></section>')
     description = conf.get("description", category+" 专题文章与资料目录。")
@@ -231,7 +266,7 @@ for category in categories:
     route_sections = []
     map_sections = []
     for index, section in enumerate(conf.get("sections", []), 1):
-        section_articles = order_numbered([by_url[u] for u in section.get("article_urls", []) if u in by_url])
+        section_articles = order_topic_rows([by_url[u] for u in section.get("article_urls", []) if u in by_url], category)
         if section_articles:
             article_list = '<ul>' + ''.join(article_item(a) for a in section_articles) + '</ul>'
         else:
@@ -291,7 +326,7 @@ def category_group(category):
     sections = conf.get("sections", [])
     if sections:
         for section in sections:
-            section_articles = order_numbered([by_url[u] for u in section.get("article_urls", []) if u in by_url])
+            section_articles = order_topic_rows([by_url[u] for u in section.get("article_urls", []) if u in by_url], category)
             group_sections.append({
                 "id": category + "::" + section.get("id", section.get("title", "")),
                 "title": section.get("title", "专题板块"),
@@ -301,7 +336,7 @@ def category_group(category):
             })
         section_urls = {u for section in sections for u in section.get("article_urls", [])}
         guide_urls = {u for guide in conf.get("source_guides", []) for u in (guide.get("url"), guide.get("catalogued_url")) if u}
-        supplemental_rows = order_numbered([a for a in rows if a["url"] not in section_urls and a["url"] not in guide_urls])
+        supplemental_rows = order_topic_rows([a for a in rows if a["url"] not in section_urls and a["url"] not in guide_urls], category)
         if supplemental_rows:
             group_sections.append({
                 "id": category + "::supplemental",
@@ -311,7 +346,7 @@ def category_group(category):
                 "count": len(supplemental_rows)
             })
     else:
-        ordered_rows = order_numbered(rows)
+        ordered_rows = order_topic_rows(rows, category)
         group_sections.append({
             "id": category + "::all",
             "title": "专题文章",
@@ -381,7 +416,7 @@ resource_conf = TOPICS.get("下载资源", {})
 resource_sections = []
 resource_urls = set()
 for section in resource_conf.get("sections", []):
-    entries = order_numbered([by_url[u] for u in section.get("article_urls", []) if u in by_url])
+    entries = order_topic_rows([by_url[u] for u in section.get("article_urls", []) if u in by_url], category)
     resource_urls.update(a["url"] for a in entries)
     resource_sections.append({
         "title": section.get("title", "资源"),
@@ -458,6 +493,7 @@ map_script = r"""<script>
         html+="</ul></section>";
       });
       details.innerHTML=html;
+      details.scrollIntoView({behavior:"smooth",block:"start"});
     }
     function zoom(f){scale=Math.max(.45,Math.min(2.5,scale*f));apply();}
     svg.addEventListener("click",event=>{const node=event.target.closest(".map-node");if(node)show(+node.dataset.category,node.dataset.section===undefined?null:+node.dataset.section);});
