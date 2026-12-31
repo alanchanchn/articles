@@ -16,12 +16,77 @@ jobs:
         with:
           node-version: "22"
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate current catalog
+        run: python .github/scripts/validate_articles.py
+
+      - name: Check Worker JavaScript syntax
+        run: node --check cloudflare/worker.js
+
+      - name: Check admin page JavaScript syntax
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          import tempfile
+
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_script = False
+                  self.current = []
+                  self.items = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      self.in_script = True
+                      self.current = []
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.in_script:
+                      self.items.append("".join(self.current))
+                      self.in_script = False
+              def handle_data(self, data):
+                  if self.in_script:
+                      self.current.append(data)
+
+          parser = Scripts()
+          parser.feed(Path("admin/index.html").read_text(encoding="utf-8"))
+          scripts = [item for item in parser.items if item.strip()]
+          if not scripts:
+              raise SystemExit("No inline JavaScript found in admin/index.html")
+          with tempfile.TemporaryDirectory() as temp:
+              for index, source in enumerate(scripts):
+                  path = Path(temp) / ("admin-" + str(index) + ".js")
+                  path.write_text(source, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(path)], check=True)
+          print("Admin JavaScript syntax is valid.")
+          PY
+
+      - name: Check deployment secrets are configured
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          OAUTH_CLIENT_ID: ${{ secrets.GITHUB_OAUTH_CLIENT_ID }}
+          OAUTH_CLIENT_SECRET: ${{ secrets.GITHUB_OAUTH_CLIENT_SECRET }}
+          CATALOG_TOKEN: ${{ secrets.CATALOG_GITHUB_TOKEN }}
+          SESSION_SECRET: ${{ secrets.CATALOG_SESSION_SECRET }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$OAUTH_CLIENT_ID"
+          test -n "$OAUTH_CLIENT_SECRET"
+          test -n "$CATALOG_TOKEN"
+          test -n "$SESSION_SECRET"
+
       - name: Deploy Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-        run: |
-          npx --yes wrangler@4 deploy
+        run: npx --yes wrangler@4 deploy
 
       - name: Configure Worker secrets
         env:
@@ -33,10 +98,6 @@ jobs:
           SESSION_SECRET: ${{ secrets.CATALOG_SESSION_SECRET }}
         run: |
           set -euo pipefail
-          test -n "$OAUTH_CLIENT_ID"
-          test -n "$OAUTH_CLIENT_SECRET"
-          test -n "$CATALOG_TOKEN"
-          test -n "$SESSION_SECRET"
           printf '%s' "$OAUTH_CLIENT_ID" | npx --yes wrangler@4 secret put GITHUB_CLIENT_ID --name articles-analytics
           printf '%s' "$OAUTH_CLIENT_SECRET" | npx --yes wrangler@4 secret put GITHUB_CLIENT_SECRET --name articles-analytics
           printf '%s' "$CATALOG_TOKEN" | npx --yes wrangler@4 secret put GITHUB_TOKEN --name articles-analytics
