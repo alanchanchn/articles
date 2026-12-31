@@ -16,8 +16,17 @@ const DEFAULT_TASK_CONFIG = Object.freeze({
 const LOCK_LEASE_MS = 58000;
 const USER_AGENT = "ArticlesLinkMonitor/1.0 (+https://alanchanchn.github.io/articles/)";
 
-function utcDay(value) {
-  return new Date(value).toISOString().slice(0, 10);
+function beijingDay(value) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(new Date(value));
+}
+
+function beijingDateParts(value) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date(value));
+  return Object.fromEntries(parts.map(part => [part.type, part.value]));
 }
 
 function iso(value) {
@@ -116,7 +125,7 @@ export async function getLinkMonitorTaskManagement(env) {
       name: "文章外链监控",
       enabled: config.enabled,
       schedule: "* * * * *",
-      schedule_description: "每分钟执行一次（UTC）",
+      schedule_description: "每分钟执行一次；每日统计按北京时间（UTC+8）切分", 
       requests_per_invocation: config.requests_per_invocation,
       gap_between_requests_seconds: config.gap_between_requests_seconds,
       request_timeout_seconds: config.request_timeout_seconds,
@@ -200,7 +209,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
 
   await db.prepare(
     "DELETE FROM link_monitor_daily WHERE day_utc < ?"
-  ).bind(utcDay(Date.now() - 30 * 86400000)).run();
+  ).bind(beijingDay(Date.now() - 30 * 86400000)).run();
   await db.prepare(
     "DELETE FROM link_monitor_events WHERE checked_at < ?"
   ).bind(iso(Date.now() - 30 * 86400000)).run();
@@ -247,17 +256,16 @@ function hostCooldown(status, response, nowMs) {
 
 function ageInCalendarMonths(publishedAt, nowMs) {
   if (typeof publishedAt !== "string" || !Number.isFinite(Date.parse(publishedAt))) return null;
-  // Use the calendar date written in the catalog (normally Asia/Shanghai),
-  // while the monitor's day boundary remains UTC.
+  // Calculate article age using the Asia/Shanghai calendar date.
   const match = publishedAt.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!match) return null;
   const publishedYear = Number(match[1]);
   const publishedMonth = Number(match[2]);
   const publishedDay = Number(match[3]);
-  const now = new Date(nowMs);
-  let months = (now.getUTCFullYear() - publishedYear) * 12 +
-    (now.getUTCMonth() + 1 - publishedMonth);
-  if (now.getUTCDate() < publishedDay) months -= 1;
+  const now = beijingDateParts(nowMs);
+  let months = (Number(now.year) - publishedYear) * 12 +
+    (Number(now.month) - publishedMonth);
+  if (Number(now.day) < publishedDay) months -= 1;
   return Math.max(0, months);
 }
 
@@ -266,8 +274,8 @@ function ageInCalendarDays(publishedAt, nowMs) {
   const match = publishedAt.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!match) return null;
   const publishedDate = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-  const today = new Date(nowMs);
-  const todayDate = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  const today = beijingDateParts(nowMs);
+  const todayDate = Date.UTC(Number(today.year), Number(today.month) - 1, Number(today.day));
   return Math.max(0, Math.floor((todayDate - publishedDate) / 86400000));
 }
 
@@ -496,7 +504,7 @@ export async function runLinkMonitor(env, loadCatalog, controller) {
 
   try {
     const scheduledAt = controller && controller.scheduledTime ? controller.scheduledTime : Date.now();
-    const day = utcDay(scheduledAt);
+    const day = beijingDay(scheduledAt);
     await syncUrlsOncePerDay(env, loadCatalog, day);
 
     const checked = [];
@@ -564,8 +572,9 @@ export async function getLinkMonitorReport(env, requestedDay) {
   const maxDailyRequests = 1440 * taskConfig.requests_per_invocation;
   const day = /^\d{4}-\d{2}-\d{2}$/.test(requestedDay || "")
     ? requestedDay
-    : utcDay(Date.now());
-  const nowMs = Date.parse(day + "T23:59:59.999Z");
+    : beijingDay(Date.now());
+  // 统计日期是北京时间自然日；北京时间日末对应 UTC 15:59:59.999。
+  const nowMs = Date.parse(day + "T15:59:59.999Z");
 
   const rowsResult = await env.DB.prepare(
     "SELECT u.url, u.title, u.category, u.published_at, COALESCE(d.success_count, 0) AS success_count, " +
@@ -606,7 +615,8 @@ export async function getLinkMonitorReport(env, requestedDay) {
 
   return {
     day_utc: day,
-    target_policy: "published within 30 days: 8 successes/day; day 31 to under 6 calendar months: 7/day; reduce by 1 every 6 calendar months until 0/day; unknown publication date: do not check",
+    timezone: "Asia/Shanghai",
+    target_policy: "北京时间：发布后 0–30 天每天成功 8 次；此后每满 1 个日历月减少 1 次，降至 0 次停止；无有效发布日期不检查", 
     total_urls: total,
     completed_urls: completed,
     incomplete_urls: total - completed,
