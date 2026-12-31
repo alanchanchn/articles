@@ -61,7 +61,7 @@ function allowedArticleUrl(value) {
 async function ensureSchema(db) {
   const statements = [
     "CREATE TABLE IF NOT EXISTS link_monitor_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
-    "CREATE TABLE IF NOT EXISTS link_monitor_urls (url TEXT PRIMARY KEY, host TEXT NOT NULL, title TEXT NOT NULL, published_at TEXT, active INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL)",
+    "CREATE TABLE IF NOT EXISTS link_monitor_urls (url TEXT PRIMARY KEY, host TEXT NOT NULL, title TEXT NOT NULL, category TEXT, published_at TEXT, active INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL)",
     "CREATE TABLE IF NOT EXISTS link_monitor_daily (day_utc TEXT NOT NULL, url TEXT NOT NULL, success_count INTEGER NOT NULL DEFAULT 0, attempt_count INTEGER NOT NULL DEFAULT 0, last_checked_at TEXT, last_success_at TEXT, last_status INTEGER, classification TEXT, last_error TEXT, next_check_at TEXT, PRIMARY KEY(day_utc, url))",
     "CREATE TABLE IF NOT EXISTS link_monitor_host_state (host TEXT PRIMARY KEY, blocked_until TEXT, block_reason TEXT, updated_at TEXT NOT NULL)",
     "CREATE TABLE IF NOT EXISTS link_monitor_lock (lock_key TEXT PRIMARY KEY, owner TEXT NOT NULL, locked_until TEXT NOT NULL)",
@@ -76,6 +76,9 @@ async function ensureSchema(db) {
   const columns = await db.prepare("PRAGMA table_info(link_monitor_urls)").all();
   if (!(columns.results || []).some(column => column.name === "published_at")) {
     await db.prepare("ALTER TABLE link_monitor_urls ADD COLUMN published_at TEXT").run();
+  }
+  if (!(columns.results || []).some(column => column.name === "category")) {
+    await db.prepare("ALTER TABLE link_monitor_urls ADD COLUMN category TEXT").run();
   }
 }
 
@@ -173,6 +176,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
       url: parsed.url,
       host: parsed.host,
       title: String(article.title || parsed.url).trim().slice(0, 500),
+      category: typeof article.category === "string" ? article.category.trim().slice(0, 100) : null,
       published_at: typeof article.published_at === "string" && Number.isFinite(Date.parse(article.published_at)) ? article.published_at : null
     });
   }
@@ -182,9 +186,9 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
   await db.prepare("UPDATE link_monitor_urls SET active = 0").run();
   const now = iso(Date.now());
   const upserts = records.map(item => db.prepare(
-    "INSERT INTO link_monitor_urls (url, host, title, published_at, active, updated_at) VALUES (?, ?, ?, ?, 1, ?) " +
-    "ON CONFLICT(url) DO UPDATE SET host = excluded.host, title = excluded.title, published_at = excluded.published_at, active = 1, updated_at = excluded.updated_at"
-  ).bind(item.url, item.host, item.title, item.published_at, now));
+    "INSERT INTO link_monitor_urls (url, host, title, category, published_at, active, updated_at) VALUES (?, ?, ?, ?, ?, 1, ?) " +
+    "ON CONFLICT(url) DO UPDATE SET host = excluded.host, title = excluded.title, category = excluded.category, published_at = excluded.published_at, active = 1, updated_at = excluded.updated_at"
+  ).bind(item.url, item.host, item.title, item.category, item.published_at, now));
   for (let index = 0; index < upserts.length; index += 50) {
     await db.batch(upserts.slice(index, index + 50));
   }
@@ -488,11 +492,11 @@ export async function getLinkMonitorReport(env, requestedDay) {
     "SELECT COUNT(*) AS total FROM link_monitor_urls WHERE active = 1"
   ).first();
   const rowsResult = await env.DB.prepare(
-    "SELECT u.url, u.title, u.published_at, COALESCE(d.success_count, 0) AS success_count, " +
+    "SELECT u.url, u.title, u.category, u.published_at, COALESCE(d.success_count, 0) AS success_count, " +
     "COALESCE(d.attempt_count, 0) AS attempt_count, d.last_checked_at, d.last_success_at, " +
     "d.last_status, d.classification, d.last_error, d.next_check_at " +
     "FROM link_monitor_urls u LEFT JOIN link_monitor_daily d ON d.url = u.url AND d.day_utc = ? " +
-    "WHERE u.active = 1 ORDER BY u.title, u.url"
+    "WHERE u.active = 1 ORDER BY CASE WHEN u.published_at IS NULL OR TRIM(u.published_at) = '' THEN 1 ELSE 0 END, u.published_at DESC, u.title, u.url"
   ).bind(day).all();
 
   const rows = (rowsResult.results || []).map(row => {
