@@ -1,4 +1,4 @@
-import { getLinkMonitorReport, runLinkMonitor } from "./link-monitor.js";
+import { getLinkMonitorReport, getLinkMonitorTaskManagement, updateLinkMonitorTaskConfig, runLinkMonitor } from "./link-monitor.js";
 const ALLOWED_ORIGINS = new Set(["https://alanchanchn.github.io"]);
 const ALLOWED_HOSTS = new Set([
   "blog.csdn.net", "download.csdn.net", "alanchan2win.blog.csdn.net", "cloud.tencent.com", "developer.aliyun.com"
@@ -320,6 +320,35 @@ export default {
           return json(await getLinkMonitorReport(env, url.searchParams.get("day")), 200, origin);
         } catch (error) {
           return json({ error: error.message || "读取链接监控报告失败。" }, 500, origin);
+        }
+      }
+
+      if (url.pathname === "/admin-api/tasks" && request.method === "GET") {
+        try {
+          return json(await getLinkMonitorTaskManagement(env), 200, origin);
+        } catch (error) {
+          return json({ error: error.message || "读取任务管理信息失败。" }, 500, origin);
+        }
+      }
+
+      if (url.pathname === "/admin-api/tasks/config" && request.method === "PUT") {
+        let body;
+        try { body = await request.json(); }
+        catch { return json({ error: "请求 JSON 格式错误。" }, 400, origin); }
+        try {
+          const config = await updateLinkMonitorTaskConfig(env, body && body.config, session.login);
+          return json({ ok: true, config }, 200, origin);
+        } catch (error) {
+          return json({ error: error.message || "保存任务配置失败。" }, 400, origin);
+        }
+      }
+
+      if (url.pathname === "/admin-api/tasks/run" && request.method === "POST") {
+        try {
+          const result = await runLinkMonitor(env, () => readCatalog(env), { scheduledTime: Date.now(), manual: true });
+          return json({ ok: true, result }, 200, origin);
+        } catch (error) {
+          return json({ error: error.message || "手动执行任务失败。" }, 500, origin);
         }
       }
 
