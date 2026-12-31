@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>文章数据管理｜技术知识库</title>
+<style>
+:root{--ink:#18263b;--muted:#718096;--line:#e3e9f1;--bg:#f5f7fb;--nav:#14243b;--blue:#315b89;--pale:#edf3fa;--red:#a33b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1440px,calc(100% - 40px));margin:auto}
+header{background:var(--nav);color:#fff;padding:15px 0}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-size:17px;font-weight:700}.brand small{display:block;color:#b8cce1;font-size:11px;font-weight:400}
+main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}.top h1{font-size:25px;margin:0 0 4px}.top p{color:var(--muted);margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 12px;font-size:13px}.btn:hover{border-color:#9db5d0;color:var(--blue)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.danger{color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:12px}.stat{padding:14px 16px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:23px;margin-top:3px;font-variant-numeric:tabular-nums}
+.panel{padding:16px;margin-bottom:16px}.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) 190px 150px auto;gap:9px;align-items:center}.field,select{width:100%;border:1px solid #d8e0eb;border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink);outline-color:#8eaccd;min-width:0}.hint{font-size:12px;color:var(--muted)}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:850px}.table th,.table td{text-align:left;padding:10px 9px;border-bottom:1px solid #edf1f6;vertical-align:top}.table th{font-size:12px;color:var(--muted);font-weight:650;background:#fafbfd;white-space:nowrap}.table td.title{min-width:330px;font-weight:600;line-height:1.5}.table td small{display:block;color:var(--muted);font-weight:400;overflow-wrap:anywhere}.tag{display:inline-block;padding:2px 7px;border-radius:12px;background:var(--pale);color:#49627f;font-size:11px;white-space:nowrap}.row-actions{display:flex;gap:6px}.row-actions .btn{padding:5px 8px}.pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 0 0;color:var(--muted);font-size:12px}
+.editor{display:none}.editor.open{display:block}.editor h2{font-size:17px;margin:0 0 14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-item label{display:block;font-size:12px;color:#52647a;margin-bottom:5px}.form-item.full{grid-column:1/-1}.form-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.notice{display:none;padding:10px 12px;border-radius:8px;margin:0 0 14px;font-size:13px;white-space:pre-wrap}.notice.show{display:block}.notice.info{background:#edf3fa;color:#315b89}.notice.error{background:#fff0f0;color:#a33b3b}.notice.success{background:#edf7f1;color:#28734a}
+.login{max-width:480px;margin:60px auto;text-align:center;padding:30px}.login h1{font-size:22px;margin:0 0 8px}.login p{color:var(--muted);margin:0 0 20px}.userline{color:#d9e3ef;font-size:12px}.footer-note{color:var(--muted);font-size:11px;text-align:center;margin-top:18px}
+@media(max-width:760px){.wrap{width:calc(100% - 24px)}header .wrap,.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.form-grid{grid-template-columns:1fr}.form-item.full{grid-column:auto}.top h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">技术知识库 · 数据管理<small>data/catalog.json · GitHub main</small></div><div class="userline" id="userline">未登录</div></div></header>
+<main class="wrap">
+<section id="loginPanel" class="panel login"><h1>文章数据管理后台</h1><p>使用授权的 GitHub 账号登录。编辑结果将提交到网站仓库的 data/catalog.json。</p><button class="btn primary" id="loginBtn">使用 GitHub 登录</button><p class="hint" style="margin-top:14px">仅授权管理员账号可访问；登录会话有效期为 4 小时。</p></section>
+<section id="app" hidden>
+<div class="top"><div><h1>文章目录</h1><p>维护文章标题、链接、分类、类型和发布时间；保存后会触发网站静态页面更新。</p></div><div class="actions"><button class="btn" id="reloadBtn">重新加载</button><button class="btn" id="importBtn">导入 JSON</button><button class="btn" id="exportBtn">导出 JSON</button><button class="btn" id="logoutBtn">退出登录</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>
+<div id="notice" class="notice"></div>
+<div class="stats"><div class="stat"><span>文章总数</span><strong id="totalCount">0</strong></div><div class="stat"><span>分类数量</span><strong id="categoryCount">0</strong></div><div class="stat"><span>文章类型</span><strong id="typeCount">0</strong></div><div class="stat"><span>当前筛选</span><strong id="filteredCount">0</strong></div></div>
+<section class="panel"><div class="toolbar"><input class="field search" id="search" placeholder="搜索标题或 URL"><select id="categoryFilter"><option value="">全部分类</option></select><select id="typeFilter"><option value="">全部类型</option><option value="article">文章</option><option value="download">下载资源</option><option value="external">外部文章</option></select><button class="btn primary" id="addBtn">＋ 新增文章</button></div>
+<div class="hint" style="margin:10px 0 4px">列表按 catalog.json 原始顺序显示。编辑和删除操作只影响当前选择的记录。</div>
+<div class="table-wrap"><table class="table"><thead><tr><th style="width:54px">序号</th><th>标题 / URL</th><th>分类</th><th>类型</th><th>发布时间</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pagination"><button class="btn" id="prevBtn">上一页</button><span id="pageInfo">第 1 页</span><button class="btn" id="nextBtn">下一页</button></div></section>
+<section class="panel editor" id="editor"><h2 id="editorTitle">新增文章</h2><div class="form-grid">
+<div class="form-item full"><label for="fTitle">文章标题 *</label><input class="field" id="fTitle" maxlength="500" placeholder="输入完整文章标题"></div>
+<div class="form-item full"><label for="fUrl">文章 URL *</label><input class="field" id="fUrl" type="url" placeholder="https://blog.csdn.net/..."></div>
+<div class="form-item"><label for="fCategory">分类 *</label><input class="field" id="fCategory" list="categoryOptions" placeholder="例如：ChatBI"><datalist id="categoryOptions"></datalist></div>
+<div class="form-item"><label for="fType">类型 *</label><select id="fType" class="field"><option value="article">文章</option><option value="download">下载资源</option><option value="external">外部文章</option></select></div>
+<div class="form-item full"><label for="fDate">发布时间（北京时间，选填）</label><input class="field" id="fDate" type="datetime-local"><div class="hint">保存时按北京时间 +08:00 写入；留空表示未知。</div></div>
+</div><div class="form-actions"><span class="hint" id="editorHint">原有标题、日期来源标记等其他字段会保留。</span><div class="actions"><button class="btn" id="cancelEdit">取消</button><button class="btn primary" id="saveEntry">保存记录</button></div></div></section>
+<div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><strong>GitHub 提交</strong><div class="hint" id="saveState">当前数据已加载。</div></div><button class="btn primary" id="commitBtn" disabled>保存全部修改到 GitHub</button></div>
+<div class="footer-note">提交会保留 Git 历史。若 catalog.json 在其他地方已更新，系统会阻止覆盖并要求重新加载。</div>
+</section></main>
+<script>
+(() => {
+"use strict";
+const API="https://articles-analytics.alan-chan-chn.workers.dev", PAGE_SIZE=25, $=id=>document.getElementById(id);
+let token=sessionStorage.getItem("catalog_admin_session")||"",catalog=null,sha="",dirty=false,editingIndex=-1,page=1,filtered=[];
+function esc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function notify(message,type="info"){const box=$("notice");box.textContent=message;box.className="notice show "+type;window.scrollTo({top:0,behavior:"smooth"})}
+function setDirty(v){dirty=v;$("commitBtn").disabled=!dirty;$("saveState").textContent=dirty?"有尚未提交的修改。":"当前数据已与 GitHub 保持一致。"}
+async function api(path,options={}){const response=await fetch(API+path,{...options,headers:{"Authorization":"Bearer "+token,...(options.body?{"Content-Type":"application/json"}:{}),...(options.headers||{})}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||("请求失败："+response.status));return data}
+function showLoggedIn(login){$("loginPanel").hidden=true;$("app").hidden=false;$("userline").textContent="已登录："+login}
+function showLoggedOut(){$("loginPanel").hidden=false;$("app").hidden=true;$("userline").textContent="未登录"}
+async function loadCatalog(showMessage=false){const data=await api("/admin-api/catalog");catalog=data.catalog;sha=data.sha;setDirty(false);if(!catalog||!Array.isArray(catalog.articles))throw new Error("catalog.json 数据结构不正确。");render();if(showMessage)notify("已从 GitHub 重新加载最新数据。","success")}
+function categories(){return [...new Set((catalog?.articles||[]).map(x=>x.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-CN"))}
+function renderFilters(){const current=$("categoryFilter").value;$("categoryFilter").innerHTML='<option value="">全部分类</option>'+categories().map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");$("categoryFilter").value=current;$("categoryOptions").innerHTML=categories().map(c=>'<option value="'+esc(c)+'"></option>').join("")}
+function render(){
+if(!catalog)return;renderFilters();const list=catalog.articles,q=$("search").value.trim().toLowerCase(),cat=$("categoryFilter").value,type=$("typeFilter").value;
+filtered=list.map((item,index)=>({item,index})).filter(({item})=>(!q||(item.title+" "+item.url).toLowerCase().includes(q))&&(!cat||item.category===cat)&&(!type||item.type===type));
+$("totalCount").textContent=list.length.toLocaleString();$("categoryCount").textContent=categories().length;$("typeCount").textContent=new Set(list.map(x=>x.type)).size;$("filteredCount").textContent=filtered.length.toLocaleString();
+const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));page=Math.min(page,pages);const start=(page-1)*PAGE_SIZE;
+$("rows").innerHTML=filtered.slice(start,start+PAGE_SIZE).map(({item,index})=>'<tr><td>'+ (index+1) +'</td><td class="title">'+esc(item.title)+'<small><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.url)+'</a></small></td><td><span class="tag">'+esc(item.category)+'</span></td><td>'+({article:"文章",download:"下载资源",external:"外部文章"}[item.type]||esc(item.type))+'</td><td>'+esc(item.published_at||"—")+'</td><td><div class="row-actions"><button class="btn" data-edit="'+index+'">编辑</button><button class="btn danger" data-delete="'+index+'">删除</button></div></td></tr>').join("")||'<tr><td colspan="6" style="text-align:center;color:#718096;padding:28px">没有符合条件的记录</td></tr>';
+$("pageInfo").textContent="第 "+page+" / "+pages+" 页 · 共 "+filtered.length+" 条";$("prevBtn").disabled=page<=1;$("nextBtn").disabled=page>=pages;
+}
+function openEditor(index=-1){editingIndex=index;const item=index>=0?catalog.articles[index]:{title:"",url:"",category:"",type:"article",published_at:null};$("editorTitle").textContent=index>=0?"编辑文章":"新增文章";$("fTitle").value=item.title||"";$("fUrl").value=item.url||"";$("fCategory").value=item.category||"";$("fType").value=item.type||"article";$("fDate").value=item.published_at?String(item.published_at).slice(0,16):"";$("editor").classList.add("open");$("fTitle").focus();$("editor").scrollIntoView({behavior:"smooth",block:"start"})}
+function closeEditor(){$("editor").classList.remove("open");editingIndex=-1}
+function saveEntry(){
+const title=$("fTitle").value.trim(),url=$("fUrl").value.trim(),category=$("fCategory").value.trim(),type=$("fType").value,dateValue=$("fDate").value;
+if(!title||!url||!category)return notify("标题、URL 和分类均为必填项。","error");
+let parsed;try{parsed=new URL(url);if(parsed.protocol!=="https:")throw new Error()}catch{return notify("URL 必须是有效的 HTTPS 链接。","error")}
+const normalized=parsed.origin+parsed.pathname,duplicate=catalog.articles.findIndex((x,i)=>i!==editingIndex&&x.url.replace(/[?#].*$/,"").replace(/\/$/,"")===normalized.replace(/\/$/,""));
+if(duplicate>=0)return notify("该 URL 已存在于第 "+(duplicate+1)+" 条记录。","error");
+const old=editingIndex>=0?catalog.articles[editingIndex]:{},updated={...old,title,url,category,type,published_at:dateValue?dateValue+":00+08:00":null};
+if(editingIndex<0){updated.title_status="manual";updated.date_status=dateValue?"manual":"legacy_unknown";catalog.articles.push(updated)}
+else{if(old.title!==title&&old.title_status)updated.title_status="manual";if(old.published_at!==updated.published_at)updated.date_status=dateValue?"manual":"legacy_unknown";catalog.articles[editingIndex]=updated}
+setDirty(true);closeEditor();page=Math.max(1,Math.ceil(catalog.articles.length/PAGE_SIZE));render();notify("记录已在本页面更新。点击“保存全部修改到 GitHub”后才会正式提交。","success")
+}
+async function commit(){
+if(!dirty)return;if(!confirm("确认将 "+catalog.articles.length+" 条文章目录数据提交到 GitHub main 分支？"))return;
+$("commitBtn").disabled=true;$("commitBtn").textContent="正在提交…";
+try{const result=await api("/admin-api/catalog",{method:"PUT",body:JSON.stringify({catalog,sha})});await loadCatalog(false);notify("提交成功。catalog.json 已更新，网站静态页面将由 GitHub Actions 自动重新生成。"+(result.commit_url?"\n提交记录："+result.commit_url:""),"success")}
+catch(error){notify(error.message,"error");$("commitBtn").disabled=!dirty}
+finally{$("commitBtn").textContent="保存全部修改到 GitHub"}
+}
+function exportJson(){const blob=new Blob([JSON.stringify(catalog,null,2)+"\n"],{type:"application/json;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="catalog.json";a.click();URL.revokeObjectURL(a.href)}
+async function importJson(file){try{const incoming=JSON.parse(await file.text());if(!incoming||incoming.schema_version!==1||!Array.isArray(incoming.articles))throw new Error("JSON 必须包含 schema_version=1 和 articles 数组。");if(!confirm("导入将替换当前页面中的整份目录数据（不会立即提交）。确认继续？"))return;catalog=incoming;setDirty(true);page=1;render();notify("JSON 已导入到编辑区。请检查数据后点击保存提交。","success")}catch(error){notify("导入失败："+error.message,"error")}finally{$("importFile").value=""}}
+$("loginBtn").addEventListener("click",()=>{location.href=API+"/admin-api/login"});
+$("logoutBtn").addEventListener("click",()=>{sessionStorage.removeItem("catalog_admin_session");token="";showLoggedOut()});
+$("reloadBtn").addEventListener("click",async()=>{if(dirty&&!confirm("重新加载会丢弃尚未提交的修改，继续吗？"))return;try{await loadCatalog(true)}catch(e){notify(e.message,"error")}});
+$("addBtn").addEventListener("click",()=>openEditor());$("cancelEdit").addEventListener("click",closeEditor);$("saveEntry").addEventListener("click",saveEntry);$("commitBtn").addEventListener("click",commit);$("exportBtn").addEventListener("click",exportJson);$("importBtn").addEventListener("click",()=>$("importFile").click());$("importFile").addEventListener("change",e=>{if(e.target.files[0])importJson(e.target.files[0])});
+["search","categoryFilter","typeFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",()=>{page=1;render()}));$("prevBtn").addEventListener("click",()=>{page=Math.max(1,page-1);render()});$("nextBtn").addEventListener("click",()=>{page++;render()});
+$("rows").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit)openEditor(Number(edit.dataset.edit));if(del){const index=Number(del.dataset.delete);if(confirm("确定删除这条记录？\n"+catalog.articles[index].title)){catalog.articles.splice(index,1);setDirty(true);render();notify("记录已删除，尚未提交 GitHub。","success")}}});
+const fragment=new URLSearchParams(location.hash.slice(1)),callbackToken=fragment.get("session");
+if(callbackToken){token=callbackToken;sessionStorage.setItem("catalog_admin_session",token);history.replaceState(null,"",location.pathname+location.search)}
+if(token){api("/admin-api/me").then(async me=>{showLoggedIn(me.login);await loadCatalog(false)}).catch(error=>{sessionStorage.removeItem("catalog_admin_session");token="";showLoggedOut();notify(error.message,"error")})}else showLoggedOut();
+})();
+</script></body></html>
