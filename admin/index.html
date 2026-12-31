@@ -245,7 +245,7 @@ async function loadMonitorReport(){
   try{
     const report=await api("/admin-api/link-monitor?day="+encodeURIComponent(day));
     if(!report||!Array.isArray(report.urls))throw new Error("监控报告数据格式不正确。");
-    monitorReport=report;monitorPage=1;const categories=[...new Set(report.urls.map(row=>String(row.category||"").trim()).filter(Boolean))].sort((x,y)=>x.localeCompare(y,"zh-CN"));const categorySelect=$("monitorCategory"),selectedCategory=categorySelect.value;categorySelect.innerHTML='<option value="">全部专题</option>'+categories.map(value=>'<option value="'+esc(value)+'">'+esc(value)+'</option>').join("");if(categories.includes(selectedCategory))categorySelect.value=selectedCategory;renderMonitorSummary(report);renderMonitor();
+    monitorReport=report;monitorPage=1;const categories=[...new Set(report.urls.filter(row=>Number(row.daily_success_target||0)>0).map(row=>String(row.category||"").trim()).filter(Boolean))].sort((x,y)=>x.localeCompare(y,"zh-CN"));const categorySelect=$("monitorCategory"),selectedCategory=categorySelect.value;categorySelect.innerHTML='<option value="">全部需检查专题</option>'+categories.map(value=>'<option value="'+esc(value)+'">'+esc(value)+'</option>').join("");if(categories.includes(selectedCategory))categorySelect.value=selectedCategory;else categorySelect.value="";renderMonitorSummary(report);renderMonitor();
     $("monitorUpdated").textContent="报告日期："+report.day_utc+" UTC · 统计口径："+(report.target_policy||"每日成功检查目标")+" · 数据已加载";
   }catch(error){$("monitorUpdated").textContent="读取失败："+error.message;throw error}
   finally{$("monitorQuery").disabled=false;$("monitorRefresh").disabled=false}
