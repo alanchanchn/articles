@@ -60,6 +60,37 @@ const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));page=Math.min(page,
 $("rows").innerHTML=filtered.slice(start,start+PAGE_SIZE).map(({item,index})=>'<tr><td>'+ (index+1) +'</td><td class="title">'+esc(item.title)+'<small><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.url)+'</a></small></td><td><span class="tag">'+esc(item.category)+'</span></td><td>'+({article:"文章",download:"下载资源",external:"外部文章"}[item.type]||esc(item.type))+'</td><td>'+esc(item.published_at||"—")+'</td><td><div class="row-actions"><button class="btn" data-edit="'+index+'">编辑</button><button class="btn danger" data-delete="'+index+'">删除</button></div></td></tr>').join("")||'<tr><td colspan="6" style="text-align:center;color:#718096;padding:28px">没有符合条件的记录</td></tr>';
 $("pageInfo").textContent="第 "+page+" / "+pages+" 页 · 共 "+filtered.length+" 条";$("prevBtn").disabled=page<=1;$("nextBtn").disabled=page>=pages;
 }
+function ensureTopic(category){
+  if(!catalog.topics)catalog.topics={};
+  if(!catalog.topics[category])catalog.topics[category]={title:category,description:category+" 专题文章与资料目录。",sections:[]};
+}
+function removeUrlFromTopic(topic,url){
+  if(!topic)return;
+  (topic.sections||[]).forEach(section=>{
+    section.article_urls=(section.article_urls||[]).filter(value=>value!==url);
+    (section.catalog_entries||[]).forEach(entry=>{if(entry.before_url===url)delete entry.before_url;if(entry.after_url===url)delete entry.after_url});
+  });
+  if(Array.isArray(topic.cross_category_urls))topic.cross_category_urls=topic.cross_category_urls.filter(value=>value!==url);
+}
+function replaceUrlReferences(oldUrl,newUrl){
+  Object.values(catalog.topics||{}).forEach(topic=>{
+    (topic.sections||[]).forEach(section=>{
+      section.article_urls=(section.article_urls||[]).map(value=>value===oldUrl?newUrl:value);
+      (section.catalog_entries||[]).forEach(entry=>{if(entry.before_url===oldUrl)entry.before_url=newUrl;if(entry.after_url===oldUrl)entry.after_url=newUrl});
+    });
+    if(Array.isArray(topic.cross_category_urls))topic.cross_category_urls=topic.cross_category_urls.map(value=>value===oldUrl?newUrl:value);
+  });
+}
+function removeUrlReferences(url){
+  Object.values(catalog.topics||{}).forEach(topic=>removeUrlFromTopic(topic,url));
+}
+function removeEmptyTopic(category){
+  if(!catalog.articles.some(item=>item.category===category))delete catalog.topics[category];
+}
+function refreshCounts(){
+  const rows=catalog.articles;
+  catalog.counts={total_unique_urls:rows.length,articles:rows.filter(x=>x.type==="article").length,downloads:rows.filter(x=>x.type==="download").length,external:rows.filter(x=>x.type==="external").length};
+}
 function openEditor(index=-1){editingIndex=index;const item=index>=0?catalog.articles[index]:{title:"",url:"",category:"",type:"article",published_at:null};$("editorTitle").textContent=index>=0?"编辑文章":"新增文章";$("fTitle").value=item.title||"";$("fUrl").value=item.url||"";$("fCategory").value=item.category||"";$("fType").value=item.type||"article";$("fDate").value=item.published_at?String(item.published_at).slice(0,16):"";$("editor").classList.add("open");$("fTitle").focus();$("editor").scrollIntoView({behavior:"smooth",block:"start"})}
 function closeEditor(){$("editor").classList.remove("open");editingIndex=-1}
 function saveEntry(){
@@ -68,13 +99,20 @@ if(!title||!url||!category)return notify("标题、URL 和分类均为必填项�
 let parsed;try{parsed=new URL(url);if(parsed.protocol!=="https:")throw new Error()}catch{return notify("URL 必须是有效的 HTTPS 链接。","error")}
 const normalized=parsed.origin+parsed.pathname,duplicate=catalog.articles.findIndex((x,i)=>i!==editingIndex&&x.url.replace(/[?#].*$/,"").replace(/\/$/,"")===normalized.replace(/\/$/,""));
 if(duplicate>=0)return notify("该 URL 已存在于第 "+(duplicate+1)+" 条记录。","error");
-const old=editingIndex>=0?catalog.articles[editingIndex]:{},updated={...old,title,url,category,type,published_at:dateValue?dateValue+":00+08:00":null};
-if(editingIndex<0){updated.title_status="manual";updated.date_status=dateValue?"manual":"legacy_unknown";catalog.articles.push(updated)}
-else{if(old.title!==title&&old.title_status)updated.title_status="manual";if(old.published_at!==updated.published_at)updated.date_status=dateValue?"manual":"legacy_unknown";catalog.articles[editingIndex]=updated}
-setDirty(true);closeEditor();page=Math.max(1,Math.ceil(catalog.articles.length/PAGE_SIZE));render();notify("记录已在本页面更新。点击“保存全部修改到 GitHub”后才会正式提交。","success")
+const old=editingIndex>=0?catalog.articles[editingIndex]:{},oldUrl=old.url,updated={...old,title,url,category,type,published_at:dateValue?dateValue+":00+08:00":null};
+if(editingIndex<0){updated.title_status="manual";updated.date_status=dateValue?"manual":"legacy_unknown";ensureTopic(category);catalog.articles.push(updated)}
+else{
+  if(old.title!==title&&old.title_status)updated.title_status="manual";
+  if(old.published_at!==updated.published_at)updated.date_status=dateValue?"manual":"legacy_unknown";
+  if(oldUrl!==url)replaceUrlReferences(oldUrl,url);
+  if(old.category!==category){removeUrlFromTopic(catalog.topics[old.category],url);ensureTopic(category);}
+  catalog.articles[editingIndex]=updated;
+  if(old.category!==category)removeEmptyTopic(old.category);
+}
+refreshCounts();setDirty(true);closeEditor();page=Math.max(1,Math.ceil(catalog.articles.length/PAGE_SIZE));render();notify("记录已在本页面更新。点击“保存全部修改到 GitHub”后才会正式提交。","success")
 }
 async function commit(){
-if(!dirty)return;if(!confirm("确认将 "+catalog.articles.length+" 条文章目录数据提交到 GitHub main 分支？"))return;
+if(!dirty)return;refreshCounts();if(!confirm("确认将 "+catalog.articles.length+" 条文章目录数据提交到 GitHub main 分支？"))return;
 $("commitBtn").disabled=true;$("commitBtn").textContent="正在提交…";
 try{const result=await api("/admin-api/catalog",{method:"PUT",body:JSON.stringify({catalog,sha})});await loadCatalog(false);notify("提交成功。catalog.json 已更新，网站静态页面将由 GitHub Actions 自动重新生成。"+(result.commit_url?"\n提交记录："+result.commit_url:""),"success")}
 catch(error){notify(error.message,"error");$("commitBtn").disabled=!dirty}
@@ -87,7 +125,7 @@ $("logoutBtn").addEventListener("click",()=>{sessionStorage.removeItem("catalog_
 $("reloadBtn").addEventListener("click",async()=>{if(dirty&&!confirm("重新加载会丢弃尚未提交的修改，继续吗？"))return;try{await loadCatalog(true)}catch(e){notify(e.message,"error")}});
 $("addBtn").addEventListener("click",()=>openEditor());$("cancelEdit").addEventListener("click",closeEditor);$("saveEntry").addEventListener("click",saveEntry);$("commitBtn").addEventListener("click",commit);$("exportBtn").addEventListener("click",exportJson);$("importBtn").addEventListener("click",()=>$("importFile").click());$("importFile").addEventListener("change",e=>{if(e.target.files[0])importJson(e.target.files[0])});
 ["search","categoryFilter","typeFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",()=>{page=1;render()}));$("prevBtn").addEventListener("click",()=>{page=Math.max(1,page-1);render()});$("nextBtn").addEventListener("click",()=>{page++;render()});
-$("rows").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit)openEditor(Number(edit.dataset.edit));if(del){const index=Number(del.dataset.delete);if(confirm("确定删除这条记录？\n"+catalog.articles[index].title)){catalog.articles.splice(index,1);setDirty(true);render();notify("记录已删除，尚未提交 GitHub。","success")}}});
+$("rows").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit)openEditor(Number(edit.dataset.edit));if(del){const index=Number(del.dataset.delete);if(confirm("确定删除这条记录？\n"+catalog.articles[index].title)){const removed=catalog.articles[index];removeUrlReferences(removed.url);catalog.articles.splice(index,1);removeEmptyTopic(removed.category);refreshCounts();setDirty(true);render();notify("记录已删除，尚未提交 GitHub。","success")}}});
 const fragment=new URLSearchParams(location.hash.slice(1)),callbackToken=fragment.get("session");
 if(callbackToken){token=callbackToken;sessionStorage.setItem("catalog_admin_session",token);history.replaceState(null,"",location.pathname+location.search)}
 if(token){api("/admin-api/me").then(async me=>{showLoggedIn(me.login);await loadCatalog(false)}).catch(error=>{sessionStorage.removeItem("catalog_admin_session");token="";showLoggedOut();notify(error.message,"error")})}else showLoggedOut();
