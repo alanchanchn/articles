@@ -233,7 +233,7 @@ for category in categories:
 about_body = (
     '<h1>关于本站</h1>'
     '<p class="intro">技术知识库是一个按技术领域和作者系列整理的文章导航站，帮助读者发现技术文章、项目实践、学习路线与配套资料。</p>'
-    '<section class="section"><h2>收录内容</h2><p>目前索引覆盖 Hadoop、Flink、Kafka、Java、Spring、ChatBI 等技术领域，并提供技术知识地图、专题目录和下载资源入口。文章按原有技术分类归档；作者明确提供系列目录时，优先沿用其篇章和阅读顺序。跨专题收录仅依据已确认的目录关系，不将关键词相似误认为技术依赖。</p></section>'
+    '<section class="section"><h2>收录内容</h2><p>目前索引覆盖 Hadoop、Flink、Kafka、Java、Spring、ChatBI 等技术领域，并提供技术知识地图、专题目录和下载资源入口。文章按原有技术分类归档；作者明确提供系列目录时，优先沿用其篇章和阅读顺序。</p></section>'
     '<section class="section"><h2>内容组织方式</h2><p>网站提供全文检索、专题筛选、阅读路线、知识地图、RSS 订阅和本地阅读记录等功能。</p></section>'
     '<section class="section"><h2>内容更新与来源</h2><p>文章版权归原作者及原发布平台所有；如发现标题、链接或分类错误，可通过 GitHub 仓库反馈。</p><p><a href="https://github.com/alanchanchn/articles" target="_blank" rel="noopener">查看网站源代码与反馈问题 ↗</a>　<a href="https://blog.csdn.net/chenwewi520feng" target="_blank" rel="noopener">原作者 CSDN 博客 ↗</a></p></section>'
     '<p><a href="/articles/">返回技术知识库首页</a></p>'
