@@ -501,9 +501,6 @@ export async function getLinkMonitorReport(env, requestedDay) {
     : utcDay(Date.now());
   const nowMs = Date.parse(day + "T23:59:59.999Z");
 
-  const totalRow = await env.DB.prepare(
-    "SELECT COUNT(*) AS total FROM link_monitor_urls WHERE active = 1"
-  ).first();
   const rowsResult = await env.DB.prepare(
     "SELECT u.url, u.title, u.category, u.published_at, COALESCE(d.success_count, 0) AS success_count, " +
     "COALESCE(d.attempt_count, 0) AS attempt_count, d.last_checked_at, d.last_success_at, " +
@@ -512,6 +509,8 @@ export async function getLinkMonitorReport(env, requestedDay) {
     "WHERE u.active = 1 ORDER BY CASE WHEN datetime(u.published_at) IS NULL THEN 1 ELSE 0 END, datetime(u.published_at) DESC, u.title, u.url"
   ).bind(day).all();
 
+  // 监控报告仅展示在所选统计日期仍有每日检查目标的链接。
+  // 无有效发布日期或检查周期已结束（每日目标为 0）的链接不进入统计和明细。
   const rows = (rowsResult.results || []).map(row => {
     const ageMonths = ageInCalendarMonths(row.published_at, nowMs);
     const target = dailySuccessTarget(row.published_at, nowMs);
@@ -523,8 +522,8 @@ export async function getLinkMonitorReport(env, requestedDay) {
       remaining_successes: Math.max(0, target - successes),
       target_met: successes >= target
     };
-  });
-  const total = Number(totalRow && totalRow.total || 0);
+  }).filter(row => row.daily_success_target > 0);
+  const total = rows.length;
   const completed = rows.filter(row => row.target_met).length;
   const successTotal = rows.reduce((sum, row) => sum + Number(row.success_count || 0), 0);
   const attemptsTotal = rows.reduce((sum, row) => sum + Number(row.attempt_count || 0), 0);
