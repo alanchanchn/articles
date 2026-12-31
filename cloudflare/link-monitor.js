@@ -6,10 +6,10 @@
  * successful result counted toward the daily target.
  */
 const MAX_DAILY_SUCCESSES_PER_URL = 8;
-const CRON_INTERVAL_MINUTES = 1;
+const CRON_INTERVAL_MINUTES = 3;
 const DEFAULT_TASK_CONFIG = Object.freeze({
   enabled: true,
-  requests_per_invocation: 2,
+  requests_per_invocation: 1,
   gap_between_requests_seconds: 30,
   request_timeout_seconds: 10
 });
@@ -100,7 +100,7 @@ async function loadTaskConfig(db) {
     const saved = JSON.parse(row.config_json);
     return {
       enabled: saved.enabled !== false,
-      requests_per_invocation: saved.requests_per_invocation === 1 ? 1 : 2,
+      requests_per_invocation: saved.requests_per_invocation === 2 ? 2 : 1,
       gap_between_requests_seconds: Math.min(30, Math.max(10, Number(saved.gap_between_requests_seconds) || 30)),
       request_timeout_seconds: Math.min(10, Math.max(5, Number(saved.request_timeout_seconds) || 10)),
       updated_at: row.updated_at || null
@@ -124,12 +124,12 @@ export async function getLinkMonitorTaskManagement(env) {
       id: "article-link-monitor",
       name: "文章外链监控",
       enabled: config.enabled,
-      schedule: "* * * * *",
-      schedule_description: "每分钟执行一次；每日统计按北京时间（UTC+8）切分", 
+      schedule: "*/3 * * * *",
+      schedule_description: "每 3 分钟执行一次；每日统计按北京时间（UTC+8）切分", 
       requests_per_invocation: config.requests_per_invocation,
       gap_between_requests_seconds: config.gap_between_requests_seconds,
       request_timeout_seconds: config.request_timeout_seconds,
-      max_requests_per_day: 1440 * config.requests_per_invocation,
+      max_requests_per_day: 480 * config.requests_per_invocation,
       updated_at: config.updated_at
     },
     latest_run: latest,
@@ -569,7 +569,7 @@ export async function getLinkMonitorReport(env, requestedDay) {
   if (!env.DB) throw new Error("缺少 D1 数据库绑定 DB。");
   await ensureSchema(env.DB);
   const taskConfig = await loadTaskConfig(env.DB);
-  const maxDailyRequests = 1440 * taskConfig.requests_per_invocation;
+  const maxDailyRequests = 480 * taskConfig.requests_per_invocation;
   const day = /^\d{4}-\d{2}-\d{2}$/.test(requestedDay || "")
     ? requestedDay
     : beijingDay(Date.now());
