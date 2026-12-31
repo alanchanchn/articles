@@ -263,7 +263,7 @@ function ageInCalendarMonths(publishedAt, nowMs) {
 
 function ageInCalendarDays(publishedAt, nowMs) {
   if (typeof publishedAt !== "string" || !Number.isFinite(Date.parse(publishedAt))) return null;
-  const match = publishedAt.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+  const match = publishedAt.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!match) return null;
   const publishedDate = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
   const today = new Date(nowMs);
