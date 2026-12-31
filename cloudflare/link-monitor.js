@@ -310,6 +310,56 @@ async function selectNextUrl(db, day, now) {
   return candidates[0] || null;
 }
 
+async function getNoCandidateReason(db, day, now) {
+  const result = await db.prepare(
+    "SELECT u.url, u.host, u.published_at, COALESCE(d.success_count, 0) AS success_count, " +
+    "COALESCE(d.attempt_count, 0) AS attempt_count, d.classification, d.next_check_at, " +
+    "h.blocked_until, h.block_reason " +
+    "FROM link_monitor_urls u " +
+    "LEFT JOIN link_monitor_daily d ON d.url = u.url AND d.day_utc = ? " +
+    "LEFT JOIN link_monitor_host_state h ON h.host = u.host " +
+    "WHERE u.active = 1"
+  ).bind(day).all();
+  const nowMs = Date.parse(now);
+  const rows = (result.results || []).filter(item => {
+    const target = dailySuccessTarget(item.published_at, nowMs);
+    return target > 0 &&
+      Number(item.success_count || 0) < target &&
+      !(item.classification === "unavailable" && Number(item.attempt_count || 0) >= 2);
+  });
+  if (!rows.length) return { code: "all_targets_met", message: "所有有效监控链接均已达到当日目标，或已达到停止监控条件。" };
+
+  const blocked = rows.filter(item => item.blocked_until && item.blocked_until > now);
+  const blockedHosts = [...new Map(blocked.map(item => [item.host, {
+    host: item.host, blocked_until: item.blocked_until, block_reason: item.block_reason
+  }])).values()].sort((a, b) => a.blocked_until.localeCompare(b.blocked_until));
+  if (blocked.length === rows.length) {
+    return {
+      code: "all_hosts_blocked",
+      message: "所有未达标链接均因所属域名处于冷却期而暂不可检查。",
+      blocked_url_count: blocked.length,
+      blocked_hosts: blockedHosts,
+      next_retry_at: blockedHosts[0] ? blockedHosts[0].blocked_until : null
+    };
+  }
+  const deferred = rows.filter(item => item.next_check_at && item.next_check_at > now);
+  if (deferred.length === rows.length) {
+    const nextRetryAt = deferred.map(item => item.next_check_at).sort()[0];
+    return {
+      code: "waiting_next_check",
+      message: "未达标链接均未到下一次允许检查时间。",
+      waiting_url_count: deferred.length,
+      next_retry_at: nextRetryAt
+    };
+  }
+  return {
+    code: "no_eligible_urls",
+    message: "当前没有符合检查条件的链接，请检查链接状态和调度条件。",
+    unmet_url_count: rows.length,
+    blocked_url_count: blocked.length
+  };
+}
+
 async function requestOne(item, timeoutSeconds) {
   const started = Date.now();
   let response = null;
@@ -471,16 +521,29 @@ export async function runLinkMonitor(env, loadCatalog, controller) {
     }
 
     const successes = checked.filter(item => item.success).length;
-    await finish("success", checked.length, successes);
+    const noCandidate = checked.length === 0
+      ? await getNoCandidateReason(db, day, iso(Date.now()))
+      : null;
+    const runStatus = checked.length > 0 ? "success" : "waiting";
+    const runReason = noCandidate
+      ? JSON.stringify(noCandidate)
+      : null;
+    await finish(runStatus, checked.length, successes, runReason);
     console.log(JSON.stringify({
       monitor: "article-url",
       day: day,
       checked_this_tick: checked.length,
       max_per_tick: maxRequestsThisRun,
       gap_between_requests_seconds: config.gap_between_requests_seconds,
+      no_candidate_reason: noCandidate,
       results: checked
     }));
-    return { status: "success", checked_count: checked.length, success_count: successes };
+    return {
+      status: runStatus,
+      checked_count: checked.length,
+      success_count: successes,
+      reason: noCandidate
+    };
   } catch (error) {
     await finish("failed", 0, 0, String(error && error.message ? error.message : error).slice(0, 1000));
     throw error;
@@ -523,6 +586,15 @@ export async function getLinkMonitorReport(env, requestedDay) {
       target_met: successes >= target
     };
   }).filter(row => row.daily_success_target > 0);
+  const hostStatesResult = await env.DB.prepare(
+    "SELECT h.host, h.blocked_until, h.block_reason, h.updated_at, COUNT(u.url) AS affected_urls " +
+    "FROM link_monitor_host_state h LEFT JOIN link_monitor_urls u ON u.host = h.host AND u.active = 1 " +
+    "GROUP BY h.host, h.blocked_until, h.block_reason, h.updated_at ORDER BY h.blocked_until DESC"
+  ).all();
+  const hostStates = (hostStatesResult.results || []).map(item => ({
+    ...item,
+    is_blocked: Boolean(item.blocked_until && Date.parse(item.blocked_until) > Date.now())
+  }));
   const total = rows.length;
   const completed = rows.filter(row => row.target_met).length;
   const successTotal = rows.reduce((sum, row) => sum + Number(row.success_count || 0), 0);
@@ -540,6 +612,9 @@ export async function getLinkMonitorReport(env, requestedDay) {
     required_successes: required,
     maximum_scheduled_requests_per_day: maxDailyRequests,
     capacity_feasible: required <= maxDailyRequests,
+    host_states: hostStates,
+    blocked_host_count: hostStates.filter(item => item.is_blocked).length,
+    blocked_url_count: hostStates.filter(item => item.is_blocked).reduce((sum, item) => sum + Number(item.affected_urls || 0), 0),
     urls: rows
   };
 }
