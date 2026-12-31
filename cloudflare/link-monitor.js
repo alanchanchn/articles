@@ -7,11 +7,14 @@
  */
 const MAX_DAILY_SUCCESSES_PER_URL = 8;
 const CRON_INTERVAL_MINUTES = 1;
-const REQUESTS_PER_INVOCATION = 2;
-const GAP_BETWEEN_REQUESTS_MS = 30000;
+const DEFAULT_TASK_CONFIG = Object.freeze({
+  enabled: true,
+  requests_per_invocation: 2,
+  gap_between_requests_seconds: 30,
+  request_timeout_seconds: 10
+});
 const LOCK_LEASE_MS = 58000;
-const MAX_DAILY_REQUESTS = (24 * 60 / CRON_INTERVAL_MINUTES) * REQUESTS_PER_INVOCATION;
-const REQUEST_TIMEOUT_MS = 10000;
+const MAX_DAILY_REQUESTS = (24 * 60 / CRON_INTERVAL_MINUTES) * DEFAULT_TASK_CONFIG.requests_per_invocation;
 const USER_AGENT = "ArticlesLinkMonitor/1.0 (+https://alanchanchn.github.io/articles/)";
 
 function utcDay(value) {
@@ -64,6 +67,9 @@ async function ensureSchema(db) {
     "CREATE TABLE IF NOT EXISTS link_monitor_host_state (host TEXT PRIMARY KEY, blocked_until TEXT, block_reason TEXT, updated_at TEXT NOT NULL)",
     "CREATE TABLE IF NOT EXISTS link_monitor_lock (lock_key TEXT PRIMARY KEY, owner TEXT NOT NULL, locked_until TEXT NOT NULL)",
     "CREATE TABLE IF NOT EXISTS link_monitor_events (id INTEGER PRIMARY KEY AUTOINCREMENT, day_utc TEXT NOT NULL, checked_at TEXT NOT NULL, url TEXT NOT NULL, http_status INTEGER, success INTEGER NOT NULL, classification TEXT NOT NULL, elapsed_ms INTEGER NOT NULL, error TEXT)",
+    "CREATE TABLE IF NOT EXISTS link_monitor_task_config (config_key TEXT PRIMARY KEY, config_json TEXT NOT NULL, updated_at TEXT NOT NULL, updated_by TEXT NOT NULL)",
+    "CREATE TABLE IF NOT EXISTS link_monitor_task_runs (id INTEGER PRIMARY KEY AUTOINCREMENT, started_at TEXT NOT NULL, finished_at TEXT, status TEXT NOT NULL, trigger_type TEXT NOT NULL, checked_count INTEGER NOT NULL DEFAULT 0, success_count INTEGER NOT NULL DEFAULT 0, error TEXT)",
+    "CREATE INDEX IF NOT EXISTS idx_link_monitor_task_runs_started ON link_monitor_task_runs(started_at DESC)",
     "CREATE INDEX IF NOT EXISTS idx_link_monitor_daily_day_success ON link_monitor_daily(day_utc, success_count)",
     "CREATE INDEX IF NOT EXISTS idx_link_monitor_events_day_checked ON link_monitor_events(day_utc, checked_at)"
   ];
@@ -72,6 +78,76 @@ async function ensureSchema(db) {
   if (!(columns.results || []).some(column => column.name === "published_at")) {
     await db.prepare("ALTER TABLE link_monitor_urls ADD COLUMN published_at TEXT").run();
   }
+}
+
+async function loadTaskConfig(db) {
+  const row = await db.prepare(
+    "SELECT config_json FROM link_monitor_task_config WHERE config_key = ?"
+  ).bind("link-monitor").first();
+  if (!row) return { ...DEFAULT_TASK_CONFIG };
+  try {
+    const saved = JSON.parse(row.config_json);
+    return {
+      enabled: saved.enabled !== false,
+      requests_per_invocation: saved.requests_per_invocation === 1 ? 1 : 2,
+      gap_between_requests_seconds: Math.min(30, Math.max(10, Number(saved.gap_between_requests_seconds) || 30)),
+      request_timeout_seconds: Math.min(10, Math.max(5, Number(saved.request_timeout_seconds) || 10))
+    };
+  } catch {
+    return { ...DEFAULT_TASK_CONFIG };
+  }
+}
+
+export async function getLinkMonitorTaskManagement(env) {
+  if (!env.DB) throw new Error("缺少 D1 数据库绑定 DB。");
+  await ensureSchema(env.DB);
+  const config = await loadTaskConfig(env.DB);
+  const runs = await env.DB.prepare(
+    "SELECT id, started_at, finished_at, status, trigger_type, checked_count, success_count, error " +
+    "FROM link_monitor_task_runs ORDER BY id DESC LIMIT 100"
+  ).all();
+  const latest = (runs.results || [])[0] || null;
+  return {
+    task: {
+      id: "article-link-monitor",
+      name: "文章外链监控",
+      enabled: config.enabled,
+      schedule: "* * * * *",
+      schedule_description: "每分钟执行一次（UTC）",
+      requests_per_invocation: config.requests_per_invocation,
+      gap_between_requests_seconds: config.gap_between_requests_seconds,
+      request_timeout_seconds: config.request_timeout_seconds,
+      max_requests_per_day: 1440 * config.requests_per_invocation,
+      updated_at: null
+    },
+    latest_run: latest,
+    runs: runs.results || []
+  };
+}
+
+export async function updateLinkMonitorTaskConfig(env, input, updatedBy) {
+  if (!env.DB) throw new Error("缺少 D1 数据库绑定 DB。");
+  await ensureSchema(env.DB);
+  if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("任务配置格式错误。");
+  if (typeof input.enabled !== "boolean") throw new Error("启用状态必须是布尔值。");
+  if (![1, 2].includes(Number(input.requests_per_invocation))) throw new Error("每次执行请求数只能设置为 1 或 2。");
+  const gap = Number(input.gap_between_requests_seconds);
+  const timeout = Number(input.request_timeout_seconds);
+  if (!Number.isInteger(gap) || gap < 10 || gap > 30) throw new Error("请求间隔必须为 10–30 秒的整数。");
+  if (!Number.isInteger(timeout) || timeout < 5 || timeout > 10) throw new Error("单次请求超时必须为 5–10 秒的整数。");
+  if (Number(input.requests_per_invocation) * timeout + (Number(input.requests_per_invocation) - 1) * gap > 55)
+    throw new Error("当前请求数、超时时间和间隔可能超过调度锁的安全窗口，请降低参数。");
+  const config = {
+    enabled: input.enabled,
+    requests_per_invocation: Number(input.requests_per_invocation),
+    gap_between_requests_seconds: gap,
+    request_timeout_seconds: timeout
+  };
+  await env.DB.prepare(
+    "INSERT INTO link_monitor_task_config (config_key, config_json, updated_at, updated_by) VALUES (?, ?, ?, ?) " +
+    "ON CONFLICT(config_key) DO UPDATE SET config_json = excluded.config_json, updated_at = excluded.updated_at, updated_by = excluded.updated_by"
+  ).bind("link-monitor", JSON.stringify(config), iso(Date.now()), String(updatedBy || "admin").slice(0, 100)).run();
+  return config;
 }
 
 async function syncUrlsOncePerDay(env, loadCatalog, day) {
@@ -217,7 +293,7 @@ async function selectNextUrl(db, day, now) {
   return candidates[0] || null;
 }
 
-async function requestOne(item) {
+async function requestOne(item, timeoutSeconds) {
   const started = Date.now();
   let response = null;
   let error = null;
@@ -225,7 +301,7 @@ async function requestOne(item) {
     response = await fetch(item.url, {
       method: "GET",
       redirect: "follow",
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutSeconds * 1000),
       headers: {
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml",
@@ -311,6 +387,24 @@ export async function runLinkMonitor(env, loadCatalog, controller) {
   if (!env.DB) throw new Error("缺少 D1 数据库绑定 DB。");
   const db = env.DB;
   await ensureSchema(db);
+  const config = await loadTaskConfig(db);
+  const triggerType = controller && controller.manual ? "manual" : "scheduled";
+  const startedAt = iso(Date.now());
+  const runInsert = await db.prepare(
+    "INSERT INTO link_monitor_task_runs (started_at, status, trigger_type) VALUES (?, 'running', ?)"
+  ).bind(startedAt, triggerType).run();
+  const runId = runInsert.meta && runInsert.meta.last_row_id;
+
+  async function finish(status, checkedCount = 0, successCount = 0, error = null) {
+    if (runId) await db.prepare(
+      "UPDATE link_monitor_task_runs SET finished_at = ?, status = ?, checked_count = ?, success_count = ?, error = ? WHERE id = ?"
+    ).bind(iso(Date.now()), status, checkedCount, successCount, error, runId).run();
+  }
+
+  if (!config.enabled) {
+    await finish("paused");
+    return { status: "paused", checked_count: 0, success_count: 0 };
+  }
 
   const lockOwner = crypto.randomUUID();
   const lockNow = iso(Date.now());
@@ -325,8 +419,9 @@ export async function runLinkMonitor(env, loadCatalog, controller) {
   ).bind("global").first();
 
   if (!lock || lock.owner !== lockOwner) {
-    console.log("Article link monitor: previous scheduled invocation still holds the lock; skipping this tick.");
-    return;
+    await finish("skipped");
+    console.log("Article link monitor: previous invocation still holds the lock; skipping this tick.");
+    return { status: "skipped", checked_count: 0, success_count: 0 };
   }
 
   try {
@@ -335,12 +430,12 @@ export async function runLinkMonitor(env, loadCatalog, controller) {
     await syncUrlsOncePerDay(env, loadCatalog, day);
 
     const checked = [];
-    for (let index = 0; index < REQUESTS_PER_INVOCATION; index++) {
+    for (let index = 0; index < config.requests_per_invocation; index++) {
       const now = iso(Date.now());
       const item = await selectNextUrl(db, day, now);
       if (!item) break;
 
-      const result = await requestOne(item);
+      const result = await requestOne(item, config.request_timeout_seconds);
       await persistResult(db, day, item, result);
       checked.push({
         url: item.url,
@@ -352,19 +447,25 @@ export async function runLinkMonitor(env, loadCatalog, controller) {
       });
 
       if (result.hostBlockedUntil) break;
-      if (index + 1 < REQUESTS_PER_INVOCATION) {
-        await new Promise(resolve => setTimeout(resolve, GAP_BETWEEN_REQUESTS_MS));
+      if (index + 1 < config.requests_per_invocation) {
+        await new Promise(resolve => setTimeout(resolve, config.gap_between_requests_seconds * 1000));
       }
     }
 
+    const successes = checked.filter(item => item.success).length;
+    await finish("success", checked.length, successes);
     console.log(JSON.stringify({
       monitor: "article-url",
       day: day,
       checked_this_tick: checked.length,
-      max_per_tick: REQUESTS_PER_INVOCATION,
-      gap_between_requests_seconds: GAP_BETWEEN_REQUESTS_MS / 1000,
+      max_per_tick: config.requests_per_invocation,
+      gap_between_requests_seconds: config.gap_between_requests_seconds,
       results: checked
     }));
+    return { status: "success", checked_count: checked.length, success_count: successes };
+  } catch (error) {
+    await finish("failed", 0, 0, String(error && error.message ? error.message : error).slice(0, 1000));
+    throw error;
   } finally {
     await db.prepare(
       "DELETE FROM link_monitor_lock WHERE lock_key = ? AND owner = ?"
