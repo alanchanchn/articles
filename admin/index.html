@@ -236,7 +236,7 @@ function renderMonitorSummary(report){
     if(!buckets.has(key))buckets.set(key,{label,count:0,required:0});
     const b=buckets.get(key);b.count++;b.required+=Number(row.daily_success_target||0);
   });
-  $("monitorBuckets").innerHTML=[...buckets.values()].sort((a,b)=>b.required-a.required).map(b=>'<span class="tag">'+esc(b.label)+'：'+b.count+' 条 · '+b.required+' 次/日</span>').join("")||'<span class="hint">暂无数据</span>';
+  $("monitorBuckets").innerHTML=[...buckets.values()].sort((a,b)=>Number(b.label.match(/^(\\d+) 次\\/日/)?.[1]||0)-Number(a.label.match(/^(\\d+) 次\\/日/)?.[1]||0)||b.count-a.count).map(b=>'<span class="tag">'+esc(b.label)+'：'+b.count+' 条 · '+b.required+' 次/日</span>').join("")||'<span class="hint">暂无数据</span>';
 }
 async function loadMonitorReport(){
   const day=$("monitorDay").value||new Date().toISOString().slice(0,10);
