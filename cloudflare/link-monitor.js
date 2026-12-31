@@ -82,19 +82,20 @@ async function ensureSchema(db) {
 
 async function loadTaskConfig(db) {
   const row = await db.prepare(
-    "SELECT config_json FROM link_monitor_task_config WHERE config_key = ?"
+    "SELECT config_json, updated_at FROM link_monitor_task_config WHERE config_key = ?"
   ).bind("link-monitor").first();
-  if (!row) return { ...DEFAULT_TASK_CONFIG };
+  if (!row) return { ...DEFAULT_TASK_CONFIG, updated_at: null };
   try {
     const saved = JSON.parse(row.config_json);
     return {
       enabled: saved.enabled !== false,
       requests_per_invocation: saved.requests_per_invocation === 1 ? 1 : 2,
       gap_between_requests_seconds: Math.min(30, Math.max(10, Number(saved.gap_between_requests_seconds) || 30)),
-      request_timeout_seconds: Math.min(10, Math.max(5, Number(saved.request_timeout_seconds) || 10))
+      request_timeout_seconds: Math.min(10, Math.max(5, Number(saved.request_timeout_seconds) || 10)),
+      updated_at: row.updated_at || null
     };
   } catch {
-    return { ...DEFAULT_TASK_CONFIG };
+    return { ...DEFAULT_TASK_CONFIG, updated_at: row.updated_at || null };
   }
 }
 
@@ -118,7 +119,7 @@ export async function getLinkMonitorTaskManagement(env) {
       gap_between_requests_seconds: config.gap_between_requests_seconds,
       request_timeout_seconds: config.request_timeout_seconds,
       max_requests_per_day: 1440 * config.requests_per_invocation,
-      updated_at: null
+      updated_at: config.updated_at
     },
     latest_run: latest,
     runs: runs.results || []
@@ -476,6 +477,8 @@ export async function runLinkMonitor(env, loadCatalog, controller) {
 export async function getLinkMonitorReport(env, requestedDay) {
   if (!env.DB) throw new Error("缺少 D1 数据库绑定 DB。");
   await ensureSchema(env.DB);
+  const taskConfig = await loadTaskConfig(env.DB);
+  const maxDailyRequests = 1440 * taskConfig.requests_per_invocation;
   const day = /^\d{4}-\d{2}-\d{2}$/.test(requestedDay || "")
     ? requestedDay
     : utcDay(Date.now());
@@ -519,8 +522,8 @@ export async function getLinkMonitorReport(env, requestedDay) {
     total_successes: successTotal,
     total_attempts: attemptsTotal,
     required_successes: required,
-    maximum_scheduled_requests_per_day: MAX_DAILY_REQUESTS,
-    capacity_feasible: required <= MAX_DAILY_REQUESTS,
+    maximum_scheduled_requests_per_day: maxDailyRequests,
+    capacity_feasible: required <= maxDailyRequests,
     urls: rows
   };
 }
