@@ -17,6 +17,9 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 
 .nav-tabs{display:flex;gap:8px;margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}.nav-tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:9px 16px}.nav-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
 .monitor-toolbar{display:grid;grid-template-columns:180px minmax(220px,1fr) 180px auto;gap:9px;align-items:center}.monitor-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0}.monitor-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.monitor-stat span{display:block;color:var(--muted);font-size:12px}.monitor-stat strong{display:block;font-size:21px;margin-top:3px;font-variant-numeric:tabular-nums}.monitor-status{display:inline-block;border-radius:12px;padding:2px 8px;font-size:11px;white-space:nowrap;background:#edf3fa;color:#49627f}.monitor-status.ok{background:#edf7f1;color:#28734a}.monitor-status.bad{background:#fff0f0;color:#a33b3b}.monitor-status.wait{background:#fff7e8;color:#8a641f}.monitor-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.monitor-summary .tag{font-size:12px;padding:5px 9px}.monitor-table{min-width:1500px}.monitor-table td:first-child{min-width:260px;max-width:340px}.monitor-table a{overflow-wrap:anywhere}.monitor-error{color:var(--red);font-size:11px;max-width:280px;overflow-wrap:anywhere}.monitor-pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 0 0;color:var(--muted);font-size:12px}
+.task-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.task-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}.task-stat span{display:block;color:var(--muted);font-size:12px}.task-stat strong{display:block;font-size:19px;margin-top:4px}.task-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.task-form .form-item label{display:block;font-size:12px;color:#52647a;margin-bottom:5px}.task-toggle{display:flex;align-items:center;gap:9px;padding:10px 0}.task-toggle input{width:18px;height:18px}.task-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:15px}.task-table{min-width:900px}.task-table td{font-size:12px}.task-state{display:inline-block;border-radius:12px;padding:2px 8px;background:#edf3fa;color:#49627f;white-space:nowrap}.task-state.success{background:#edf7f1;color:#28734a}.task-state.failed{background:#fff0f0;color:#a33b3b}.task-state.paused{background:#fff7e8;color:#8a641f}
+@media(max-width:1000px){.task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.task-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.task-form{grid-template-columns:1fr}.task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.monitor-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.monitor-toolbar{grid-template-columns:1fr 1fr}.monitor-toolbar .monitor-search{grid-column:1/-1}}
 @media(max-width:600px){.monitor-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-tabs{position:sticky;top:0;background:var(--bg);z-index:5}}
 
@@ -28,7 +31,7 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 <section id="loginPanel" class="panel login"><h1>文章数据管理后台</h1><p>使用授权的 GitHub 账号登录。编辑结果将提交到网站仓库的 data/catalog.json。</p><button class="btn primary" id="loginBtn">使用 GitHub 登录</button><p class="hint" style="margin-top:14px">仅授权管理员账号可访问；登录会话有效期为 4 小时。</p></section>
 <section id="app" hidden>
 <div class="top"><div><h1>文章数据管理</h1><p>维护文章标题、链接、分类、类型和发布时间；保存后会触发网站静态页面更新。</p></div><div class="actions"><button class="btn" id="reloadBtn">重新加载</button><button class="btn" id="importBtn">导入 JSON</button><button class="btn" id="exportBtn">导出 JSON</button><button class="btn" id="logoutBtn">退出登录</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>
-<div class="nav-tabs"><button class="nav-tab active" id="catalogTab" type="button">文章管理</button><button class="nav-tab" id="monitorTab" type="button">链接监控</button></div>
+<div class="nav-tabs"><button class="nav-tab active" id="catalogTab" type="button">文章管理</button><button class="nav-tab" id="monitorTab" type="button">链接监控</button><button class="nav-tab" id="tasksTab" type="button">任务管理</button></div>
 <div id="notice" class="notice"></div>
 <div id="catalogView">
 <div class="stats"><div class="stat"><span>文章总数</span><strong id="totalCount">0</strong></div><div class="stat"><span>分类数量</span><strong id="categoryCount">0</strong></div><div class="stat"><span>文章类型</span><strong id="typeCount">0</strong></div><div class="stat"><span>当前筛选</span><strong id="filteredCount">0</strong></div></div>
@@ -77,6 +80,31 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
   <div class="table-wrap"><table class="table monitor-table"><thead><tr><th>文章 / URL</th><th>发布日期</th><th>文章年龄</th><th>每日目标</th><th>今日成功</th><th>剩余次数</th><th>最近状态</th><th>检查分类</th><th>最近检查时间</th><th>最近成功时间</th><th>下次检查时间</th><th>错误信息</th><th>目标</th></tr></thead><tbody id="monitorRows"><tr><td colspan="13" style="text-align:center;color:#718096;padding:28px">请先查询监控报告</td></tr></tbody></table></div>
   <div class="monitor-pagination"><button class="btn" id="monitorPrev">上一页</button><span id="monitorPageInfo">第 1 页</span><button class="btn" id="monitorNext">下一页</button></div>
 </section>
+<section id="tasksView" hidden>
+  <div class="top"><div><h1>定时任务管理</h1><p>管理文章外链监控任务的运行参数、执行状态和历史记录。Cron 调度表达式由 Worker 部署配置维护。</p></div><div class="actions"><button class="btn" id="tasksRefresh">刷新任务</button></div></div>
+  <div class="task-grid">
+    <div class="task-stat"><span>任务状态</span><strong id="taskEnabled">—</strong></div>
+    <div class="task-stat"><span>调度频率</span><strong id="taskSchedule">—</strong></div>
+    <div class="task-stat"><span>每次最多请求</span><strong id="taskMaxPerRun">—</strong></div>
+    <div class="task-stat"><span>预计每日请求上限</span><strong id="taskDailyCapacity">—</strong></div>
+  </div>
+  <section class="panel">
+    <strong>任务配置 · 文章外链监控</strong>
+    <p class="hint">配置保存到 Cloudflare D1，由 Worker 在下一次调度时读取。每次最多 2 个链接，且按顺序请求；参数范围受安全执行窗口限制。</p>
+    <div class="task-form">
+      <div class="form-item"><label>任务开关</label><label class="task-toggle"><input type="checkbox" id="taskEnabledInput">启用自动监控</label></div>
+      <div class="form-item"><label for="taskRequests">每次执行请求数</label><select class="field" id="taskRequests"><option value="1">1 个</option><option value="2">2 个</option></select></div>
+      <div class="form-item"><label for="taskGap">请求间隔（秒）</label><select class="field" id="taskGap"><option value="10">10 秒</option><option value="15">15 秒</option><option value="20">20 秒</option><option value="25">25 秒</option><option value="30">30 秒</option></select></div>
+      <div class="form-item"><label for="taskTimeout">单次请求超时（秒）</label><select class="field" id="taskTimeout"><option value="5">5 秒</option><option value="6">6 秒</option><option value="7">7 秒</option><option value="8">8 秒</option><option value="9">9 秒</option><option value="10">10 秒</option></select></div>
+    </div>
+    <div class="hint" id="taskConfigHint">默认配置：启用，每次最多 2 个链接，间隔 30 秒，超时 10 秒。</div>
+    <div class="task-actions"><button class="btn primary" id="taskSave">保存任务配置</button><button class="btn" id="taskRun">立即执行一次</button><span class="hint" id="taskRunHint">手动执行同样受任务开关和执行锁约束。</span></div>
+  </section>
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>最近执行记录</strong><span class="hint" id="taskHistoryCount">最多保留最近 100 次执行</span></div>
+    <div class="table-wrap" style="margin-top:10px"><table class="table task-table"><thead><tr><th>执行编号</th><th>触发方式</th><th>开始时间（UTC）</th><th>结束时间（UTC）</th><th>执行状态</th><th>检查链接数</th><th>成功数</th><th>错误信息</th></tr></thead><tbody id="taskRuns"><tr><td colspan="8" style="text-align:center;color:#718096;padding:24px">正在加载任务记录…</td></tr></tbody></table></div>
+  </section>
+  <section class="panel"><strong>调度说明</strong><p class="hint" style="margin-bottom:0">Worker Cron 仍按每分钟触发；本页面可修改任务启停、每次请求数量、请求间隔和超时时间。Cron 表达式、Worker 绑定和部署级设置仍由 wrangler.toml 管理，不在浏览器中直接修改。</p></section>
 </section>
 </section></main>
 <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
@@ -166,10 +194,67 @@ async function loadMonitorReport(){
   }catch(error){$("monitorUpdated").textContent="读取失败："+error.message;throw error}
   finally{$("monitorQuery").disabled=false;$("monitorRefresh").disabled=false}
 }
+let taskManagement=null;
+function taskStateLabel(status){
+  const labels={success:"成功",failed:"失败",running:"执行中",skipped:"跳过（执行锁占用）",paused:"已暂停"};
+  return labels[status]||status||"—";
+}
+function taskTime(value){if(!value)return "—";return String(value).replace("T"," ").replace(/\.\d{3}Z$/,"").replace(/Z$/," UTC")}
+function renderTaskManagement(data){
+  taskManagement=data;const task=data.task||{};
+  $("taskEnabled").textContent=task.enabled?"运行中":"已暂停";
+  $("taskSchedule").textContent=task.schedule_description||"—";
+  $("taskMaxPerRun").textContent=(task.requests_per_invocation||0)+" 个";
+  $("taskDailyCapacity").textContent=Number(task.max_requests_per_day||0).toLocaleString()+" 次";
+  $("taskEnabledInput").checked=!!task.enabled;
+  $("taskRequests").value=String(task.requests_per_invocation||2);
+  $("taskGap").value=String(task.gap_between_requests_seconds||30);
+  $("taskTimeout").value=String(task.request_timeout_seconds||10);
+  $("taskConfigHint").textContent="当前配置："+(task.enabled?"已启用":"已暂停")+"；每分钟最多 "+task.requests_per_invocation+" 个链接；请求间隔 "+task.gap_between_requests_seconds+" 秒；单次超时 "+task.request_timeout_seconds+" 秒。";
+  const runs=Array.isArray(data.runs)?data.runs:[];
+  $("taskHistoryCount").textContent="最近 "+runs.length+" 次执行记录（最多保留 100 次）";
+  $("taskRuns").innerHTML=runs.map(run=>{
+    const state=run.status==="success"?"success":run.status==="failed"?"failed":run.status==="paused"?"paused":"";
+    return '<tr><td>#'+esc(run.id)+'</td><td>'+(run.trigger_type==="manual"?"手动":"定时")+'</td><td>'+esc(taskTime(run.started_at))+'</td><td>'+esc(taskTime(run.finished_at))+'</td><td><span class="task-state '+state+'">'+esc(taskStateLabel(run.status))+'</span></td><td>'+esc(run.checked_count||0)+'</td><td>'+esc(run.success_count||0)+'</td><td><div class="monitor-error">'+esc(run.error||"—")+'</div></td></tr>';
+  }).join("")||'<tr><td colspan="8" style="text-align:center;color:#718096;padding:24px">暂无执行记录</td></tr>';
+}
+async function loadTaskManagement(){
+  $("tasksRefresh").disabled=true;
+  try{const data=await api("/admin-api/tasks");renderTaskManagement(data)}
+  finally{$("tasksRefresh").disabled=false}
+}
+async function saveTaskManagement(){
+  const config={
+    enabled:$("taskEnabledInput").checked,
+    requests_per_invocation:Number($("taskRequests").value),
+    gap_between_requests_seconds:Number($("taskGap").value),
+    request_timeout_seconds:Number($("taskTimeout").value)
+  };
+  $("taskSave").disabled=true;$("taskSave").textContent="保存中…";
+  try{
+    await api("/admin-api/tasks/config",{method:"PUT",body:JSON.stringify({config})});
+    await loadTaskManagement();notify("任务配置已保存，将从下一次调度开始生效。","success");
+  }catch(error){notify("保存任务配置失败："+error.message,"error")}
+  finally{$("taskSave").disabled=false;$("taskSave").textContent="保存任务配置"}
+}
+async function runTaskNow(){
+  if(!confirm("确认立即执行一次文章外链监控？本次最多检查 "+$("taskRequests").value+" 个链接。"))return;
+  $("taskRun").disabled=true;$("taskRun").textContent="正在执行…";$("taskRunHint").textContent="任务执行中，请稍候…";
+  try{
+    const result=await api("/admin-api/tasks/run",{method:"POST",body:JSON.stringify({})});
+    await loadTaskManagement();
+    const run=result.result||{};
+    $("taskRunHint").textContent="执行结果："+taskStateLabel(run.status)+"；检查 "+(run.checked_count||0)+" 个链接，成功 "+(run.success_count||0)+" 个。";
+    notify("手动执行已结束："+taskStateLabel(run.status)+"。","success");
+  }catch(error){$("taskRunHint").textContent="执行失败："+error.message;notify("手动执行失败："+error.message,"error")}
+  finally{$("taskRun").disabled=false;$("taskRun").textContent="立即执行一次"}
+}
 function switchAdminTab(tab){
-  const monitor=tab==="monitor";$("catalogView").hidden=monitor;$("monitorView").hidden=!monitor;
-  $("catalogTab").classList.toggle("active",!monitor);$("monitorTab").classList.toggle("active",monitor);
+  const monitor=tab==="monitor",tasks=tab==="tasks";
+  $("catalogView").hidden=monitor||tasks;$("monitorView").hidden=!monitor;$("tasksView").hidden=!tasks;
+  $("catalogTab").classList.toggle("active",!monitor&&!tasks);$("monitorTab").classList.toggle("active",monitor);$("tasksTab").classList.toggle("active",tasks);
   if(monitor&&!monitorReport)loadMonitorReport().catch(error=>notify("链接监控报告加载失败："+error.message,"error"));
+  if(tasks)loadTaskManagement().catch(error=>notify("任务管理加载失败："+error.message,"error"));
 }
 
 function ensureTopic(category){
@@ -243,6 +328,10 @@ $("rows").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"
 
 $("catalogTab").addEventListener("click",()=>switchAdminTab("catalog"));
 $("monitorTab").addEventListener("click",()=>switchAdminTab("monitor"));
+$("tasksTab").addEventListener("click",()=>switchAdminTab("tasks"));
+$("tasksRefresh").addEventListener("click",()=>loadTaskManagement().catch(error=>notify("任务管理刷新失败："+error.message,"error")));
+$("taskSave").addEventListener("click",saveTaskManagement);
+$("taskRun").addEventListener("click",runTaskNow);
 $("monitorQuery").addEventListener("click",()=>loadMonitorReport().catch(error=>notify("链接监控报告加载失败："+error.message,"error")));
 $("monitorRefresh").addEventListener("click",()=>loadMonitorReport().catch(error=>notify("链接监控报告刷新失败："+error.message,"error")));
 $("monitorSearch").addEventListener("input",()=>{monitorPage=1;renderMonitor()});
