@@ -1,14 +1,17 @@
 /**
- * Low-frequency, persistent ChatBI URL monitor.
+ * Low-frequency, persistent whole-site article URL monitor.
  *
- * One URL is requested per five-minute Cron invocation. Requests are never
- * parallelized or retried in the same invocation. HTTP 2xx is the only
+ * At most two URLs are requested sequentially per one-minute Cron invocation,
+ * with a 30-second gap. Requests are never parallelized or retried in the same invocation. HTTP 2xx is the only
  * successful result counted toward the daily target.
  */
 const TARGET_SUCCESSES_PER_URL_PER_DAY = 5;
-const CRON_INTERVAL_MINUTES = 5;
-const MAX_DAILY_REQUESTS = (24 * 60) / CRON_INTERVAL_MINUTES;
-const REQUEST_TIMEOUT_MS = 15000;
+const CRON_INTERVAL_MINUTES = 1;
+const REQUESTS_PER_INVOCATION = 2;
+const GAP_BETWEEN_REQUESTS_MS = 30000;
+const LOCK_LEASE_MS = 58000;
+const MAX_DAILY_REQUESTS = (24 * 60 / CRON_INTERVAL_MINUTES) * REQUESTS_PER_INVOCATION;
+const REQUEST_TIMEOUT_MS = 10000;
 const USER_AGENT = "ArticlesLinkMonitor/1.0 (+https://alanchanchn.github.io/articles/)";
 
 function utcDay(value) {
@@ -30,7 +33,7 @@ function allowedArticleUrl(value) {
         !/^\/article\/details\/\d+\/?$/.test(url.pathname)) return null;
     return {
       url: url.origin + url.pathname,
-      host: host
+      host: "csdn.net"
     };
   } catch {
     return null;
@@ -43,6 +46,7 @@ async function ensureSchema(db) {
     "CREATE TABLE IF NOT EXISTS link_monitor_urls (url TEXT PRIMARY KEY, host TEXT NOT NULL, title TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL)",
     "CREATE TABLE IF NOT EXISTS link_monitor_daily (day_utc TEXT NOT NULL, url TEXT NOT NULL, success_count INTEGER NOT NULL DEFAULT 0, attempt_count INTEGER NOT NULL DEFAULT 0, last_checked_at TEXT, last_success_at TEXT, last_status INTEGER, classification TEXT, last_error TEXT, next_check_at TEXT, PRIMARY KEY(day_utc, url))",
     "CREATE TABLE IF NOT EXISTS link_monitor_host_state (host TEXT PRIMARY KEY, blocked_until TEXT, block_reason TEXT, updated_at TEXT NOT NULL)",
+    "CREATE TABLE IF NOT EXISTS link_monitor_lock (lock_key TEXT PRIMARY KEY, owner TEXT NOT NULL, locked_until TEXT NOT NULL)",
     "CREATE TABLE IF NOT EXISTS link_monitor_events (id INTEGER PRIMARY KEY AUTOINCREMENT, day_utc TEXT NOT NULL, checked_at TEXT NOT NULL, url TEXT NOT NULL, http_status INTEGER, success INTEGER NOT NULL, classification TEXT NOT NULL, elapsed_ms INTEGER NOT NULL, error TEXT)",
     "CREATE INDEX IF NOT EXISTS idx_link_monitor_daily_day_success ON link_monitor_daily(day_utc, success_count)",
     "CREATE INDEX IF NOT EXISTS idx_link_monitor_events_day_checked ON link_monitor_events(day_utc, checked_at)"
@@ -54,7 +58,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
   const db = env.DB;
   const meta = await db.prepare(
     "SELECT value FROM link_monitor_meta WHERE key = ?"
-  ).bind("catalog_sync_day").first();
+  ).bind("catalog_sync_day_all_articles_v1").first();
 
   if (meta && meta.value === day) return;
 
@@ -65,7 +69,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
   const records = [];
   const seen = new Set();
   for (const article of articles) {
-    if (!article || article.category !== "ChatBI" || article.type !== "article") continue;
+    if (!article || article.type !== "article") continue;
     const parsed = allowedArticleUrl(article.url);
     if (!parsed || seen.has(parsed.url)) continue;
     seen.add(parsed.url);
@@ -76,7 +80,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
     });
   }
 
-  if (records.length === 0) throw new Error("没有同步到有效的 ChatBI CSDN 文章链接；为避免误停用清单，本次不更新 URL 清单。");
+  if (records.length === 0) throw new Error("没有同步到有效的 CSDN 文章链接；为避免误停用清单，本次不更新 URL 清单。");
 
   await db.prepare("UPDATE link_monitor_urls SET active = 0").run();
   const now = iso(Date.now());
@@ -84,12 +88,14 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
     "INSERT INTO link_monitor_urls (url, host, title, active, updated_at) VALUES (?, ?, ?, 1, ?) " +
     "ON CONFLICT(url) DO UPDATE SET host = excluded.host, title = excluded.title, active = 1, updated_at = excluded.updated_at"
   ).bind(item.url, item.host, item.title, now));
-  await db.batch(upserts);
+  for (let index = 0; index < upserts.length; index += 50) {
+    await db.batch(upserts.slice(index, index + 50));
+  }
 
   await db.prepare(
     "INSERT INTO link_monitor_meta (key, value) VALUES (?, ?) " +
     "ON CONFLICT(key) DO UPDATE SET value = excluded.value"
-  ).bind("catalog_sync_day", day).run();
+  ).bind("catalog_sync_day_all_articles_v1", day).run();
 
   await db.prepare(
     "DELETE FROM link_monitor_daily WHERE day_utc < ?"
@@ -98,7 +104,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
     "DELETE FROM link_monitor_events WHERE checked_at < ?"
   ).bind(iso(Date.now() - 30 * 86400000)).run();
 
-  console.log("ChatBI monitor URL sync: " + records.length + " active URLs for " + day);
+  console.log("Article monitor URL sync: " + records.length + " active URLs for " + day);
 }
 
 function retryAfterTime(response, nowMs) {
@@ -247,32 +253,67 @@ async function persistResult(db, day, item, result) {
 
 export async function runLinkMonitor(env, loadCatalog, controller) {
   if (!env.DB) throw new Error("缺少 D1 数据库绑定 DB。");
-  await ensureSchema(env.DB);
+  const db = env.DB;
+  await ensureSchema(db);
 
-  const scheduledAt = controller && controller.scheduledTime ? controller.scheduledTime : Date.now();
-  const day = utcDay(scheduledAt);
-  await syncUrlsOncePerDay(env, loadCatalog, day);
+  const lockOwner = crypto.randomUUID();
+  const lockNow = iso(Date.now());
+  const lockUntil = iso(Date.now() + LOCK_LEASE_MS);
+  await db.prepare(
+    "INSERT INTO link_monitor_lock (lock_key, owner, locked_until) VALUES (?, ?, ?) " +
+    "ON CONFLICT(lock_key) DO UPDATE SET owner = excluded.owner, locked_until = excluded.locked_until " +
+    "WHERE link_monitor_lock.locked_until <= ?"
+  ).bind("global", lockOwner, lockUntil, lockNow).run();
+  const lock = await db.prepare(
+    "SELECT owner FROM link_monitor_lock WHERE lock_key = ?"
+  ).bind("global").first();
 
-  const now = iso(Date.now());
-  const item = await selectNextUrl(env.DB, day, now);
-  if (!item) {
-    console.log("ChatBI monitor: no eligible URL; all targets met, a URL is cooling down, or the host is paused.");
+  if (!lock || lock.owner !== lockOwner) {
+    console.log("Article link monitor: previous scheduled invocation still holds the lock; skipping this tick.");
     return;
   }
 
-  const result = await requestOne(item);
-  await persistResult(env.DB, day, item, result);
+  try {
+    const scheduledAt = controller && controller.scheduledTime ? controller.scheduledTime : Date.now();
+    const day = utcDay(scheduledAt);
+    await syncUrlsOncePerDay(env, loadCatalog, day);
 
-  console.log(JSON.stringify({
-    monitor: "chatbi-url",
-    day: day,
-    url: item.url,
-    status: result.status,
-    classification: result.classification,
-    success_count_increment: result.success ? 1 : 0,
-    elapsed_ms: result.elapsedMs,
-    host_blocked_until: result.hostBlockedUntil
-  }));
+    const checked = [];
+    for (let index = 0; index < REQUESTS_PER_INVOCATION; index++) {
+      const now = iso(Date.now());
+      const item = await selectNextUrl(db, day, now);
+      if (!item) break;
+
+      const result = await requestOne(item);
+      await persistResult(db, day, item, result);
+      checked.push({
+        url: item.url,
+        status: result.status,
+        classification: result.classification,
+        success: result.success,
+        elapsed_ms: result.elapsedMs,
+        host_blocked_until: result.hostBlockedUntil
+      });
+
+      if (result.hostBlockedUntil) break;
+      if (index + 1 < REQUESTS_PER_INVOCATION) {
+        await new Promise(resolve => setTimeout(resolve, GAP_BETWEEN_REQUESTS_MS));
+      }
+    }
+
+    console.log(JSON.stringify({
+      monitor: "article-url",
+      day: day,
+      checked_this_tick: checked.length,
+      max_per_tick: REQUESTS_PER_INVOCATION,
+      gap_between_requests_seconds: GAP_BETWEEN_REQUESTS_MS / 1000,
+      results: checked
+    }));
+  } finally {
+    await db.prepare(
+      "DELETE FROM link_monitor_lock WHERE lock_key = ? AND owner = ?"
+    ).bind("global", lockOwner).run();
+  }
 }
 
 export async function getLinkMonitorReport(env, requestedDay) {
