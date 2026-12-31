@@ -1,0 +1,11 @@
+name = "articles-analytics"
+main = "cloudflare/worker.js"
+compatibility_date = "2026-12-31"
+
+[vars]
+ADMIN_GITHUB_LOGIN = "alanchanchn"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "articles-analytics-db"
+database_id = "30151e6e-97ba-4f2d-abe0-a1800f557994"
