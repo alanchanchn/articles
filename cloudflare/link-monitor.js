@@ -129,7 +129,7 @@ export async function getLinkMonitorTaskManagement(env) {
       name: "文章外链监控",
       enabled: config.enabled,
       schedule: "*/3 * * * *",
-      schedule_description: "每 3 分钟执行一次；每日统计按北京时间（UTC+8）切分", 
+      schedule_description: "每日每 3 分钟执行一次", 
       requests_per_invocation: config.requests_per_invocation,
       gap_between_requests_seconds: config.gap_between_requests_seconds,
       request_timeout_seconds: config.request_timeout_seconds,
