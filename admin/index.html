@@ -160,7 +160,7 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>最近执行记录</strong><span class="hint" id="taskHistoryCount">最多保留最近 100 次执行</span></div>
     <div class="table-wrap" style="margin-top:10px"><table class="table task-table"><thead><tr><th>执行编号</th><th>触发方式</th><th>开始时间（北京时间）</th><th>结束时间（北京时间）</th><th>执行状态</th><th>检查链接数</th><th>成功数</th><th>错误信息</th></tr></thead><tbody id="taskRuns"><tr><td colspan="8" style="text-align:center;color:#718096;padding:24px">正在加载任务记录…</td></tr></tbody></table></div>
   </section>
-  <section class="panel"><strong>调度说明</strong><p class="hint" style="margin-bottom:0">Worker Cron 每 3 分钟触发一次；本页面可修改任务启停、每次请求数量、请求间隔和超时时间。Cron 表达式、Worker 绑定和部署级设置仍由 wrangler.toml 管理，不在浏览器中直接修改。</p></section>
+  <section class="panel"><strong>调度说明</strong><p class="hint" style="margin-bottom:0">Worker Cron 每日每 3 分钟执行一次；本页面可修改任务启停、每次请求数量、请求间隔和超时时间。Cron 表达式、Worker 绑定和部署级设置仍由 wrangler.toml 管理，不在浏览器中直接修改。</p></section>
 </section>
 </section></main>
 <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
