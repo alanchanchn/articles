@@ -16,7 +16,7 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 @media(max-width:760px){.wrap{width:calc(100% - 24px)}header .wrap,.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.form-grid{grid-template-columns:1fr}.form-item.full{grid-column:auto}.top h1{font-size:22px}}
 
 .nav-tabs{display:flex;gap:8px;margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}.nav-tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:9px 16px}.nav-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.monitor-toolbar{display:grid;grid-template-columns:180px minmax(220px,1fr) 180px auto;gap:9px;align-items:center}.monitor-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0}.monitor-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.monitor-stat span{display:block;color:var(--muted);font-size:12px}.monitor-stat strong{display:block;font-size:21px;margin-top:3px;font-variant-numeric:tabular-nums}.monitor-status{display:inline-block;border-radius:12px;padding:2px 8px;font-size:11px;white-space:nowrap;background:#edf3fa;color:#49627f}.monitor-status.ok{background:#edf7f1;color:#28734a}.monitor-status.bad{background:#fff0f0;color:#a33b3b}.monitor-status.wait{background:#fff7e8;color:#8a641f}.monitor-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.monitor-summary .tag{font-size:12px;padding:5px 9px}.monitor-table{min-width:1500px}.monitor-table td:first-child{min-width:260px;max-width:340px}.monitor-table a{overflow-wrap:anywhere}.monitor-error{color:var(--red);font-size:11px;max-width:280px;overflow-wrap:anywhere}.monitor-pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 0 0;color:var(--muted);font-size:12px}
+.monitor-toolbar{display:grid;grid-template-columns:160px minmax(220px,1fr) 180px 170px auto;gap:9px;align-items:center}.monitor-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0}.monitor-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.monitor-stat span{display:block;color:var(--muted);font-size:12px}.monitor-stat strong{display:block;font-size:21px;margin-top:3px;font-variant-numeric:tabular-nums}.monitor-status{display:inline-block;border-radius:12px;padding:2px 8px;font-size:11px;white-space:nowrap;background:#edf3fa;color:#49627f}.monitor-status.ok{background:#edf7f1;color:#28734a}.monitor-status.bad{background:#fff0f0;color:#a33b3b}.monitor-status.wait{background:#fff7e8;color:#8a641f}.monitor-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.monitor-summary .tag{font-size:12px;padding:5px 9px}.monitor-table{min-width:1500px}.monitor-table td:first-child{min-width:260px;max-width:340px}.monitor-table a{overflow-wrap:anywhere}.monitor-error{color:var(--red);font-size:11px;max-width:280px;overflow-wrap:anywhere}.monitor-pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 0 0;color:var(--muted);font-size:12px}
 .task-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.task-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}.task-stat span{display:block;color:var(--muted);font-size:12px}.task-stat strong{display:block;font-size:19px;margin-top:4px}.task-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.task-form .form-item label{display:block;font-size:12px;color:#52647a;margin-bottom:5px}.task-toggle{display:flex;align-items:center;gap:9px;padding:10px 0}.task-toggle input{width:18px;height:18px}.task-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:15px}.task-table{min-width:900px}.task-table td{font-size:12px}.task-state{display:inline-block;border-radius:12px;padding:2px 8px;background:#edf3fa;color:#49627f;white-space:nowrap}.task-state.success{background:#edf7f1;color:#28734a}.task-state.failed{background:#fff0f0;color:#a33b3b}.task-state.paused{background:#fff7e8;color:#8a641f}
 @media(max-width:1000px){.task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.task-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.task-form{grid-template-columns:1fr}.task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -55,6 +55,7 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
   <div class="monitor-toolbar">
     <input class="field" id="monitorDay" type="date" aria-label="监控日期">
     <input class="field monitor-search" id="monitorSearch" placeholder="搜索文章标题或 URL">
+    <select class="field" id="monitorCategory"><option value="">全部专题</option></select>
     <select class="field" id="monitorFilter"><option value="all">全部链接</option><option value="incomplete">未达标</option><option value="failed">最近检查异常</option><option value="met">已达标</option></select>
     <button class="btn primary" id="monitorQuery">查询</button>
   </div>
@@ -77,7 +78,7 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 </section>
 <section class="panel">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><strong>链接检查明细</strong><span class="hint" id="monitorCount">—</span></div>
-  <div class="table-wrap"><table class="table monitor-table"><thead><tr><th>文章 / URL</th><th>发布日期</th><th>文章年龄</th><th>每日目标</th><th>今日成功</th><th>剩余次数</th><th>最近状态</th><th>检查分类</th><th>最近检查时间</th><th>最近成功时间</th><th>下次检查时间</th><th>错误信息</th><th>目标</th></tr></thead><tbody id="monitorRows"><tr><td colspan="13" style="text-align:center;color:#718096;padding:28px">请先查询监控报告</td></tr></tbody></table></div>
+  <div class="table-wrap"><table class="table monitor-table"><thead><tr><th>文章 / URL</th><th>专题</th><th>发布日期</th><th>文章年龄</th><th>每日目标</th><th>今日成功</th><th>剩余次数</th><th>最近状态</th><th>检查分类</th><th>最近检查时间</th><th>最近成功时间</th><th>下次检查时间</th><th>错误信息</th><th>目标</th></tr></thead><tbody id="monitorRows"><tr><td colspan="14" style="text-align:center;color:#718096;padding:28px">请先查询监控报告</td></tr></tbody></table></div>
   <div class="monitor-pagination"><button class="btn" id="monitorPrev">上一页</button><span id="monitorPageInfo">第 1 页</span><button class="btn" id="monitorNext">下一页</button></div>
 </section>
 </section>
@@ -145,9 +146,9 @@ function monitorStatus(row){
 }
 function renderMonitor(){
   if(!monitorReport)return;
-  const q=$("monitorSearch").value.trim().toLowerCase(),filter=$("monitorFilter").value;
+  const q=$("monitorSearch").value.trim().toLowerCase(),filter=$("monitorFilter").value,category=$("monitorCategory").value;
   monitorFiltered=monitorReport.urls.filter(row=>{
-    const matched=!q||String(row.title||"").toLowerCase().includes(q)||String(row.url||"").toLowerCase().includes(q);
+    const matched=(!q||String(row.title||"").toLowerCase().includes(q)||String(row.url||"").toLowerCase().includes(q))&&(!category||String(row.category||"")===category);
     const status=Number(row.last_status||0),failed=(status>=400)||(row.classification&& !["success","ok"].includes(row.classification));
     return matched&&(filter==="all"||(filter==="incomplete"&&!row.target_met)||(filter==="failed"&&failed)||(filter==="met"&&row.target_met));
   });
@@ -156,12 +157,12 @@ function renderMonitor(){
   $("monitorRows").innerHTML=monitorFiltered.slice(start,start+MONITOR_PAGE_SIZE).map(row=>{
     const target=row.target_met?'<span class="monitor-status ok">达标</span>':'<span class="monitor-status wait">未达标</span>';
     return '<tr><td><strong>'+esc(row.title||"未命名链接")+'</strong><small><a href="'+esc(row.url)+'" target="_blank" rel="noopener noreferrer">'+esc(row.url)+'</a></small></td>'+
-      '<td>'+esc(row.published_at||"未知")+'</td><td>'+(row.age_months==null?"未知":esc(row.age_months)+" 个月")+'</td>'+
+      '<td>'+esc(row.category||"—")+'</td><td>'+esc(row.published_at||"未知")+'</td><td>'+(row.age_months==null?"未知":esc(row.age_months)+" 个月")+'</td>'+
       '<td>'+esc(row.daily_success_target)+'</td><td>'+esc(row.success_count)+'</td><td>'+esc(row.remaining_successes)+'</td>'+
       '<td>'+monitorStatus(row)+'</td><td>'+esc(row.classification||"—")+'</td><td>'+esc(formatMonitorTime(row.last_checked_at))+'</td>'+
       '<td>'+esc(formatMonitorTime(row.last_success_at))+'</td><td>'+esc(formatMonitorTime(row.next_check_at))+'</td>'+
       '<td><div class="monitor-error">'+esc(row.last_error||"—")+'</div></td><td>'+target+'</td></tr>';
-  }).join("")||'<tr><td colspan="13" style="text-align:center;color:#718096;padding:28px">没有符合条件的链接</td></tr>';
+  }).join("")||'<tr><td colspan="14" style="text-align:center;color:#718096;padding:28px">没有符合条件的链接</td></tr>';
   $("monitorCount").textContent="显示 "+(monitorFiltered.length?start+1:0)+"–"+Math.min(start+MONITOR_PAGE_SIZE,monitorFiltered.length)+" 条，共 "+monitorFiltered.length+" 条";
   $("monitorPageInfo").textContent="第 "+monitorPage+" / "+pages+" 页";$("monitorPrev").disabled=monitorPage<=1;$("monitorNext").disabled=monitorPage>=pages;
 }
@@ -190,7 +191,7 @@ async function loadMonitorReport(){
   try{
     const report=await api("/admin-api/link-monitor?day="+encodeURIComponent(day));
     if(!report||!Array.isArray(report.urls))throw new Error("监控报告数据格式不正确。");
-    monitorReport=report;monitorPage=1;renderMonitorSummary(report);renderMonitor();
+    monitorReport=report;monitorPage=1;const categories=[...new Set(report.urls.map(row=>String(row.category||"").trim()).filter(Boolean))].sort((x,y)=>x.localeCompare(y,"zh-CN"));const categorySelect=$("monitorCategory"),selectedCategory=categorySelect.value;categorySelect.innerHTML='<option value="">全部专题</option>'+categories.map(value=>'<option value="'+esc(value)+'">'+esc(value)+'</option>').join("");if(categories.includes(selectedCategory))categorySelect.value=selectedCategory;renderMonitorSummary(report);renderMonitor();
     $("monitorUpdated").textContent="报告日期："+report.day_utc+" UTC · 统计口径："+(report.target_policy||"每日成功检查目标")+" · 数据已加载";
   }catch(error){$("monitorUpdated").textContent="读取失败："+error.message;throw error}
   finally{$("monitorQuery").disabled=false;$("monitorRefresh").disabled=false}
@@ -337,6 +338,7 @@ $("monitorQuery").addEventListener("click",()=>loadMonitorReport().catch(error=>
 $("monitorRefresh").addEventListener("click",()=>loadMonitorReport().catch(error=>notify("链接监控报告刷新失败："+error.message,"error")));
 $("monitorSearch").addEventListener("input",()=>{monitorPage=1;renderMonitor()});
 $("monitorFilter").addEventListener("change",()=>{monitorPage=1;renderMonitor()});
+$("monitorCategory").addEventListener("change",()=>{monitorPage=1;renderMonitor()});
 $("monitorPrev").addEventListener("click",()=>{monitorPage=Math.max(1,monitorPage-1);renderMonitor()});
 $("monitorNext").addEventListener("click",()=>{monitorPage++;renderMonitor()});
 const fragment=new URLSearchParams(location.hash.slice(1)),callbackToken=fragment.get("session");
