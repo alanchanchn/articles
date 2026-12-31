@@ -1,23 +1,19 @@
-const ALLOWED_ORIGINS = new Set([
-  "https://alanchanchn.github.io"
-]);
-
+const ALLOWED_ORIGINS = new Set(["https://alanchanchn.github.io"]);
 const ALLOWED_HOSTS = new Set([
-  "blog.csdn.net",
-  "alanchan2win.blog.csdn.net",
-  "cloud.tencent.com",
-  "developer.aliyun.com"
+  "blog.csdn.net", "alanchan2win.blog.csdn.net", "cloud.tencent.com", "developer.aliyun.com"
 ]);
+const GITHUB_REPO = "alanchanchn/articles";
+const CATALOG_PATH = "data/catalog.json";
+const ADMIN_PAGE = "https://alanchanchn.github.io/articles/admin/";
 
 function corsHeaders(origin) {
   return {
     "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Vary": "Origin"
   };
 }
-
 function json(data, status, origin, extra = {}) {
   return new Response(JSON.stringify(data), {
     status: status || 200,
@@ -29,68 +25,273 @@ function json(data, status, origin, extra = {}) {
     }
   });
 }
-
-function normalizeArticleUrl(value) {
-  if (typeof value !== "string" || value.length > 2048) return null;
-
-  let url;
+function b64url(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+function fromB64url(value) {
+  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+  const binary = atob(normalized + "=".repeat((4 - normalized.length % 4) % 4));
+  return Uint8Array.from(binary, char => char.charCodeAt(0));
+}
+function randomToken() {
+  return b64url(crypto.getRandomValues(new Uint8Array(32)));
+}
+function cookieValue(request, name) {
+  const cookie = request.headers.get("Cookie") || "";
+  const match = cookie.match(new RegExp("(?:^|;\\s*)" + name + "=([^;]*)"));
+  return match ? decodeURIComponent(match[1]) : "";
+}
+function clearStateCookie() {
+  return "oauth_state=; Max-Age=0; Path=/admin-api; Secure; HttpOnly; SameSite=Lax";
+}
+async function hmacKey(secret) {
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+}
+async function createSession(login, secret) {
+  const payload = b64url(new TextEncoder().encode(JSON.stringify({
+    login: login, exp: Math.floor(Date.now() / 1000) + 4 * 60 * 60
+  })));
+  const signature = await crypto.subtle.sign("HMAC", await hmacKey(secret), new TextEncoder().encode(payload));
+  return payload + "." + b64url(new Uint8Array(signature));
+}
+async function verifySession(request, env) {
+  const authorization = request.headers.get("Authorization") || "";
+  const match = authorization.match(/^Bearer ([A-Za-z0-9._-]+)$/);
+  if (!match || !env.SESSION_SECRET) return null;
+  const parts = match[1].split(".");
+  if (parts.length !== 2) return null;
   try {
-    url = new URL(value);
+    const valid = await crypto.subtle.verify("HMAC", await hmacKey(env.SESSION_SECRET),
+      fromB64url(parts[1]), new TextEncoder().encode(parts[0]));
+    if (!valid) return null;
+    const payload = JSON.parse(new TextDecoder().decode(fromB64url(parts[0])));
+    if (String(payload.login || "").toLowerCase() !== String(env.ADMIN_GITHUB_LOGIN || "").toLowerCase() ||
+        !Number.isInteger(payload.exp) || payload.exp <= Math.floor(Date.now() / 1000)) return null;
+    return payload;
   } catch {
     return null;
   }
-
+}
+function normalizeArticleUrl(value) {
+  if (typeof value !== "string" || value.length > 2048) return null;
+  let url;
+  try { url = new URL(value); } catch { return null; }
   if (url.protocol !== "https:" || !ALLOWED_HOSTS.has(url.hostname)) return null;
-  if (url.username || url.password) return null;
-  if (!url.pathname || url.pathname === "/") return null;
-
-  // Do not store tracking parameters or fragments.
+  if (url.username || url.password || !url.pathname || url.pathname === "/") return null;
   return url.origin + url.pathname;
 }
-
+function validateCatalog(catalog) {
+  if (!catalog || typeof catalog !== "object" || catalog.schema_version !== 1 ||
+      !Array.isArray(catalog.articles)) return "数据结构不正确：需要 schema_version=1 和 articles 数组。";
+  if (catalog.articles.length > 10000) return "文章数量超过上限。";
+  const seen = new Set();
+  for (let i = 0; i < catalog.articles.length; i++) {
+    const item = catalog.articles[i];
+    const n = i + 1;
+    if (!item || typeof item !== "object") return "第 " + n + " 条记录不是对象。";
+    if (typeof item.title !== "string" || !item.title.trim() || item.title.length > 500)
+      return "第 " + n + " 条记录的标题为空或过长。";
+    if (typeof item.category !== "string" || !item.category.trim() || item.category.length > 80)
+      return "第 " + n + " 条记录的分类为空或过长。";
+    if (!["article", "download", "external"].includes(item.type))
+      return "第 " + n + " 条记录的类型无效。";
+    const normalized = normalizeArticleUrl(item.url);
+    if (!normalized) return "第 " + n + " 条记录的 URL 无效或不在允许的来源域名内。";
+    if (seen.has(normalized)) return "发现重复 URL：" + normalized;
+    seen.add(normalized);
+    if (item.published_at !== null && item.published_at !== undefined &&
+        (typeof item.published_at !== "string" || Number.isNaN(Date.parse(item.published_at))))
+      return "第 " + n + " 条记录的发布时间格式无效。";
+  }
+  return null;
+}
+async function githubRequest(path, env, options = {}) {
+  const response = await fetch("https://api.github.com" + path, {
+    ...options,
+    headers: {
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + env.GITHUB_TOKEN,
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "articles-catalog-admin",
+      ...(options.headers || {})
+    }
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(data.message || "GitHub API error (" + response.status + ")");
+    error.status = response.status;
+    throw error;
+  }
+  return data;
+}
+async function readCatalog(env) {
+  const data = await githubRequest("/repos/" + GITHUB_REPO + "/contents/" + CATALOG_PATH + "?ref=main", env);
+  const bytes = Uint8Array.from(atob(data.content.replace(/\s/g, "")), c => c.charCodeAt(0));
+  return {
+    catalog: JSON.parse(new TextDecoder().decode(bytes)),
+    sha: data.sha,
+    html_url: data.html_url
+  };
+}
+function encodeBase64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+async function oauthCallback(request, env, url) {
+  const state = url.searchParams.get("state") || "";
+  const expected = cookieValue(request, "oauth_state");
+  if (!state || !expected || state !== expected) {
+    return new Response("OAuth state 校验失败，请返回管理页面重新登录。", {
+      status: 400, headers: { "Content-Type": "text/plain; charset=utf-8", "Set-Cookie": clearStateCookie() }
+    });
+  }
+  if (url.searchParams.get("error")) {
+    return new Response("GitHub 登录未完成，请返回管理页面重试。", {
+      status: 400, headers: { "Content-Type": "text/plain; charset=utf-8", "Set-Cookie": clearStateCookie() }
+    });
+  }
+  const code = url.searchParams.get("code");
+  if (!code) return new Response("缺少 OAuth code。", { status: 400 });
+  const tokenResponse = await fetch("https://github.com/login/oauth/access_token", {
+    method: "POST",
+    headers: { "Accept": "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify({
+      client_id: env.GITHUB_CLIENT_ID,
+      client_secret: env.GITHUB_CLIENT_SECRET,
+      code: code,
+      redirect_uri: new URL("/admin-api/callback", request.url).toString()
+    })
+  });
+  const tokenData = await tokenResponse.json();
+  if (!tokenResponse.ok || !tokenData.access_token)
+    return new Response("无法取得 GitHub 登录授权。", { status: 502 });
+  const userResponse = await fetch("https://api.github.com/user", {
+    headers: {
+      "Authorization": "Bearer " + tokenData.access_token,
+      "Accept": "application/vnd.github+json",
+      "User-Agent": "articles-catalog-admin"
+    }
+  });
+  const user = await userResponse.json();
+  if (!userResponse.ok ||
+      String(user.login || "").toLowerCase() !== String(env.ADMIN_GITHUB_LOGIN || "").toLowerCase()) {
+    return new Response("当前 GitHub 账号没有管理权限。", {
+      status: 403, headers: { "Content-Type": "text/plain; charset=utf-8", "Set-Cookie": clearStateCookie() }
+    });
+  }
+  const session = await createSession(user.login, env.SESSION_SECRET);
+  return new Response(null, {
+    status: 302,
+    headers: {
+      "Location": ADMIN_PAGE + "#session=" + encodeURIComponent(session),
+      "Cache-Control": "no-store",
+      "Set-Cookie": clearStateCookie()
+    }
+  });
+}
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
     const origin = request.headers.get("Origin") || "";
 
-    if (!ALLOWED_ORIGINS.has(origin)) {
-      return new Response("Forbidden", { status: 403 });
-    }
-
-    if (request.method === "OPTIONS") {
+    if (url.pathname === "/admin-api/login" && request.method === "GET") {
+      if (!env.GITHUB_CLIENT_ID || !env.ADMIN_GITHUB_LOGIN)
+        return new Response("OAuth 尚未配置。", { status: 503 });
+      const state = randomToken();
+      const authorize = new URL("https://github.com/login/oauth/authorize");
+      authorize.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
+      authorize.searchParams.set("redirect_uri", new URL("/admin-api/callback", request.url).toString());
+      authorize.searchParams.set("scope", "read:user");
+      authorize.searchParams.set("state", state);
       return new Response(null, {
-        status: 204,
+        status: 302,
         headers: {
-          ...corsHeaders(origin),
-          "Access-Control-Max-Age": "86400"
+          "Location": authorize.toString(),
+          "Cache-Control": "no-store",
+          "Set-Cookie": "oauth_state=" + encodeURIComponent(state) +
+            "; Max-Age=600; Path=/admin-api; Secure; HttpOnly; SameSite=Lax"
         }
       });
     }
+    if (url.pathname === "/admin-api/callback" && request.method === "GET") {
+      try { return await oauthCallback(request, env, url); }
+      catch { return new Response("GitHub OAuth 处理失败，请稍后重试。", { status: 502 }); }
+    }
 
-    const url = new URL(request.url);
+    if (!ALLOWED_ORIGINS.has(origin)) return new Response("Forbidden", { status: 403 });
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: { ...corsHeaders(origin), "Access-Control-Max-Age": "86400" }
+      });
+    }
+
+    if (url.pathname.startsWith("/admin-api/")) {
+      const session = await verifySession(request, env);
+      if (!session) return json({ error: "登录已失效，请重新登录。" }, 401, origin);
+
+      if (url.pathname === "/admin-api/me" && request.method === "GET")
+        return json({ login: session.login, expires_at: session.exp }, 200, origin);
+
+      if (url.pathname === "/admin-api/catalog" && request.method === "GET") {
+        try { return json(await readCatalog(env), 200, origin); }
+        catch (error) { return json({ error: error.message || "读取 catalog 失败。" }, error.status || 502, origin); }
+      }
+
+      if (url.pathname === "/admin-api/catalog" && request.method === "PUT") {
+        let body;
+        try { body = await request.json(); }
+        catch { return json({ error: "请求 JSON 格式错误。" }, 400, origin); }
+        const validationError = validateCatalog(body && body.catalog);
+        if (validationError) return json({ error: validationError }, 400, origin);
+        if (typeof body.sha !== "string" || !body.sha)
+          return json({ error: "缺少版本 SHA，请刷新后重试。" }, 400, origin);
+        try {
+          const updated = await githubRequest("/repos/" + GITHUB_REPO + "/contents/" + CATALOG_PATH, env, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              message: "管理后台：维护文章目录数据",
+              content: encodeBase64(JSON.stringify(body.catalog, null, 2) + "\n"),
+              sha: body.sha,
+              branch: "main"
+            })
+          });
+          return json({
+            ok: true,
+            commit_sha: updated.commit && updated.commit.sha,
+            commit_url: updated.commit && updated.commit.html_url
+          }, 200, origin);
+        } catch (error) {
+          const status = error.status === 409 || error.status === 422 ? 409 : (error.status || 502);
+          return json({
+            error: status === 409 ? "数据已被其他提交更新。请重新加载最新数据，再重新编辑。" : (error.message || "保存失败。")
+          }, status, origin);
+        }
+      }
+      return json({ error: "Not found" }, 404, origin);
+    }
 
     if (url.pathname === "/click" && request.method === "POST") {
       let body;
-      try {
-        body = await request.json();
-      } catch {
-        return json({ error: "Invalid JSON" }, 400, origin);
-      }
-
+      try { body = await request.json(); }
+      catch { return json({ error: "Invalid JSON" }, 400, origin); }
       const articleUrl = normalizeArticleUrl(body && body.url);
-      if (!articleUrl) {
-        return json({ error: "Unsupported article URL" }, 400, origin);
-      }
-
+      if (!articleUrl) return json({ error: "Unsupported article URL" }, 400, origin);
       const today = new Date().toISOString().slice(0, 10);
       try {
         await env.DB.prepare(
           "INSERT INTO article_clicks (article_url, visit_date, clicks) VALUES (?, ?, 1) " +
           "ON CONFLICT(article_url, visit_date) DO UPDATE SET clicks = clicks + 1"
         ).bind(articleUrl, today).run();
-      } catch (error) {
+      } catch {
         return json({ error: "Unable to record click" }, 500, origin);
       }
-
       return json({ ok: true }, 202, origin);
     }
 
@@ -100,29 +301,20 @@ export default {
       const days = Number.isInteger(daysValue) ? Math.min(90, Math.max(1, daysValue)) : 30;
       const limit = Number.isInteger(limitValue) ? Math.min(20, Math.max(1, limitValue)) : 8;
       const since = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
-
       try {
         const result = await env.DB.prepare(
           "SELECT article_url, " +
           "SUM(CASE WHEN visit_date >= ? THEN clicks ELSE 0 END) AS recent_clicks, " +
-          "SUM(clicks) AS total_clicks " +
-          "FROM article_clicks " +
-          "GROUP BY article_url " +
-          "HAVING recent_clicks > 0 " +
-          "ORDER BY recent_clicks DESC, total_clicks DESC " +
-          "LIMIT ?"
+          "SUM(clicks) AS total_clicks FROM article_clicks GROUP BY article_url " +
+          "HAVING recent_clicks > 0 ORDER BY recent_clicks DESC, total_clicks DESC LIMIT ?"
         ).bind(since, limit).all();
-
         return json({
-          days,
-          updated_at: new Date().toISOString(),
-          articles: result.results || []
+          days: days, updated_at: new Date().toISOString(), articles: result.results || []
         }, 200, origin, { "Cache-Control": "public, max-age=60" });
-      } catch (error) {
+      } catch {
         return json({ error: "Unable to load popular articles" }, 500, origin);
       }
     }
-
     return json({ error: "Not found" }, 404, origin);
   }
 };
