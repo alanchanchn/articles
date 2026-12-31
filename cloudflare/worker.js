@@ -1,3 +1,4 @@
+import { getLinkMonitorReport, runLinkMonitor } from "./link-monitor.js";
 const ALLOWED_ORIGINS = new Set(["https://alanchanchn.github.io"]);
 const ALLOWED_HOSTS = new Set([
   "blog.csdn.net", "download.csdn.net", "alanchan2win.blog.csdn.net", "cloud.tencent.com", "developer.aliyun.com"
@@ -268,6 +269,9 @@ async function oauthCallback(request, env, url) {
   });
 }
 export default {
+  async scheduled(controller, env) {
+    await runLinkMonitor(env, () => readCatalog(env), controller);
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin") || "";
@@ -310,6 +314,14 @@ export default {
 
       if (url.pathname === "/admin-api/me" && request.method === "GET")
         return json({ login: session.login, expires_at: session.exp }, 200, origin);
+
+      if (url.pathname === "/admin-api/link-monitor" && request.method === "GET") {
+        try {
+          return json(await getLinkMonitorReport(env, url.searchParams.get("day")), 200, origin);
+        } catch (error) {
+          return json({ error: error.message || "读取链接监控报告失败。" }, 500, origin);
+        }
+      }
 
       if (url.pathname === "/admin-api/catalog" && request.method === "GET") {
         try { return json(await readCatalog(env), 200, origin); }
