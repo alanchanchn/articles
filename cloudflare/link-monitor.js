@@ -60,7 +60,6 @@ async function ensureSchema(db) {
   const statements = [
     "CREATE TABLE IF NOT EXISTS link_monitor_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
     "CREATE TABLE IF NOT EXISTS link_monitor_urls (url TEXT PRIMARY KEY, host TEXT NOT NULL, title TEXT NOT NULL, published_at TEXT, active INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL)",
-    "ALTER TABLE link_monitor_urls ADD COLUMN published_at TEXT",
     "CREATE TABLE IF NOT EXISTS link_monitor_daily (day_utc TEXT NOT NULL, url TEXT NOT NULL, success_count INTEGER NOT NULL DEFAULT 0, attempt_count INTEGER NOT NULL DEFAULT 0, last_checked_at TEXT, last_success_at TEXT, last_status INTEGER, classification TEXT, last_error TEXT, next_check_at TEXT, PRIMARY KEY(day_utc, url))",
     "CREATE TABLE IF NOT EXISTS link_monitor_host_state (host TEXT PRIMARY KEY, blocked_until TEXT, block_reason TEXT, updated_at TEXT NOT NULL)",
     "CREATE TABLE IF NOT EXISTS link_monitor_lock (lock_key TEXT PRIMARY KEY, owner TEXT NOT NULL, locked_until TEXT NOT NULL)",
@@ -69,6 +68,10 @@ async function ensureSchema(db) {
     "CREATE INDEX IF NOT EXISTS idx_link_monitor_events_day_checked ON link_monitor_events(day_utc, checked_at)"
   ];
   for (const sql of statements) await db.prepare(sql).run();
+  const columns = await db.prepare("PRAGMA table_info(link_monitor_urls)").all();
+  if (!(columns.results || []).some(column => column.name === "published_at")) {
+    await db.prepare("ALTER TABLE link_monitor_urls ADD COLUMN published_at TEXT").run();
+  }
 }
 
 async function syncUrlsOncePerDay(env, loadCatalog, day) {
