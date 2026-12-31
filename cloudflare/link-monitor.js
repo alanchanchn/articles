@@ -5,7 +5,7 @@
  * with a 30-second gap. Requests are never parallelized or retried in the same invocation. HTTP 2xx is the only
  * successful result counted toward the daily target.
  */
-const TARGET_SUCCESSES_PER_URL_PER_DAY = 5;
+const MAX_DAILY_SUCCESSES_PER_URL = 8;
 const CRON_INTERVAL_MINUTES = 1;
 const REQUESTS_PER_INVOCATION = 2;
 const GAP_BETWEEN_REQUESTS_MS = 30000;
@@ -59,7 +59,8 @@ function allowedArticleUrl(value) {
 async function ensureSchema(db) {
   const statements = [
     "CREATE TABLE IF NOT EXISTS link_monitor_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
-    "CREATE TABLE IF NOT EXISTS link_monitor_urls (url TEXT PRIMARY KEY, host TEXT NOT NULL, title TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL)",
+    "CREATE TABLE IF NOT EXISTS link_monitor_urls (url TEXT PRIMARY KEY, host TEXT NOT NULL, title TEXT NOT NULL, published_at TEXT, active INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL)",
+    "ALTER TABLE link_monitor_urls ADD COLUMN published_at TEXT",
     "CREATE TABLE IF NOT EXISTS link_monitor_daily (day_utc TEXT NOT NULL, url TEXT NOT NULL, success_count INTEGER NOT NULL DEFAULT 0, attempt_count INTEGER NOT NULL DEFAULT 0, last_checked_at TEXT, last_success_at TEXT, last_status INTEGER, classification TEXT, last_error TEXT, next_check_at TEXT, PRIMARY KEY(day_utc, url))",
     "CREATE TABLE IF NOT EXISTS link_monitor_host_state (host TEXT PRIMARY KEY, blocked_until TEXT, block_reason TEXT, updated_at TEXT NOT NULL)",
     "CREATE TABLE IF NOT EXISTS link_monitor_lock (lock_key TEXT PRIMARY KEY, owner TEXT NOT NULL, locked_until TEXT NOT NULL)",
@@ -74,7 +75,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
   const db = env.DB;
   const meta = await db.prepare(
     "SELECT value FROM link_monitor_meta WHERE key = ?"
-  ).bind("catalog_sync_day_all_links_v2").first();
+  ).bind("catalog_sync_day_all_links_v3").first();
 
   if (meta && meta.value === day) return;
 
@@ -92,7 +93,8 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
     records.push({
       url: parsed.url,
       host: parsed.host,
-      title: String(article.title || parsed.url).trim().slice(0, 500)
+      title: String(article.title || parsed.url).trim().slice(0, 500),
+      published_at: typeof article.published_at === "string" && Number.isFinite(Date.parse(article.published_at)) ? article.published_at : null
     });
   }
 
@@ -101,9 +103,9 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
   await db.prepare("UPDATE link_monitor_urls SET active = 0").run();
   const now = iso(Date.now());
   const upserts = records.map(item => db.prepare(
-    "INSERT INTO link_monitor_urls (url, host, title, active, updated_at) VALUES (?, ?, ?, 1, ?) " +
-    "ON CONFLICT(url) DO UPDATE SET host = excluded.host, title = excluded.title, active = 1, updated_at = excluded.updated_at"
-  ).bind(item.url, item.host, item.title, now));
+    "INSERT INTO link_monitor_urls (url, host, title, published_at, active, updated_at) VALUES (?, ?, ?, ?, 1, ?) " +
+    "ON CONFLICT(url) DO UPDATE SET host = excluded.host, title = excluded.title, published_at = excluded.published_at, active = 1, updated_at = excluded.updated_at"
+  ).bind(item.url, item.host, item.title, item.published_at, now));
   for (let index = 0; index < upserts.length; index += 50) {
     await db.batch(upserts.slice(index, index + 50));
   }
@@ -160,21 +162,56 @@ function hostCooldown(status, response, nowMs) {
   return null;
 }
 
+function ageInCalendarMonths(publishedAt, nowMs) {
+  if (typeof publishedAt !== "string" || !Number.isFinite(Date.parse(publishedAt))) return null;
+  // Use the calendar date written in the catalog (normally Asia/Shanghai),
+  // while the monitor's day boundary remains UTC.
+  const match = publishedAt.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+  if (!match) return null;
+  const publishedYear = Number(match[1]);
+  const publishedMonth = Number(match[2]);
+  const publishedDay = Number(match[3]);
+  const now = new Date(nowMs);
+  let months = (now.getUTCFullYear() - publishedYear) * 12 +
+    (now.getUTCMonth() + 1 - publishedMonth);
+  if (now.getUTCDate() < publishedDay) months -= 1;
+  return Math.max(0, months);
+}
+
+function dailySuccessTarget(publishedAt, nowMs) {
+  const ageMonths = ageInCalendarMonths(publishedAt, nowMs);
+  if (ageMonths === null) return 1;
+  return Math.max(1, MAX_DAILY_SUCCESSES_PER_URL - Math.floor(ageMonths / 6));
+}
+
 async function selectNextUrl(db, day, now) {
-  return db.prepare(
-    "SELECT u.url, u.host, u.title, COALESCE(d.success_count, 0) AS success_count, " +
-    "COALESCE(d.attempt_count, 0) AS attempt_count " +
+  const result = await db.prepare(
+    "SELECT u.url, u.host, u.title, u.published_at, " +
+    "COALESCE(d.success_count, 0) AS success_count, " +
+    "COALESCE(d.attempt_count, 0) AS attempt_count, d.last_checked_at " +
     "FROM link_monitor_urls u " +
     "LEFT JOIN link_monitor_daily d ON d.url = u.url AND d.day_utc = ? " +
     "LEFT JOIN link_monitor_host_state h ON h.host = u.host " +
     "WHERE u.active = 1 " +
-    "AND COALESCE(d.success_count, 0) < ? " +
     "AND (d.next_check_at IS NULL OR d.next_check_at <= ?) " +
     "AND (h.blocked_until IS NULL OR h.blocked_until <= ?) " +
-    "AND NOT (COALESCE(d.classification, '') = 'unavailable' AND COALESCE(d.attempt_count, 0) >= 2) " +
-    "ORDER BY COALESCE(d.success_count, 0) ASC, COALESCE(d.last_checked_at, '') ASC, u.url ASC " +
-    "LIMIT 1"
-  ).bind(day, TARGET_SUCCESSES_PER_URL_PER_DAY, now, now).first();
+    "AND NOT (COALESCE(d.classification, '') = 'unavailable' AND COALESCE(d.attempt_count, 0) >= 2)"
+  ).bind(day, now, now).all();
+
+  const nowMs = Date.parse(now);
+  const candidates = (result.results || []).filter(item =>
+    Number(item.success_count || 0) < dailySuccessTarget(item.published_at, nowMs)
+  );
+  candidates.sort((a, b) => {
+    const targetA = dailySuccessTarget(a.published_at, nowMs);
+    const targetB = dailySuccessTarget(b.published_at, nowMs);
+    const progressA = Number(a.success_count || 0) / targetA;
+    const progressB = Number(b.success_count || 0) / targetB;
+    if (progressA !== progressB) return progressA - progressB;
+    return String(a.last_checked_at || "").localeCompare(String(b.last_checked_at || "")) ||
+      a.url.localeCompare(b.url);
+  });
+  return candidates[0] || null;
 }
 
 async function requestOne(item) {
@@ -335,38 +372,51 @@ export async function runLinkMonitor(env, loadCatalog, controller) {
 export async function getLinkMonitorReport(env, requestedDay) {
   if (!env.DB) throw new Error("缺少 D1 数据库绑定 DB。");
   await ensureSchema(env.DB);
-  const day = /^\d{4}-\d{2}-\d{2}$/.test(requestedDay || "")
+  const day = /^\\d{4}-\\d{2}-\\d{2}$/.test(requestedDay || "")
     ? requestedDay
     : utcDay(Date.now());
+  const nowMs = Date.parse(day + "T23:59:59.999Z");
 
   const totalRow = await env.DB.prepare(
     "SELECT COUNT(*) AS total FROM link_monitor_urls WHERE active = 1"
   ).first();
   const rowsResult = await env.DB.prepare(
-    "SELECT u.url, u.title, COALESCE(d.success_count, 0) AS success_count, " +
+    "SELECT u.url, u.title, u.published_at, COALESCE(d.success_count, 0) AS success_count, " +
     "COALESCE(d.attempt_count, 0) AS attempt_count, d.last_checked_at, d.last_success_at, " +
     "d.last_status, d.classification, d.last_error, d.next_check_at " +
     "FROM link_monitor_urls u LEFT JOIN link_monitor_daily d ON d.url = u.url AND d.day_utc = ? " +
     "WHERE u.active = 1 ORDER BY u.title, u.url"
   ).bind(day).all();
 
-  const rows = rowsResult.results || [];
+  const rows = (rowsResult.results || []).map(row => {
+    const ageMonths = ageInCalendarMonths(row.published_at, nowMs);
+    const target = dailySuccessTarget(row.published_at, nowMs);
+    const successes = Number(row.success_count || 0);
+    return {
+      ...row,
+      age_months: ageMonths,
+      daily_success_target: target,
+      remaining_successes: Math.max(0, target - successes),
+      target_met: successes >= target
+    };
+  });
   const total = Number(totalRow && totalRow.total || 0);
-  const completed = rows.filter(row => Number(row.success_count) >= TARGET_SUCCESSES_PER_URL_PER_DAY).length;
+  const completed = rows.filter(row => row.target_met).length;
   const successTotal = rows.reduce((sum, row) => sum + Number(row.success_count || 0), 0);
   const attemptsTotal = rows.reduce((sum, row) => sum + Number(row.attempt_count || 0), 0);
+  const required = rows.reduce((sum, row) => sum + row.daily_success_target, 0);
 
   return {
     day_utc: day,
-    target_successes_per_url: TARGET_SUCCESSES_PER_URL_PER_DAY,
+    target_policy: "8 successes/day initially; reduce by 1 after each complete 6 calendar months; minimum 1/day; unknown publication date uses 1/day",
     total_urls: total,
     completed_urls: completed,
     incomplete_urls: total - completed,
     total_successes: successTotal,
     total_attempts: attemptsTotal,
-    required_successes: total * TARGET_SUCCESSES_PER_URL_PER_DAY,
+    required_successes: required,
     maximum_scheduled_requests_per_day: MAX_DAILY_REQUESTS,
-    capacity_feasible: total * TARGET_SUCCESSES_PER_URL_PER_DAY <= MAX_DAILY_REQUESTS,
+    capacity_feasible: required <= MAX_DAILY_REQUESTS,
     urls: rows
   };
 }
