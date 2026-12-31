@@ -129,8 +129,9 @@ function classify(status, error) {
 function hostCooldown(status, response, nowMs) {
   if (status === 403) return new Date(nowMs + 24 * 60 * 60000).toISOString();
   if (status === 429) {
-    return retryAfterTime(response, nowMs) ||
-      new Date(nowMs + 6 * 60 * 60000).toISOString();
+    const retryAt = retryAfterTime(response, nowMs);
+    const conservativeFloor = nowMs + 6 * 60 * 60000;
+    return new Date(Math.max(retryAt ? Date.parse(retryAt) : conservativeFloor, conservativeFloor)).toISOString();
   }
   if (status === 521) return new Date(nowMs + 6 * 60 * 60000).toISOString();
   if (status >= 500) return new Date(nowMs + 2 * 60 * 60000).toISOString();
@@ -205,7 +206,9 @@ async function requestOne(item) {
     error: error || (success ? null : "HTTP " + status),
     elapsedMs: Date.now() - started,
     nextCheckAt: nextCheckAt,
-    hostBlockedUntil: response ? hostCooldown(status, response, nowMs) : null
+    hostBlockedUntil: response
+      ? hostCooldown(status, response, nowMs)
+      : (error ? new Date(nowMs + 60 * 60000).toISOString() : null)
   };
 }
 
