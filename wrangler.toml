@@ -11,4 +11,4 @@ database_name = "articles-analytics-db"
 database_id = "30151e6e-97ba-4f2d-abe0-a1800f557994"
 
 [triggers]
-crons = ["* * * * *"]
+crons = ["*/3 * * * *"]
