@@ -85,7 +85,7 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 </section>
 <section class="panel">
   <strong>按发布日期统计检查频率</strong>
-  <div class="hint">发布后 30 天内每天成功检查 8 次；第 31 天至未满 6 个月每天 7 次，此后每满 6 个月减少 1 次，降至 0 次后停止检查；无有效发布日期不检查。</div>
+  <div class="hint">发布后 30 天内每天成功检查 8 次；此后每满 1 个日历月，每日成功检查次数减少 1 次，依次降为 7、6、5、4、3、2、1 次；满 8 个月后目标为 0 次并停止检查。无有效发布日期的文章不检查。</div>
   <div class="monitor-summary" id="monitorBuckets"><span class="hint">加载报告后显示各频率层级。</span></div>
 </section>
 <section class="panel">
