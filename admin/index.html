@@ -34,7 +34,7 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 <body>
 <header><div class="wrap"><div class="brand"><span id="brandTitle">技术知识库 · 数据管理</span><small id="brandSubtitle">文章目录 · data/catalog.json · GitHub main</small></div><div class="userline"><span id="userline">未登录</span><button class="btn" id="logoutBtn" type="button" hidden>退出登录</button></div></div></header>
 <main class="wrap">
-<section id="loginPanel" class="panel login"><h1>文章数据管理后台</h1><p>使用授权的 GitHub 账号登录。编辑结果将提交到网站仓库的 data/catalog.json。</p><button class="btn primary" id="loginBtn">使用 GitHub 登录</button><p class="hint" style="margin-top:14px">仅授权管理员账号可访问；登录会话有效期为 4 小时。</p></section>
+<section id="loginPanel" class="panel login"><h1>网站管理后台</h1><p>使用授权的 GitHub 账号登录。</p><button class="btn primary" id="loginBtn">使用 GitHub 登录</button><p class="hint" style="margin-top:14px">仅授权管理员账号可访问；登录会话有效期为 4 小时。</p></section>
 <section id="app" hidden>
 <div class="top"><div><h1 id="pageTitle">文章数据管理</h1><p id="pageDescription">维护文章标题、链接、分类、类型和发布时间；保存后会触发网站静态页面更新。</p></div><div class="actions"><button class="btn" id="reloadBtn" type="button">刷新文章数据</button><button class="btn catalog-only" id="importBtn" type="button">导入 JSON</button><button class="btn catalog-only" id="exportBtn" type="button">导出 JSON</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>
 <div class="nav-tabs"><button class="nav-tab active" id="catalogTab" type="button">文章管理</button><button class="nav-tab" id="monitorTab" type="button">链接监控</button><button class="nav-tab" id="tasksTab" type="button">任务管理</button><button class="nav-tab" id="linksTab" type="button">站点入口</button></div>
