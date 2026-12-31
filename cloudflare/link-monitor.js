@@ -261,10 +261,23 @@ function ageInCalendarMonths(publishedAt, nowMs) {
   return Math.max(0, months);
 }
 
+function ageInCalendarDays(publishedAt, nowMs) {
+  if (typeof publishedAt !== "string" || !Number.isFinite(Date.parse(publishedAt))) return null;
+  const match = publishedAt.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+  if (!match) return null;
+  const publishedDate = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  const today = new Date(nowMs);
+  const todayDate = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  return Math.max(0, Math.floor((todayDate - publishedDate) / 86400000));
+}
+
 function dailySuccessTarget(publishedAt, nowMs) {
+  const ageDays = ageInCalendarDays(publishedAt, nowMs);
+  if (ageDays === null) return 0;
+  if (ageDays <= 30) return 8;
   const ageMonths = ageInCalendarMonths(publishedAt, nowMs);
-  if (ageMonths === null) return 1;
-  return Math.max(1, MAX_DAILY_SUCCESSES_PER_URL - Math.floor(ageMonths / 6));
+  if (ageMonths === null) return 0;
+  return Math.max(0, 7 - Math.floor(ageMonths / 6));
 }
 
 async function selectNextUrl(db, day, now) {
@@ -519,7 +532,7 @@ export async function getLinkMonitorReport(env, requestedDay) {
 
   return {
     day_utc: day,
-    target_policy: "8 successes/day initially; reduce by 1 after each complete 6 calendar months; minimum 1/day; unknown publication date uses 1/day",
+    target_policy: "published within 30 days: 8 successes/day; day 31 to under 6 calendar months: 7/day; reduce by 1 every 6 calendar months until 0/day; unknown publication date: do not check",
     total_urls: total,
     completed_urls: completed,
     incomplete_urls: total - completed,
