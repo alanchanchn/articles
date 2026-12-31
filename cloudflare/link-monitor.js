@@ -169,7 +169,7 @@ function ageInCalendarMonths(publishedAt, nowMs) {
   if (typeof publishedAt !== "string" || !Number.isFinite(Date.parse(publishedAt))) return null;
   // Use the calendar date written in the catalog (normally Asia/Shanghai),
   // while the monitor's day boundary remains UTC.
-  const match = publishedAt.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+  const match = publishedAt.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!match) return null;
   const publishedYear = Number(match[1]);
   const publishedMonth = Number(match[2]);
@@ -375,7 +375,7 @@ export async function runLinkMonitor(env, loadCatalog, controller) {
 export async function getLinkMonitorReport(env, requestedDay) {
   if (!env.DB) throw new Error("缺少 D1 数据库绑定 DB。");
   await ensureSchema(env.DB);
-  const day = /^\\d{4}-\\d{2}-\\d{2}$/.test(requestedDay || "")
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(requestedDay || "")
     ? requestedDay
     : utcDay(Date.now());
   const nowMs = Date.parse(day + "T23:59:59.999Z");
