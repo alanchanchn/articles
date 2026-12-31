@@ -275,9 +275,12 @@ function dailySuccessTarget(publishedAt, nowMs) {
   const ageDays = ageInCalendarDays(publishedAt, nowMs);
   if (ageDays === null) return 0;
   if (ageDays <= 30) return 8;
+
+  // After the initial 30-day period, reduce the daily target by one
+  // at each completed calendar-month anniversary. Stop at zero.
   const ageMonths = ageInCalendarMonths(publishedAt, nowMs);
   if (ageMonths === null) return 0;
-  return Math.max(0, 7 - Math.floor(ageMonths / 6));
+  return Math.max(0, 8 - ageMonths);
 }
 
 async function selectNextUrl(db, day, now) {
