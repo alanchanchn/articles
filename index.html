@@ -159,76 +159,76 @@ table{max-width:100%}
 }
 
 
-/* 首页 ChatBI 专题：充分利用卡片宽度，只有空间不足时才省略标题 */
+/* 首页 ChatBI 专题：紧凑、清晰的三篇文章入口 */
 #ongoingTopics .topic-feature.chatbi-feature{
-  grid-template-columns:minmax(250px,.72fr) minmax(0,1.28fr);
-  align-items:stretch;
-  gap:clamp(18px,2vw,30px);
-  padding:clamp(20px,2.2vw,30px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(280px,1fr);
+  align-items:center;
+  gap:24px;
+  padding:20px 22px;
+  min-height:0;
 }
-#ongoingTopics .topic-feature.chatbi-feature .topic-main{
-  align-self:center;
-  min-width:0;
-}
+#ongoingTopics .topic-feature.chatbi-feature .topic-main{min-width:0}
+#ongoingTopics .topic-feature.chatbi-feature .topic-main h2{margin:7px 0 6px;font-size:20px;line-height:1.35}
+#ongoingTopics .topic-feature.chatbi-feature .topic-main p{margin:0;color:#64748b;font-size:13px;line-height:1.75}
+#ongoingTopics .topic-feature.chatbi-feature .topic-open{margin-top:10px;font-size:13px}
 #ongoingTopics .topic-feature.chatbi-feature .topic-steps{
+  display:grid;
   grid-template-columns:minmax(0,1fr);
+  gap:0;
   align-content:center;
-  gap:10px;
   min-width:0;
 }
 #ongoingTopics .topic-feature.chatbi-feature .step{
   display:grid;
-  grid-template-columns:minmax(0,1fr) 12px;
+  grid-template-columns:30px minmax(0,1fr) 14px;
   align-items:center;
+  gap:9px;
   min-width:0;
-  min-height:52px;
+  min-height:39px;
   height:auto;
-  padding:11px 13px;
-  white-space:nowrap;
-  overflow:hidden;
+  padding:5px 2px;
+  border:0;
+  border-bottom:1px solid #edf1f5;
+  border-radius:0;
+  background:transparent;
+  overflow:visible;
+  white-space:normal;
+  box-shadow:none;
+}
+#ongoingTopics .topic-feature.chatbi-feature .step:last-child{border-bottom:0}
+#ongoingTopics .topic-feature.chatbi-feature .step:hover,
+#ongoingTopics .topic-feature.chatbi-feature .step:focus-visible{
+  z-index:5;
+  background:#f7f9fc;
+}
+#ongoingTopics .topic-feature.chatbi-feature .step-no{
+  width:25px;height:25px;border-radius:50%;
+  background:#edf2f7;color:#58718e;font-size:11px;
 }
 #ongoingTopics .topic-feature.chatbi-feature .step .step-title{
-  display:block;
-  min-width:0;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-  overflow-wrap:normal;
-  word-break:normal;
-  line-height:1.5;
-  font-size:13px;
+  display:block;min-width:0;max-height:none;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#30445d;font-size:13px;font-weight:550;line-height:1.5;
 }
-#ongoingTopics .topic-feature.chatbi-feature .step .step-arrow{
-  align-self:center;
+#ongoingTopics .topic-feature.chatbi-feature .step-arrow{color:#8298b1}
+#ongoingTopics .topic-feature.chatbi-feature .step::after{
+  right:0;top:calc(100% + 4px);width:min(420px,calc(100vw - 48px));
+  max-height:160px;z-index:60;font-size:12px;
 }
 @media(max-width:760px){
   #ongoingTopics .topic-feature.chatbi-feature{
     grid-template-columns:minmax(0,1fr);
-    gap:14px;
+    gap:12px;
+    padding:17px;
   }
-  #ongoingTopics .topic-feature.chatbi-feature .topic-steps{
-    grid-template-columns:minmax(0,1fr);
-  }
+  #ongoingTopics .topic-feature.chatbi-feature .topic-steps{gap:0}
 }
 @media(max-width:520px){
-  #ongoingTopics .topic-feature.chatbi-feature .topic-steps{
-    grid-template-columns:minmax(0,1fr);
-  }
+  #ongoingTopics .topic-feature.chatbi-feature .step{min-height:38px}
+  #ongoingTopics .topic-feature.chatbi-feature .step .step-title{font-size:12px}
 }
-
-
-/* 首页 ChatBI 悬停完整标题不能被卡片自身裁切 */
-#ongoingTopics .topic-feature.chatbi-feature .step{overflow:visible;}
-#ongoingTopics .topic-feature.chatbi-feature .step::after{z-index:50;}
-
-/* ChatBI 文章入口：限制标题显示行数，悬停仍可查看完整标题 */
-#ongoingTopics .topic-feature.chatbi-feature .step{height:52px;min-height:52px;padding:8px 12px;overflow:visible;}
-#ongoingTopics .topic-feature.chatbi-feature .step .step-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-height:2.8em;overflow:hidden;white-space:normal;text-overflow:ellipsis;overflow-wrap:anywhere;line-height:1.4;}
-#ongoingTopics .topic-feature.chatbi-feature .step::after{z-index:60;}
-/* 首页 ChatBI 概述：以简短技术链路总结替代多条文章标题 */
-#ongoingTopics .topic-feature.chatbi-feature .topic-overview{padding:16px 18px;border:1px solid #edf1f6;border-radius:9px;background:#f7f9fc;color:#40536b;font-size:13px;line-height:1.9;}
-@media(max-width:760px){#ongoingTopics .topic-feature.chatbi-feature .topic-overview{padding:12px 14px;line-height:1.75;}}
-\n/* ChatBI 精选文章：按编号展示前三篇，采用无卡片边框的紧凑目录行 */\n.topic-feature.chatbi-feature .topic-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-content:center;border-top:1px solid #edf1f6}\n.topic-feature.chatbi-feature .step{display:grid;grid-template-columns:30px minmax(0,1fr) 12px;align-items:center;gap:9px;height:35px;min-height:35px;padding:4px 2px;border:0;border-bottom:1px solid #edf1f6;border-radius:0;background:transparent;white-space:nowrap;overflow:hidden}\n.topic-feature.chatbi-feature .step:hover{background:#f7f9fc;border-color:#edf1f6}\n.topic-feature.chatbi-feature .step::after{display:none}\n.topic-feature.chatbi-feature .step-no{width:23px;height:23px;border-radius:6px;font-size:11px}\n.topic-feature.chatbi-feature .step .step-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:normal;line-height:1.4}\n.topic-feature.chatbi-feature .step .step-arrow{align-self:center}\n</style>
+</style>
 <script>(function(){try{var p=new URLSearchParams(location.search);if(p.get("analytics")==="off")localStorage.setItem("siteAnalyticsOptOut","1");if(p.get("analytics")==="on")localStorage.removeItem("siteAnalyticsOptOut");if(localStorage.getItem("siteAnalyticsOptOut")==="1")return}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://cloud.umami.is/script.js";s.setAttribute("data-website-id","706b5fa1-f8c3-4c5b-9f58-e8c94c70969a");document.head.appendChild(s)})();</script>
 </head>
 <body>
