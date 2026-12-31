@@ -83,6 +83,16 @@ function normalizeArticleUrl(value) {
   if (url.username || url.password || !url.pathname || url.pathname === "/") return null;
   return url.origin + url.pathname;
 }
+function canonicalCatalogUrl(value) {
+  if (typeof value !== "string" || value.length > 2048) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password || !url.hostname) return null;
+    return url.origin + url.pathname;
+  } catch {
+    return null;
+  }
+}
 function validateCatalog(catalog) {
   if (!catalog || typeof catalog !== "object" || catalog.schema_version !== 1 ||
       !Array.isArray(catalog.articles)) return "数据结构不正确：需要 schema_version=1 和 articles 数组。";
@@ -98,7 +108,7 @@ function validateCatalog(catalog) {
       return "第 " + n + " 条记录的分类为空或过长。";
     if (!["article", "download", "external"].includes(item.type))
       return "第 " + n + " 条记录的类型无效。";
-    const normalized = normalizeArticleUrl(item.url);
+    const normalized = canonicalCatalogUrl(item.url);
     if (!normalized) return "第 " + n + " 条记录的 URL 无效或不在允许的来源域名内。";
     if (seen.has(normalized)) return "发现重复 URL：" + normalized;
     seen.add(normalized);
