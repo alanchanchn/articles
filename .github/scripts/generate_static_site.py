@@ -68,7 +68,7 @@ def shell(title, desc, canonical, body, structured_data=None):
 *{{box-sizing:border-box}}
 html{{scroll-padding-top:84px}}
 body{{min-width:320px}}
-.wrap{{width:calc(100% - var(--site-gutter)*2);max-width:none;margin-inline:auto}}
+.wrap{{width:calc(100% - var(--site-gutter) - var(--site-gutter));max-width:none;margin-inline:auto}}
 main{{min-width:0}}
 img,video,iframe,svg{{max-width:100%}}
 pre,code{{max-width:100%;overflow-wrap:anywhere}}
