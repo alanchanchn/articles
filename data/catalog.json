@@ -5267,7 +5267,39 @@
         "average_quality_score": 77,
         "captured_at": "2026-12-30",
         "note": "CSDN专栏页面公开展示数据快照；与本站56条索引记录的统计口径不同，不代表实时数据。"
-      }
+      },
+      "featured_articles": [
+        {
+          "url": "https://alanchan2win.blog.csdn.net/article/details/171107221",
+          "label": "第7篇｜FastAPI 与 LangGraph 流式接口集成",
+          "description": "围绕 FastAPI 服务架构完善与 LangGraph 流式接口集成。",
+          "section_id": "chapter-7"
+        },
+        {
+          "url": "https://alanchan2win.blog.csdn.net/article/details/171811602",
+          "label": "第8篇｜Text2SQL 查询结果处理与智能分析",
+          "description": "聚焦查询结果获取、结构化处理与智能分析。",
+          "section_id": "chapter-8"
+        },
+        {
+          "url": "https://alanchan2win.blog.csdn.net/article/details/171867576",
+          "label": "第9篇｜ChatBI 查询结果可视化与智能图表推荐",
+          "description": "围绕查询结果的可视化呈现和图表推荐。",
+          "section_id": "chapter-9"
+        },
+        {
+          "url": "https://alanchan2win.blog.csdn.net/article/details/172224088",
+          "label": "第10篇｜ChatBI 项目路径配置与模块引用重构",
+          "description": "聚焦项目路径配置统一和模块引用重构。",
+          "section_id": "chapter-10"
+        },
+        {
+          "url": "https://alanchan2win.blog.csdn.net/article/details/172224130",
+          "label": "第11篇｜FastAPI 服务架构完善与多路由 API 集成",
+          "description": "围绕 FastAPI 服务架构完善和多路由 API 集成。",
+          "section_id": "chapter-11"
+        }
+      ]
     },
     "Flink": {
       "title": "Flink",
