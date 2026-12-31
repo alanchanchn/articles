@@ -34,7 +34,7 @@ function allowedArticleUrl(value) {
 
     if (host === "blog.csdn.net" || host.endsWith(".blog.csdn.net")) {
       rateKey = "csdn.net";
-      validPath = /^\/article\/details\/\d+\/?$/.test(url.pathname);
+      validPath = /^\/(?:[^/]+\/)?article\/details\/\d+\/?$/.test(url.pathname);
     } else if (host === "download.csdn.net") {
       rateKey = "csdn.net";
       validPath = /^\/download\/[^/]+\/\d+\/?$/.test(url.pathname);
