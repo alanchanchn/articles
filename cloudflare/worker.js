@@ -1,6 +1,6 @@
 const ALLOWED_ORIGINS = new Set(["https://alanchanchn.github.io"]);
 const ALLOWED_HOSTS = new Set([
-  "blog.csdn.net", "alanchan2win.blog.csdn.net", "cloud.tencent.com", "developer.aliyun.com"
+  "blog.csdn.net", "download.csdn.net", "alanchan2win.blog.csdn.net", "cloud.tencent.com", "developer.aliyun.com"
 ]);
 const GITHUB_REPO = "alanchanchn/articles";
 const CATALOG_PATH = "data/catalog.json";
