@@ -119,6 +119,10 @@ export async function getLinkMonitorTaskManagement(env) {
     "FROM link_monitor_task_runs ORDER BY id DESC LIMIT 100"
   ).all();
   const latest = (runs.results || [])[0] || null;
+  const latestManualRun = await env.DB.prepare(
+    "SELECT id, started_at, finished_at, status, trigger_type, checked_count, success_count, error " +
+    "FROM link_monitor_task_runs WHERE trigger_type = 'manual' ORDER BY id DESC LIMIT 1"
+  ).first();
   return {
     task: {
       id: "article-link-monitor",
@@ -133,6 +137,7 @@ export async function getLinkMonitorTaskManagement(env) {
       updated_at: config.updated_at
     },
     latest_run: latest,
+    latest_manual_run: latestManualRun || null,
     runs: runs.results || []
   };
 }
