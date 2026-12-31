@@ -1,5 +1,5 @@
 /**
- * Low-frequency, persistent whole-site article URL monitor.
+ * Low-frequency, persistent whole-site external-link monitor.
  *
  * At most two URLs are requested sequentially per one-minute Cron invocation,
  * with a 30-second gap. Requests are never parallelized or retried in the same invocation. HTTP 2xx is the only
@@ -27,13 +27,29 @@ function allowedArticleUrl(value) {
   try {
     const url = new URL(value);
     const host = url.hostname.toLowerCase();
-    const allowedHost = host === "blog.csdn.net" || host.endsWith(".blog.csdn.net");
-    if (url.protocol !== "https:" || !allowedHost ||
-        url.username || url.password ||
-        !/^\/article\/details\/\d+\/?$/.test(url.pathname)) return null;
+    if (url.protocol !== "https:" || url.username || url.password) return null;
+
+    let rateKey = null;
+    let validPath = false;
+
+    if (host === "blog.csdn.net" || host.endsWith(".blog.csdn.net")) {
+      rateKey = "csdn.net";
+      validPath = /^\/article\/details\/\d+\/?$/.test(url.pathname);
+    } else if (host === "download.csdn.net") {
+      rateKey = "csdn.net";
+      validPath = /^\/download\/[^/]+\/\d+\/?$/.test(url.pathname);
+    } else if (host === "cloud.tencent.com") {
+      rateKey = "cloud.tencent.com";
+      validPath = /^\/developer\/article\/\d+\/?$/.test(url.pathname);
+    } else if (host === "developer.aliyun.com") {
+      rateKey = "aliyun.com";
+      validPath = /^\/article\/\d+\/?$/.test(url.pathname);
+    }
+
+    if (!rateKey || !validPath) return null;
     return {
       url: url.origin + url.pathname,
-      host: "csdn.net"
+      host: rateKey
     };
   } catch {
     return null;
@@ -58,7 +74,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
   const db = env.DB;
   const meta = await db.prepare(
     "SELECT value FROM link_monitor_meta WHERE key = ?"
-  ).bind("catalog_sync_day_all_articles_v1").first();
+  ).bind("catalog_sync_day_all_links_v2").first();
 
   if (meta && meta.value === day) return;
 
@@ -69,7 +85,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
   const records = [];
   const seen = new Set();
   for (const article of articles) {
-    if (!article || article.type !== "article") continue;
+    if (!article || !["article", "download", "external"].includes(article.type)) continue;
     const parsed = allowedArticleUrl(article.url);
     if (!parsed || seen.has(parsed.url)) continue;
     seen.add(parsed.url);
@@ -80,7 +96,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
     });
   }
 
-  if (records.length === 0) throw new Error("没有同步到有效的 CSDN 文章链接；为避免误停用清单，本次不更新 URL 清单。");
+  if (records.length === 0) throw new Error("没有同步到受支持域名的有效文章、下载或外部链接；为避免误停用清单，本次不更新 URL 清单。");
 
   await db.prepare("UPDATE link_monitor_urls SET active = 0").run();
   const now = iso(Date.now());
@@ -95,7 +111,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
   await db.prepare(
     "INSERT INTO link_monitor_meta (key, value) VALUES (?, ?) " +
     "ON CONFLICT(key) DO UPDATE SET value = excluded.value"
-  ).bind("catalog_sync_day_all_articles_v1", day).run();
+  ).bind("catalog_sync_day_all_links_v2", day).run();
 
   await db.prepare(
     "DELETE FROM link_monitor_daily WHERE day_utc < ?"
@@ -104,7 +120,7 @@ async function syncUrlsOncePerDay(env, loadCatalog, day) {
     "DELETE FROM link_monitor_events WHERE checked_at < ?"
   ).bind(iso(Date.now() - 30 * 86400000)).run();
 
-  console.log("Article monitor URL sync: " + records.length + " active URLs for " + day);
+  console.log("External link monitor URL sync: " + records.length + " active URLs for " + day);
 }
 
 function retryAfterTime(response, nowMs) {
