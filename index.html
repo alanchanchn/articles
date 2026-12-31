@@ -63,6 +63,10 @@ main{padding:28px 0 48px}.section-head{display:flex;align-items:end;justify-cont
 #allTopics .topic-feature.chatbi-feature .step{height:38px;min-height:38px;max-height:38px;white-space:nowrap;overflow:hidden;align-items:center;padding:6px 9px;}
 #allTopics .topic-feature.chatbi-feature .step .step-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:normal;line-height:1.4;}
 #allTopics .topic-feature.chatbi-feature .step .step-arrow{align-self:center;}
+/* 专题目录 ChatBI 标题提示限制在所属专题卡片的文章列内，不向卡片外横向溢出 */
+#allTopics .topic-feature.chatbi-feature .step{position:relative;overflow:visible;}
+#allTopics .topic-feature.chatbi-feature .step:hover,#allTopics .topic-feature.chatbi-feature .step:focus-visible{z-index:30;}
+#allTopics .topic-feature.chatbi-feature .step::after{left:0;right:auto;width:100%;max-width:100%;box-sizing:border-box;}
 /* ChatBI 文章入口保留编号、标题、箭头三列；仅作用于首页专题卡片 */
 #ongoingTopics .topic-feature.chatbi-feature .step{grid-template-columns:30px minmax(0,1fr) 14px;}
 @media(max-width:680px){
