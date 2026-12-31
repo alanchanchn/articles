@@ -32,7 +32,7 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand">技术知识库 · 数据管理<small>data/catalog.json · GitHub main</small></div><div class="userline" id="userline">未登录</div></div></header>
+<header><div class="wrap"><div class="brand"><span id="brandTitle">技术知识库 · 数据管理</span><small id="brandSubtitle">文章目录 · data/catalog.json · GitHub main</small></div><div class="userline" id="userline">未登录</div></div></header>
 <main class="wrap">
 <section id="loginPanel" class="panel login"><h1>文章数据管理后台</h1><p>使用授权的 GitHub 账号登录。编辑结果将提交到网站仓库的 data/catalog.json。</p><button class="btn primary" id="loginBtn">使用 GitHub 登录</button><p class="hint" style="margin-top:14px">仅授权管理员账号可访问；登录会话有效期为 4 小时。</p></section>
 <section id="app" hidden>
@@ -310,13 +310,15 @@ function switchAdminTab(tab){
   $("catalogView").hidden=monitor||tasks||links;$("monitorView").hidden=!monitor;$("tasksView").hidden=!tasks;$("linksView").hidden=!links;
   $("catalogTab").classList.toggle("active",!monitor&&!tasks&&!links);$("monitorTab").classList.toggle("active",monitor);$("tasksTab").classList.toggle("active",tasks);$("linksTab").classList.toggle("active",links);
   const pageCopy={
-    catalog:["文章数据管理","维护文章标题、链接、分类、类型和发布时间；保存后会触发网站静态页面更新。"],
-    monitor:["文章链接监控","查看文章外链的每日检查结果、成功次数、异常状态和检查进度。"],
-    tasks:["监控任务管理","配置自动监控任务的运行状态、请求频率和超时参数，并查看执行记录。"],
-    links:["站点入口","集中访问网站页面、后台管理、统计平台和相关技术服务。"]
+    catalog:["文章数据管理","维护文章标题、链接、分类、类型和发布时间；保存后会触发网站静态页面更新。","文章目录 · data/catalog.json · GitHub main"],
+    monitor:["文章链接监控","查看文章外链的每日检查结果、成功次数、异常状态和检查进度。","外链监控 · Cloudflare Worker · D1 数据库"],
+    tasks:["监控任务管理","配置自动监控任务的运行状态、请求频率和超时参数，并查看执行记录。","任务调度 · Cloudflare Worker · D1 数据库"],
+    links:["站点入口","集中访问网站页面、后台管理、统计平台和相关技术服务。","网站导航 · 管理服务 · 外部平台"]
   };
   const copy=pageCopy[tab]||pageCopy.catalog;
   $("pageTitle").textContent=copy[0];$("pageDescription").textContent=copy[1];
+  $("brandTitle").textContent="技术知识库 · "+copy[0];
+  $("brandSubtitle").textContent=copy[2];
   if(monitor&&!monitorReport)loadMonitorReport().catch(error=>notify("链接监控报告加载失败："+error.message,"error"));
   if(tasks)loadTaskManagement().catch(error=>notify("任务管理加载失败："+error.message,"error"));
 }
