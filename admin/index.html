@@ -14,6 +14,12 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 .editor{display:none}.editor.open{display:block}.editor h2{font-size:17px;margin:0 0 14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-item label{display:block;font-size:12px;color:#52647a;margin-bottom:5px}.form-item.full{grid-column:1/-1}.form-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.notice{display:none;padding:10px 12px;border-radius:8px;margin:0 0 14px;font-size:13px;white-space:pre-wrap}.notice.show{display:block}.notice.info{background:#edf3fa;color:#315b89}.notice.error{background:#fff0f0;color:#a33b3b}.notice.success{background:#edf7f1;color:#28734a}
 .login{max-width:480px;margin:60px auto;text-align:center;padding:30px}.login h1{font-size:22px;margin:0 0 8px}.login p{color:var(--muted);margin:0 0 20px}.userline{color:#d9e3ef;font-size:12px}.footer-note{color:var(--muted);font-size:11px;text-align:center;margin-top:18px}.back-to-top{position:fixed;right:26px;bottom:26px;z-index:20;width:44px;height:44px;border:0;border-radius:50%;background:var(--blue);color:#fff;box-shadow:0 4px 14px #18263b33;font-size:21px;line-height:1;display:none;align-items:center;justify-content:center}.back-to-top.visible{display:flex}.back-to-top:hover{background:var(--nav)}
 @media(max-width:760px){.wrap{width:calc(100% - 24px)}header .wrap,.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.form-grid{grid-template-columns:1fr}.form-item.full{grid-column:auto}.top h1{font-size:22px}}
+
+.nav-tabs{display:flex;gap:8px;margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}.nav-tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:9px 16px}.nav-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.monitor-toolbar{display:grid;grid-template-columns:180px minmax(220px,1fr) 180px auto;gap:9px;align-items:center}.monitor-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0}.monitor-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.monitor-stat span{display:block;color:var(--muted);font-size:12px}.monitor-stat strong{display:block;font-size:21px;margin-top:3px;font-variant-numeric:tabular-nums}.monitor-status{display:inline-block;border-radius:12px;padding:2px 8px;font-size:11px;white-space:nowrap;background:#edf3fa;color:#49627f}.monitor-status.ok{background:#edf7f1;color:#28734a}.monitor-status.bad{background:#fff0f0;color:#a33b3b}.monitor-status.wait{background:#fff7e8;color:#8a641f}.monitor-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.monitor-summary .tag{font-size:12px;padding:5px 9px}.monitor-table{min-width:1500px}.monitor-table td:first-child{min-width:260px;max-width:340px}.monitor-table a{overflow-wrap:anywhere}.monitor-error{color:var(--red);font-size:11px;max-width:280px;overflow-wrap:anywhere}.monitor-pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 0 0;color:var(--muted);font-size:12px}
+@media(max-width:1000px){.monitor-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.monitor-toolbar{grid-template-columns:1fr 1fr}.monitor-toolbar .monitor-search{grid-column:1/-1}}
+@media(max-width:600px){.monitor-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-tabs{position:sticky;top:0;background:var(--bg);z-index:5}}
+
 </style>
 </head>
 <body>
@@ -21,8 +27,10 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 <main class="wrap">
 <section id="loginPanel" class="panel login"><h1>文章数据管理后台</h1><p>使用授权的 GitHub 账号登录。编辑结果将提交到网站仓库的 data/catalog.json。</p><button class="btn primary" id="loginBtn">使用 GitHub 登录</button><p class="hint" style="margin-top:14px">仅授权管理员账号可访问；登录会话有效期为 4 小时。</p></section>
 <section id="app" hidden>
-<div class="top"><div><h1>文章目录</h1><p>维护文章标题、链接、分类、类型和发布时间；保存后会触发网站静态页面更新。</p></div><div class="actions"><button class="btn" id="reloadBtn">重新加载</button><button class="btn" id="importBtn">导入 JSON</button><button class="btn" id="exportBtn">导出 JSON</button><button class="btn" id="logoutBtn">退出登录</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>
+<div class="top"><div><h1>文章数据管理</h1><p>维护文章标题、链接、分类、类型和发布时间；保存后会触发网站静态页面更新。</p></div><div class="actions"><button class="btn" id="reloadBtn">重新加载</button><button class="btn" id="importBtn">导入 JSON</button><button class="btn" id="exportBtn">导出 JSON</button><button class="btn" id="logoutBtn">退出登录</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>
+<div class="nav-tabs"><button class="nav-tab active" id="catalogTab" type="button">文章管理</button><button class="nav-tab" id="monitorTab" type="button">链接监控</button></div>
 <div id="notice" class="notice"></div>
+<div id="catalogView">
 <div class="stats"><div class="stat"><span>文章总数</span><strong id="totalCount">0</strong></div><div class="stat"><span>分类数量</span><strong id="categoryCount">0</strong></div><div class="stat"><span>文章类型</span><strong id="typeCount">0</strong></div><div class="stat"><span>当前筛选</span><strong id="filteredCount">0</strong></div></div>
 <section class="panel"><div class="toolbar"><input class="field search" id="search" placeholder="搜索标题或 URL"><select id="categoryFilter"><option value="">全部分类</option></select><select id="typeFilter"><option value="">全部类型</option><option value="article">文章</option><option value="download">下载资源</option><option value="external">外部文章</option></select><button class="btn primary" id="addBtn">＋ 新增文章</button></div>
 <div class="hint" style="margin:10px 0 4px">列表按 catalog.json 原始顺序显示。编辑和删除操作只影响当前选择的记录。</div>
@@ -37,6 +45,39 @@ main{padding:26px 0 50px}.top{display:flex;justify-content:space-between;align-i
 </div><div class="form-actions"><span class="hint" id="editorHint">原有标题、日期来源标记等其他字段会保留。</span><div class="actions"><button class="btn" id="cancelEdit">取消</button><button class="btn primary" id="saveEntry">保存记录</button></div></div></section>
 <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><strong>GitHub 提交</strong><div class="hint" id="saveState">当前数据已加载。</div></div><button class="btn primary" id="commitBtn" disabled>保存全部修改到 GitHub</button></div>
 <div class="footer-note">提交会保留 Git 历史。若 catalog.json 在其他地方已更新，系统会阻止覆盖并要求重新加载。</div>
+</div>
+<section id="monitorView" hidden>
+<div class="top"><div><h1>文章链接监控</h1><p>查看每日自动检查结果。统计日期按 UTC 计算；成功仅统计 HTTP 2xx。</p></div><div class="actions"><button class="btn" id="monitorRefresh">刷新报告</button></div></div>
+<div class="panel">
+  <div class="monitor-toolbar">
+    <input class="field" id="monitorDay" type="date" aria-label="监控日期">
+    <input class="field monitor-search" id="monitorSearch" placeholder="搜索文章标题或 URL">
+    <select class="field" id="monitorFilter"><option value="all">全部链接</option><option value="incomplete">未达标</option><option value="failed">最近检查异常</option><option value="met">已达标</option></select>
+    <button class="btn primary" id="monitorQuery">查询</button>
+  </div>
+  <div class="hint" id="monitorUpdated" style="margin-top:9px">尚未加载监控报告。</div>
+</div>
+<div class="monitor-stats">
+  <div class="monitor-stat"><span>监控链接总数</span><strong id="mTotal">—</strong></div>
+  <div class="monitor-stat"><span>每日目标成功次数</span><strong id="mRequired">—</strong></div>
+  <div class="monitor-stat"><span>当日已成功次数</span><strong id="mSuccess">—</strong></div>
+  <div class="monitor-stat"><span>已达标链接</span><strong id="mCompleted">—</strong></div>
+  <div class="monitor-stat"><span>未达标链接</span><strong id="mIncomplete">—</strong></div>
+  <div class="monitor-stat"><span>检查请求次数</span><strong id="mAttempts">—</strong></div>
+  <div class="monitor-stat"><span>每日调度容量</span><strong id="mCapacity">—</strong></div>
+  <div class="monitor-stat"><span>目标容量评估</span><strong id="mFeasible">—</strong></div>
+</div>
+<section class="panel">
+  <strong>按发布日期统计检查频率</strong>
+  <div class="hint">发布日期越早，每日成功检查目标按每满 6 个日历月递减 1 次，最低 1 次；无有效发布日期按 1 次计算。</div>
+  <div class="monitor-summary" id="monitorBuckets"><span class="hint">加载报告后显示各频率层级。</span></div>
+</section>
+<section class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><strong>链接检查明细</strong><span class="hint" id="monitorCount">—</span></div>
+  <div class="table-wrap"><table class="table monitor-table"><thead><tr><th>文章 / URL</th><th>发布日期</th><th>文章年龄</th><th>每日目标</th><th>今日成功</th><th>剩余次数</th><th>最近状态</th><th>检查分类</th><th>最近检查时间</th><th>最近成功时间</th><th>下次检查时间</th><th>错误信息</th><th>目标</th></tr></thead><tbody id="monitorRows"><tr><td colspan="13" style="text-align:center;color:#718096;padding:28px">请先查询监控报告</td></tr></tbody></table></div>
+  <div class="monitor-pagination"><button class="btn" id="monitorPrev">上一页</button><span id="monitorPageInfo">第 1 页</span><button class="btn" id="monitorNext">下一页</button></div>
+</section>
+</section>
 </section></main>
 <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
 <script>
@@ -62,6 +103,75 @@ const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));page=Math.min(page,
 $("rows").innerHTML=filtered.slice(start,start+PAGE_SIZE).map(({item,index})=>'<tr><td>'+ (index+1) +'</td><td class="title">'+esc(item.title)+'<small><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.url)+'</a></small></td><td><span class="tag">'+esc(item.category)+'</span></td><td>'+({article:"文章",download:"下载资源",external:"外部文章"}[item.type]||esc(item.type))+'</td><td>'+esc(formatPublishedAt(item.published_at))+'</td><td><div class="row-actions"><button class="btn" data-edit="'+index+'">编辑</button><button class="btn danger" data-delete="'+index+'">删除</button></div></td></tr>').join("")||'<tr><td colspan="6" style="text-align:center;color:#718096;padding:28px">没有符合条件的记录</td></tr>';
 $("pageInfo").textContent="第 "+page+" / "+pages+" 页 · 共 "+filtered.length+" 条";$("prevBtn").disabled=page<=1;$("nextBtn").disabled=page>=pages;
 }
+
+let monitorReport=null,monitorPage=1,monitorFiltered=[];
+const MONITOR_PAGE_SIZE=30;
+function formatMonitorTime(value){if(!value)return "—";return String(value).replace("T"," ").replace(/\.\d{3}Z$/," UTC").replace(/Z$/," UTC").slice(0,24)}
+function monitorStatus(row){
+  const status=row.last_status==null?"—":String(row.last_status);
+  if(row.target_met)return '<span class="monitor-status ok">已达标</span>';
+  if(row.classification&&row.classification!=="success"&&row.classification!=="ok")return '<span class="monitor-status bad">'+esc(row.classification)+' · '+esc(status)+'</span>';
+  if(row.last_status&&Number(row.last_status)>=400)return '<span class="monitor-status bad">'+esc(status)+'</span>';
+  return '<span class="monitor-status wait">'+esc(status)+'</span>';
+}
+function renderMonitor(){
+  if(!monitorReport)return;
+  const q=$("monitorSearch").value.trim().toLowerCase(),filter=$("monitorFilter").value;
+  monitorFiltered=monitorReport.urls.filter(row=>{
+    const matched=!q||String(row.title||"").toLowerCase().includes(q)||String(row.url||"").toLowerCase().includes(q);
+    const status=Number(row.last_status||0),failed=(status>=400)||(row.classification&& !["success","ok"].includes(row.classification));
+    return matched&&(filter==="all"||(filter==="incomplete"&&!row.target_met)||(filter==="failed"&&failed)||(filter==="met"&&row.target_met));
+  });
+  const pages=Math.max(1,Math.ceil(monitorFiltered.length/MONITOR_PAGE_SIZE));monitorPage=Math.min(monitorPage,pages);
+  const start=(monitorPage-1)*MONITOR_PAGE_SIZE;
+  $("monitorRows").innerHTML=monitorFiltered.slice(start,start+MONITOR_PAGE_SIZE).map(row=>{
+    const target=row.target_met?'<span class="monitor-status ok">达标</span>':'<span class="monitor-status wait">未达标</span>';
+    return '<tr><td><strong>'+esc(row.title||"未命名链接")+'</strong><small><a href="'+esc(row.url)+'" target="_blank" rel="noopener noreferrer">'+esc(row.url)+'</a></small></td>'+
+      '<td>'+esc(row.published_at||"未知")+'</td><td>'+(row.age_months==null?"未知":esc(row.age_months)+" 个月")+'</td>'+
+      '<td>'+esc(row.daily_success_target)+'</td><td>'+esc(row.success_count)+'</td><td>'+esc(row.remaining_successes)+'</td>'+
+      '<td>'+monitorStatus(row)+'</td><td>'+esc(row.classification||"—")+'</td><td>'+esc(formatMonitorTime(row.last_checked_at))+'</td>'+
+      '<td>'+esc(formatMonitorTime(row.last_success_at))+'</td><td>'+esc(formatMonitorTime(row.next_check_at))+'</td>'+
+      '<td><div class="monitor-error">'+esc(row.last_error||"—")+'</div></td><td>'+target+'</td></tr>';
+  }).join("")||'<tr><td colspan="13" style="text-align:center;color:#718096;padding:28px">没有符合条件的链接</td></tr>';
+  $("monitorCount").textContent="显示 "+(monitorFiltered.length?start+1:0)+"–"+Math.min(start+MONITOR_PAGE_SIZE,monitorFiltered.length)+" 条，共 "+monitorFiltered.length+" 条";
+  $("monitorPageInfo").textContent="第 "+monitorPage+" / "+pages+" 页";$("monitorPrev").disabled=monitorPage<=1;$("monitorNext").disabled=monitorPage>=pages;
+}
+function renderMonitorSummary(report){
+  $("mTotal").textContent=Number(report.total_urls||0).toLocaleString();
+  $("mRequired").textContent=Number(report.required_successes||0).toLocaleString();
+  $("mSuccess").textContent=Number(report.total_successes||0).toLocaleString();
+  $("mCompleted").textContent=Number(report.completed_urls||0).toLocaleString();
+  $("mIncomplete").textContent=Number(report.incomplete_urls||0).toLocaleString();
+  $("mAttempts").textContent=Number(report.total_attempts||0).toLocaleString();
+  $("mCapacity").textContent=Number(report.maximum_scheduled_requests_per_day||0).toLocaleString();
+  $("mFeasible").innerHTML=report.capacity_feasible?'<span class="monitor-status ok">可满足</span>':'<span class="monitor-status bad">超出容量</span>';
+  const buckets=new Map();
+  report.urls.forEach(row=>{
+    const key=row.daily_success_target+"|"+(row.published_at?"dated":"unknown");
+    const label=row.published_at?(row.daily_success_target+" 次/日"):"无发布日期 · 1 次/日";
+    if(!buckets.has(key))buckets.set(key,{label,count:0,required:0});
+    const b=buckets.get(key);b.count++;b.required+=Number(row.daily_success_target||0);
+  });
+  $("monitorBuckets").innerHTML=[...buckets.values()].sort((a,b)=>b.required-a.required).map(b=>'<span class="tag">'+esc(b.label)+'：'+b.count+' 条 · '+b.required+' 次/日</span>').join("")||'<span class="hint">暂无数据</span>';
+}
+async function loadMonitorReport(){
+  const day=$("monitorDay").value||new Date().toISOString().slice(0,10);
+  $("monitorDay").value=day;$("monitorQuery").disabled=true;$("monitorRefresh").disabled=true;
+  $("monitorUpdated").textContent="正在读取 "+day+"（UTC）监控报告…";
+  try{
+    const report=await api("/admin-api/link-monitor?day="+encodeURIComponent(day));
+    if(!report||!Array.isArray(report.urls))throw new Error("监控报告数据格式不正确。");
+    monitorReport=report;monitorPage=1;renderMonitorSummary(report);renderMonitor();
+    $("monitorUpdated").textContent="报告日期："+report.day_utc+" UTC · 统计口径："+(report.target_policy||"每日成功检查目标")+" · 数据已加载";
+  }catch(error){$("monitorUpdated").textContent="读取失败："+error.message;throw error}
+  finally{$("monitorQuery").disabled=false;$("monitorRefresh").disabled=false}
+}
+function switchAdminTab(tab){
+  const monitor=tab==="monitor";$("catalogView").hidden=monitor;$("monitorView").hidden=!monitor;
+  $("catalogTab").classList.toggle("active",!monitor);$("monitorTab").classList.toggle("active",monitor);
+  if(monitor&&!monitorReport)loadMonitorReport().catch(error=>notify("链接监控报告加载失败："+error.message,"error"));
+}
+
 function ensureTopic(category){
   if(!catalog.topics)catalog.topics={};
   if(!catalog.topics[category])catalog.topics[category]={title:category,description:category+" 专题文章与资料目录。",sections:[]};
@@ -130,6 +240,15 @@ $("reloadBtn").addEventListener("click",async()=>{if(dirty&&!confirm("重新加�
 $("fCategory").addEventListener("change",()=>{$("fNewCategory").hidden=$("fCategory").value!=="__new__";if(!$("fNewCategory").hidden){$("fNewCategory").focus()}});$("addBtn").addEventListener("click",()=>openEditor());$("cancelEdit").addEventListener("click",closeEditor);$("saveEntry").addEventListener("click",saveEntry);$("commitBtn").addEventListener("click",commit);$("exportBtn").addEventListener("click",exportJson);$("importBtn").addEventListener("click",()=>$("importFile").click());$("importFile").addEventListener("change",e=>{if(e.target.files[0])importJson(e.target.files[0])});
 ["search","categoryFilter","typeFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",()=>{page=1;render()}));$("prevBtn").addEventListener("click",()=>{page=Math.max(1,page-1);render()});$("nextBtn").addEventListener("click",()=>{page++;render()});
 $("rows").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit)openEditor(Number(edit.dataset.edit));if(del){const index=Number(del.dataset.delete);if(confirm("确定删除这条记录？\n"+catalog.articles[index].title)){const removed=catalog.articles[index];removeUrlReferences(removed.url);catalog.articles.splice(index,1);removeEmptyTopic(removed.category);refreshCounts();setDirty(true);render();notify("记录已删除，尚未提交 GitHub。","success")}}});
+
+$("catalogTab").addEventListener("click",()=>switchAdminTab("catalog"));
+$("monitorTab").addEventListener("click",()=>switchAdminTab("monitor"));
+$("monitorQuery").addEventListener("click",()=>loadMonitorReport().catch(error=>notify("链接监控报告加载失败："+error.message,"error")));
+$("monitorRefresh").addEventListener("click",()=>loadMonitorReport().catch(error=>notify("链接监控报告刷新失败："+error.message,"error")));
+$("monitorSearch").addEventListener("input",()=>{monitorPage=1;renderMonitor()});
+$("monitorFilter").addEventListener("change",()=>{monitorPage=1;renderMonitor()});
+$("monitorPrev").addEventListener("click",()=>{monitorPage=Math.max(1,monitorPage-1);renderMonitor()});
+$("monitorNext").addEventListener("click",()=>{monitorPage++;renderMonitor()});
 const fragment=new URLSearchParams(location.hash.slice(1)),callbackToken=fragment.get("session");
 if(callbackToken){token=callbackToken;sessionStorage.setItem("catalog_admin_session",token);history.replaceState(null,"",location.pathname+location.search)}
 if(token){api("/admin-api/me").then(async me=>{showLoggedIn(me.login);await loadCatalog(false)}).catch(error=>{sessionStorage.removeItem("catalog_admin_session");token="";showLoggedOut();notify(error.message,"error")})}else showLoggedOut();
